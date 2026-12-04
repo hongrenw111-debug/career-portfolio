@@ -105,7 +105,7 @@
     const dsCostDrop =
       dsLift && dsLift.effectiveCostReductionPct !== null
         ? `-${dsLift.effectiveCostReductionPct.toFixed(1)}%`
-        : "-50.6%";
+        : "-54.4%";
     const geminiL3 = data.l3Human.perJudge.find((j) => j.judgeId === "judge-gemini-4-neon");
 
     const consensusBox = el("div", "ledger-cell");
@@ -116,10 +116,13 @@
     consensusBox.appendChild(consensusLbl);
     consensusBox.appendChild(el("div", "ledger-note", "Grok 4.7 位置翻转率 32.5%，剔除翻转后双裁判达到 100.0% 一致。"));
 
+    const dsNote = dsLift
+      ? `Guarded 护栏将通过率从 ${fmtPct(dsLift.baselinePassRate)} 拉升至 ${fmtPct(dsLift.guardedPassRate)}，千篇成本降至 ${fmtCny(dsLift.guardedEffectiveCostPer1kCny)}。`
+      : "Guarded 护栏显著拉升通过率并降低千篇有效成本。";
     const leadBox = el("div", "ledger-cell ledger-cell-lead");
     leadBox.appendChild(el("div", "ledger-value", dsCostDrop));
     leadBox.appendChild(el("div", "ledger-label", "DeepSeek 有效成本降幅"));
-    leadBox.appendChild(el("div", "ledger-note", "Guarded 护栏将通过率从 43.3% 拉升至 86.7%，千篇成本降至 ¥11.35。"));
+    leadBox.appendChild(el("div", "ledger-note", dsNote));
 
     const sampleBox = el("div", "ledger-cell");
     sampleBox.appendChild(el("div", "ledger-value", `${data.meta.validGenerations} / ${data.meta.totalGenerations}`));
@@ -155,6 +158,14 @@
         const meta = modelMap.get(s.modelId);
         const winInfo = winMap.get(s.modelId);
 
+        const emptySlice = {
+          total: 0,
+          overallPassRate: 0,
+          compliancePassRate: 0,
+          factGroundingPassRate: 0,
+          formatPassRate: 0,
+          avgSlopScore: 0,
+        };
         let slice = {
           total: s.total,
           overallPassRate: s.overallPassRate,
@@ -163,25 +174,31 @@
           formatPassRate: s.formatPassRate,
           avgSlopScore: s.avgSlopScore,
         };
-        if (channel !== "all" && s.byChannel[channel]) {
-          slice = s.byChannel[channel];
-        } else if (industry !== "all" && s.byIndustry[industry]) {
-          slice = s.byIndustry[industry];
+        if (channel !== "all" && industry !== "all") {
+          const crossKey = `${channel}::${industry}`;
+          slice = (s.byChannelIndustry && s.byChannelIndustry[crossKey]) || emptySlice;
+        } else if (channel !== "all") {
+          slice = s.byChannel[channel] || emptySlice;
+        } else if (industry !== "all") {
+          slice = s.byIndustry[industry] || emptySlice;
         }
 
         const sliceEffectiveCost =
           channel === "all" && industry === "all"
             ? s.effectiveCostPer1kPassableCny
-            : slice.overallPassRate > 0
+            : slice.total > 0 && slice.overallPassRate > 0
               ? Number((s.rawCostPer1kCny / slice.overallPassRate).toFixed(2))
               : null;
+
+        const l2WinRate =
+          s.promptVariant === "guarded" && winInfo ? winInfo.winRate : null;
 
         return {
           summary: s,
           meta,
           slice,
           sliceEffectiveCost,
-          l2WinRate: winInfo ? winInfo.winRate : 0,
+          l2WinRate,
         };
       });
 
@@ -191,7 +208,12 @@
         const cb = b.sliceEffectiveCost ?? 1e9;
         return ca - cb;
       }
-      if (sortBy === "l2WinRate") return b.l2WinRate - a.l2WinRate;
+      if (sortBy === "l2WinRate") {
+        const wa = a.l2WinRate ?? -1;
+        const wb = b.l2WinRate ?? -1;
+        if (wb !== wa) return wb - wa;
+        return b.slice.overallPassRate - a.slice.overallPassRate;
+      }
       if (sortBy === "slop") return a.slice.avgSlopScore - b.slice.avgSlopScore;
       if (b.slice.overallPassRate !== a.slice.overallPassRate) {
         return b.slice.overallPassRate - a.slice.overallPassRate;
@@ -205,27 +227,32 @@
         const tr = document.createElement("tr");
         const tier = row.meta ? row.meta.tier : "value";
         const label = row.meta ? row.meta.label : row.summary.modelId;
+        const hasSamples = row.slice.total > 0;
 
         const tdModel = document.createElement("td");
         tdModel.appendChild(el("strong", null, label));
         tr.appendChild(tdModel);
 
         const tdPass = document.createElement("td");
-        const passCls =
-          row.slice.overallPassRate >= 0.9
-            ? "badge-pass"
-            : row.slice.overallPassRate >= 0.7
-              ? "badge-warn"
-              : "badge-fail";
-        tdPass.appendChild(el("span", `badge ${passCls}`, fmtPct(row.slice.overallPassRate)));
+        if (hasSamples) {
+          const passCls =
+            row.slice.overallPassRate >= 0.9
+              ? "badge-pass"
+              : row.slice.overallPassRate >= 0.7
+                ? "badge-warn"
+                : "badge-fail";
+          tdPass.appendChild(el("span", `badge ${passCls}`, fmtPct(row.slice.overallPassRate)));
+        } else {
+          tdPass.appendChild(el("span", "num-muted", "—"));
+        }
         tr.appendChild(tdPass);
 
         tr.appendChild(el("td", "num-strong", fmtCny(row.sliceEffectiveCost)));
 
         const tdWin = el(
           "td",
-          row.summary.promptVariant === "guarded" ? null : "num-muted",
-          row.summary.promptVariant === "guarded" ? fmtPct(row.l2WinRate) : "未参与"
+          row.l2WinRate !== null ? null : "num-muted",
+          row.l2WinRate !== null ? fmtPct(row.l2WinRate) : "未参与"
         );
         tr.appendChild(tdWin);
 
@@ -241,10 +268,10 @@
         tr.appendChild(tdPrompt);
 
         tr.appendChild(el("td", null, String(row.slice.total)));
-        tr.appendChild(el("td", null, fmtPct(row.slice.compliancePassRate)));
-        tr.appendChild(el("td", null, fmtPct(row.slice.factGroundingPassRate)));
-        tr.appendChild(el("td", null, fmtPct(row.slice.formatPassRate)));
-        tr.appendChild(el("td", null, `${row.slice.avgSlopScore.toFixed(1)} 分`));
+        tr.appendChild(el("td", null, hasSamples ? fmtPct(row.slice.compliancePassRate) : "—"));
+        tr.appendChild(el("td", null, hasSamples ? fmtPct(row.slice.factGroundingPassRate) : "—"));
+        tr.appendChild(el("td", null, hasSamples ? fmtPct(row.slice.formatPassRate) : "—"));
+        tr.appendChild(el("td", null, hasSamples ? `${row.slice.avgSlopScore.toFixed(1)} 分` : "—"));
         tr.appendChild(el("td", null, fmtCny(row.summary.rawCostPer1kCny)));
 
         return tr;
@@ -524,11 +551,14 @@
     );
 
     const cj = data.l2.crossJudge;
+    const mutualText =
+      typeof cj.mutualFlipPairs === "number" ? `，双翻转 ${cj.mutualFlipPairs} 对不计入一致` : "";
     document.getElementById("crossJudgeCallout").textContent =
-      `交叉一致性（${cj.overlappingPairs} 对重叠）：含翻转总体一致率 ${fmtPct(cj.overallAgreementRate)}（κ = ${fmtKappa(cj.overallKappa)}），过滤位置翻转后 ${cj.nonFlippedPairs} 对共识样本一致率跃升至 ${fmtPct(cj.nonFlippedAgreementRate)}（κ = ${fmtKappa(cj.nonFlippedKappa)}）。`;
+      `交叉一致性（${cj.overlappingPairs} 对重叠）：含翻转总体一致率 ${fmtPct(cj.overallAgreementRate)}（κ = ${fmtKappa(cj.overallKappa)}${mutualText}），剔除位置翻转后 ${cj.nonFlippedPairs} 对共识样本一致率跃升至 ${fmtPct(cj.nonFlippedAgreementRate)}（κ = ${fmtKappa(cj.nonFlippedKappa)}）。`;
 
+    const primaryDist = data.l3Human.canonicalPrimaryChoiceDist || data.l3Human.humanChoiceDist;
     document.getElementById("l3StatusNote").textContent =
-      `已完成 ${data.l3Human.annotatedCount} / ${data.l3Human.queueTotal} 题双盲标注（选择分布 A=${data.l3Human.humanChoiceDist.A}，TIE=${data.l3Human.humanChoiceDist.TIE}，B=${data.l3Human.humanChoiceDist.B}）；前 19 题尚未进入间隔不小于 15 的隐藏重测区间，Self-Kappa 如实标为 N/A。`;
+      `已完成 ${data.l3Human.annotatedCount} / ${data.l3Human.queueTotal} 题双盲标注（展示位 A=${data.l3Human.humanChoiceDist.A} / TIE=${data.l3Human.humanChoiceDist.TIE} / B=${data.l3Human.humanChoiceDist.B}；规范主集 A=${primaryDist.A} / TIE=${primaryDist.TIE} / B=${primaryDist.B}）；${data.l3Human.selfKappaNote}。`;
 
     document.getElementById("l3BreakdownBody").replaceChildren(
       ...data.l3Human.perJudge.map((j) => {
@@ -629,7 +659,7 @@
           const catBadgeCls =
             c.category === "l1_false_positive_fix"
               ? "badge-pass"
-              : c.category === "judge_flip" || c.category === "judge_anti_tie"
+              : c.category === "judge_position_flip" || c.category === "anti_tie_bias"
                 ? "badge-warn"
                 : "badge-fail";
           const metaRow = el("div", "case-tags");

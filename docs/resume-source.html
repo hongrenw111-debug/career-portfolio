@@ -107,20 +107,20 @@
       </div>
       <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建评测集与看板：先校准评判尺子与位置偏见，再核算千篇一次可用成本。</div>
       <ul>
-        <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>43.3%→86.7%</strong>、有效成本降 <strong>50.6%</strong>（¥22.97→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
-        <li><strong>L1 校准与 L2 位置互换</strong>：回扫真实产出修复 4 类误杀（v1→v2）；40 对互换测得 Grok 4.7 翻转率 <strong>32.5%</strong>、Gemini 4 Neon 7.7%，剔除后 26 对共识一致率 <strong>100.0%（κ = 1.0）</strong>；19/50 题盲测揭露 Anti-Tie 偏见并标 <code>N/A</code> Self-κ；<strong>79 项单测全绿</strong>（2026-11-20）。</li>
+        <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>40.0%→86.7%</strong>、有效成本降 <strong>54.4%</strong>（¥24.88→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
+        <li><strong>L1 v3 校准与 L2 互换</strong>：359 条离线复扫实现 6 组 Guarded 零误杀回归；40 对互换测得 Grok 4.7 翻转率 <strong>32.5%</strong>、Gemini 7.7%，修复互翻计入后整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；<strong>99 项单测全绿</strong>（2026-12-04）。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-title">GeoShield · 反 GEO 软文洗脑与抗提示注入防御套件<small>GitHub 公开 · PolyForm 非商业许可（商用需授权）</small></div>
-        <div class="item-when">2026.11</div>
+        <div class="item-when">2026.11–12</div>
       </div>
       <div class="item-note">面向 AI 搜索与联网选品的开源防洗脑引擎：清洗网页隐藏注入与 AI 记忆投毒链接，重排伪客观软文与跨站洗稿矩阵。</div>
       <ul>
-        <li>采用无环 Deep Module 架构与 32 文件 AST 边界校验（双系统 CI），交付 <code>--json</code> CLI、<code>mcp&gt;=2.0</code>（4 工具）与 FastAPI 审计台；实现 <code>inspect-link</code> 记忆投毒安检（命中 <code>CRITICAL</code> 96 分）与逐跳 SSRF 校验（封堵 100.64.0.0/10）。</li>
-        <li>自建 5 维真实对抗脚本驱动闭环加固：补齐隐藏类、Unicode 变体与跨行注入清洗，安全科普误报 <strong>100 → 0</strong>；跨站改写洗稿成功聚簇降权（独立评测升至 <strong>#1/#2</strong>）；<strong>22/22 离线测试全绿</strong>（如实标明纯本地 <code>MEDIUM</code> 边界）。</li>
+        <li>采用无环 Deep Module 架构与 33 文件 AST 边界校验（双系统 CI），交付懒加载 CLI、<code>mcp&gt;=2.0</code>（4 工具）与 FastAPI 审计台；实现 <code>inspect-link</code> 记忆投毒安检（<code>CRITICAL</code> 96 分）与全栈 SSRF 防护（封堵 100.64/10、NAT64、<code>fec0::1</code> 与 SearXNG 元数据绕过）。</li>
+        <li>经 5 维实测与两轮对抗闭环加固：补齐隐藏类/Unicode Cf/Cc/伪引号/Markdown 注入与 XML/XSS 防护，安全科普、常规 Emoji 与 <code>@media</code> 误报归零；跨站洗稿成功聚簇降权（独立评测升至 <strong>#1/#2</strong>）；本机 <strong>37/37 离线测试全绿</strong>待推（远端 CI 22 绿，2026-12-04）。</li>
       </ul>
     </div>
   </section>
@@ -169,9 +169,9 @@
       <div class="item">
         <div class="item-head">
           <div class="item-title">ego-win · Windows 浏览器宿主</div>
-          <div class="item-when">未开源 · 63 单测</div>
+          <div class="item-when">未开源 · 106 单测</div>
         </div>
-        <p class="item-note">用 CDP 实现官方 harness 依赖的 15 个原生绑定；上游 SDK 逐字节 vendored（83 万字节未改），63 个单测、上游真实套件 68/69 通过。</p>
+        <p class="item-note">用 CDP 实现官方 harness 15 个原生绑定（83 万字节 SDK 零改动）；106 单测、16/16 真实浏览器组合套与 42 文件脱敏门禁全绿，沉淀 35 条 Windows 踩坑。</p>
       </div>
       <div class="item">
         <div class="item-head">

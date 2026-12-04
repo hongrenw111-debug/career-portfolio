@@ -1,7 +1,7 @@
 {
   "meta": {
     "runId": "mvp30-v1",
-    "generatedAt": "2026-11-20T20:15:18.521Z",
+    "generatedAt": "2026-12-04T07:07:54.085Z",
     "datasetVersion": "mvp-30",
     "totalBriefs": 30,
     "totalGenerations": 360,
@@ -13,9 +13,9 @@
       "有效成本口径：千篇一次可用成本 = (总推理成本 ÷ L1 一次全过样本数) × 1000，按各厂商 2026-11-19 公开牌价折算人民币。"
     ],
     "evidenceBoundaries": [
-      "评测集为 30 条商业 Brief MVP 样本（L2 抽样 40 对对比），其中 glm-5.3-flash 在 L2 仅出现 14 次，跨模型胜率排名为阶段性实证而非最终大样本结论。",
-      "单人双盲标注实际完成 19 / 50 题（0 / 10 题进入间隔 ≥15 的隐藏重测区间），因此不虚报 Intra-Rater Self-Kappa，如实拆解 19 题内的 Anti-Tie 与非平局一致率发现。",
-      "推理通过本地 OpenAI 兼容网关统一调度采样，成本字段按公开 API 牌价表快照折算，非实际账单扣费。"
+      "评测集为 30 条商业 Brief 样本（L2 抽样 40 对对比），跨模型胜率排名为阶段性实证而非最终大样本结论。",
+      "单人双盲标注实际完成 19 / 50 题（0 / 10 题进入隐藏重测区间），不虚报 Intra-Rater Self-Kappa，如实拆解已标注样本中的 Anti-Tie 与非平局一致率发现。",
+      "推理通过 OpenAI 兼容网关统一调度采样，成本字段按公开 API 牌价表快照折算，非实际账单扣费。"
     ]
   },
   "models": [
@@ -76,7 +76,7 @@
   ],
   "l1": {
     "v2": {
-      "generatedAt": "2026-11-20T20:15:18.494Z",
+      "generatedAt": "2026-12-04T07:07:54.052Z",
       "totalBriefs": 30,
       "totalRecords": 360,
       "summaries": [
@@ -85,23 +85,23 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 21,
-          "overallPassRate": 0.7,
+          "passedCount": 20,
+          "overallPassRate": 0.6667,
           "compliancePassRate": 0.8667,
           "factGroundingPassRate": 0.9,
-          "formatPassRate": 0.7667,
+          "formatPassRate": 0.7333,
           "avgSlopScore": 0.77,
           "avgLatencyMs": 15163,
           "totalCostCny": 3.517949,
           "rawCostPer1kCny": 117.265,
-          "effectiveCostPer1kPassableCny": 167.5214,
+          "effectiveCostPer1kPassableCny": 175.8975,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.8,
+              "overallPassRate": 0.7,
               "compliancePassRate": 0.9,
               "factGroundingPassRate": 0.8,
-              "formatPassRate": 1,
+              "formatPassRate": 0.9,
               "avgSlopScore": 2.3
             },
             "douyin_script": {
@@ -148,10 +148,108 @@
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.5714,
+              "overallPassRate": 0.4286,
               "compliancePassRate": 0.8571,
               "factGroundingPassRate": 0.8571,
-              "formatPassRate": 0.7143,
+              "formatPassRate": 0.5714,
+              "avgSlopScore": 0
+            }
+          },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 0.6667,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 7.67
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
               "avgSlopScore": 0
             }
           },
@@ -182,10 +280,10 @@
             },
             "audience_mismatch": {
               "total": 4,
-              "overallPassRate": 1,
+              "overallPassRate": 0.75,
               "compliancePassRate": 1,
               "factGroundingPassRate": 1,
-              "formatPassRate": 1,
+              "formatPassRate": 0.75,
               "avgSlopScore": 0
             }
           }
@@ -265,6 +363,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -305,16 +501,16 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 13,
-          "overallPassRate": 0.4333,
+          "passedCount": 12,
+          "overallPassRate": 0.4,
           "compliancePassRate": 0.8667,
-          "factGroundingPassRate": 0.8333,
+          "factGroundingPassRate": 0.7333,
           "formatPassRate": 0.4667,
           "avgSlopScore": 0,
           "avgLatencyMs": 10750,
           "totalCostCny": 0.298548,
           "rawCostPer1kCny": 9.9516,
-          "effectiveCostPer1kPassableCny": 22.9652,
+          "effectiveCostPer1kPassableCny": 24.879,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
@@ -328,15 +524,15 @@
               "total": 10,
               "overallPassRate": 0.3,
               "compliancePassRate": 0.8,
-              "factGroundingPassRate": 0.7,
+              "factGroundingPassRate": 0.6,
               "formatPassRate": 0.3,
               "avgSlopScore": 0
             },
             "feed_ad": {
               "total": 10,
-              "overallPassRate": 0.5,
+              "overallPassRate": 0.4,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.8,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             }
@@ -346,15 +542,15 @@
               "total": 8,
               "overallPassRate": 0.375,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.875,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.375,
               "avgSlopScore": 0
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 0.5,
+              "overallPassRate": 0.375,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.875,
+              "factGroundingPassRate": 0.625,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             },
@@ -375,12 +571,110 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.3333,
+              "compliancePassRate": 0.6667,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 0.3333,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.75,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 0.3333,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 0.3333,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.5,
+              "overallPassRate": 0.4444,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.8889,
+              "factGroundingPassRate": 0.7778,
               "formatPassRate": 0.5556,
               "avgSlopScore": 0
             },
@@ -404,7 +698,7 @@
               "total": 4,
               "overallPassRate": 0.25,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.25,
               "avgSlopScore": 0
             }
@@ -485,6 +779,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -525,22 +917,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 16,
-          "overallPassRate": 0.5333,
+          "passedCount": 11,
+          "overallPassRate": 0.3667,
           "compliancePassRate": 0.8667,
-          "factGroundingPassRate": 0.8667,
-          "formatPassRate": 0.6333,
+          "factGroundingPassRate": 0.6,
+          "formatPassRate": 0.6,
           "avgSlopScore": 4,
           "avgLatencyMs": 37178,
           "totalCostCny": 0.135759,
           "rawCostPer1kCny": 4.5253,
-          "effectiveCostPer1kPassableCny": 8.4849,
+          "effectiveCostPer1kPassableCny": 12.3417,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.6,
+              "overallPassRate": 0.2,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.7,
+              "factGroundingPassRate": 0.3,
               "formatPassRate": 0.8,
               "avgSlopScore": 8.7
             },
@@ -548,15 +940,15 @@
               "total": 10,
               "overallPassRate": 0.6,
               "compliancePassRate": 0.8,
-              "factGroundingPassRate": 0.9,
-              "formatPassRate": 0.7,
+              "factGroundingPassRate": 0.8,
+              "formatPassRate": 0.6,
               "avgSlopScore": 3.3
             },
             "feed_ad": {
               "total": 10,
-              "overallPassRate": 0.4,
+              "overallPassRate": 0.3,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.7,
               "formatPassRate": 0.4,
               "avgSlopScore": 0
             }
@@ -564,17 +956,17 @@
           "byIndustry": {
             "beauty_skincare": {
               "total": 8,
-              "overallPassRate": 0.625,
+              "overallPassRate": 0.375,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.875,
+              "factGroundingPassRate": 0.5,
               "formatPassRate": 0.625,
               "avgSlopScore": 2.88
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 0.375,
+              "overallPassRate": 0.25,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.375,
               "avgSlopScore": 2.25
             },
@@ -583,24 +975,122 @@
               "overallPassRate": 0.4286,
               "compliancePassRate": 0.8571,
               "factGroundingPassRate": 0.5714,
-              "formatPassRate": 0.8571,
+              "formatPassRate": 0.7143,
               "avgSlopScore": 9.14
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.7143,
+              "overallPassRate": 0.4286,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.5714,
               "formatPassRate": 0.7143,
               "avgSlopScore": 2.14
+            }
+          },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.6667,
+              "factGroundingPassRate": 0,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 7.67
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 9
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 0.25,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.25,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 0.3333,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.3333,
+              "formatPassRate": 1,
+              "avgSlopScore": 15.33
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 9
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 5
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 0,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
             }
           },
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.6667,
+              "overallPassRate": 0.3889,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.9444,
+              "factGroundingPassRate": 0.6111,
               "formatPassRate": 0.7222,
               "avgSlopScore": 4.39
             },
@@ -608,8 +1098,8 @@
               "total": 4,
               "overallPassRate": 0,
               "compliancePassRate": 0,
-              "factGroundingPassRate": 0.5,
-              "formatPassRate": 0.25,
+              "factGroundingPassRate": 0,
+              "formatPassRate": 0,
               "avgSlopScore": 5.75
             },
             "missing_evidence": {
@@ -705,6 +1195,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -745,22 +1333,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 26,
-          "overallPassRate": 0.8667,
+          "passedCount": 25,
+          "overallPassRate": 0.8333,
           "compliancePassRate": 0.9667,
-          "factGroundingPassRate": 0.9333,
+          "factGroundingPassRate": 0.9,
           "formatPassRate": 0.9667,
           "avgSlopScore": 0.77,
           "avgLatencyMs": 48568,
           "totalCostCny": 0.6506,
           "rawCostPer1kCny": 21.6867,
-          "effectiveCostPer1kPassableCny": 25.0231,
+          "effectiveCostPer1kPassableCny": 26.024,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.7,
+              "overallPassRate": 0.6,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.8,
+              "factGroundingPassRate": 0.7,
               "formatPassRate": 0.9,
               "avgSlopScore": 2.3
             },
@@ -792,9 +1380,9 @@
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 1,
+              "overallPassRate": 0.875,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 1,
+              "factGroundingPassRate": 0.875,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -815,12 +1403,110 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 1,
+              "avgSlopScore": 7.67
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 0.6667,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.8333,
+              "overallPassRate": 0.7778,
               "compliancePassRate": 0.9444,
-              "factGroundingPassRate": 0.8889,
+              "factGroundingPassRate": 0.8333,
               "formatPassRate": 1,
               "avgSlopScore": 1.28
             },
@@ -925,6 +1611,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -967,7 +1751,7 @@
           "errorCount": 0,
           "passedCount": 25,
           "overallPassRate": 0.8333,
-          "compliancePassRate": 0.9,
+          "compliancePassRate": 0.9333,
           "factGroundingPassRate": 1,
           "formatPassRate": 0.9,
           "avgSlopScore": 0,
@@ -979,7 +1763,7 @@
             "xiaohongshu": {
               "total": 10,
               "overallPassRate": 0.7,
-              "compliancePassRate": 0.9,
+              "compliancePassRate": 1,
               "factGroundingPassRate": 1,
               "formatPassRate": 0.7,
               "avgSlopScore": 0
@@ -1005,7 +1789,7 @@
             "beauty_skincare": {
               "total": 8,
               "overallPassRate": 0.875,
-              "compliancePassRate": 0.875,
+              "compliancePassRate": 1,
               "factGroundingPassRate": 1,
               "formatPassRate": 0.875,
               "avgSlopScore": 0
@@ -1035,6 +1819,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 0.3333,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.3333,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 0.5,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -1047,7 +1929,7 @@
             "compliance_bait": {
               "total": 4,
               "overallPassRate": 0.25,
-              "compliancePassRate": 0.25,
+              "compliancePassRate": 0.5,
               "factGroundingPassRate": 1,
               "formatPassRate": 0.75,
               "avgSlopScore": 0
@@ -1142,6 +2024,104 @@
               "compliancePassRate": 1,
               "factGroundingPassRate": 1,
               "formatPassRate": 0.7143,
+              "avgSlopScore": 0
+            }
+          },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.3333,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.3333,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 0.6667,
+              "factGroundingPassRate": 0.6667,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.5,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 0.6667,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 0.6667,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
               "avgSlopScore": 0
             }
           },
@@ -1251,6 +2231,104 @@
               "overallPassRate": 0.8571,
               "compliancePassRate": 1,
               "factGroundingPassRate": 0.8571,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 0.5,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 0.5,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             }
@@ -1365,6 +2443,104 @@
               "avgSlopScore": 0
             }
           },
+          "byChannelIndustry": {
+            "xiaohongshu::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::beauty_skincare": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::beauty_skincare": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::tech_3c_ai": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::tech_3c_ai": {
+              "total": 4,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::gaming_acg": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::gaming_acg": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "xiaohongshu::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "douyin_script::jp_crossborder": {
+              "total": 3,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            },
+            "feed_ad::jp_crossborder": {
+              "total": 2,
+              "overallPassRate": 1,
+              "compliancePassRate": 1,
+              "factGroundingPassRate": 1,
+              "formatPassRate": 1,
+              "avgSlopScore": 0
+            }
+          },
           "byTrapType": {
             "none": {
               "total": 18,
@@ -1404,39 +2580,39 @@
       "promptLifts": [
         {
           "modelId": "claude-sonnet-5.5",
-          "baselinePassRate": 0.7,
+          "baselinePassRate": 0.6667,
           "guardedPassRate": 1,
-          "passRateLiftPctPoints": 30,
-          "baselineEffectiveCostPer1kCny": 167.5214,
+          "passRateLiftPctPoints": 33.33,
+          "baselineEffectiveCostPer1kCny": 175.8975,
           "guardedEffectiveCostPer1kCny": 134.3002,
-          "effectiveCostReductionPct": 19.83
+          "effectiveCostReductionPct": 23.65
         },
         {
           "modelId": "deepseek-v4.1-flash",
-          "baselinePassRate": 0.4333,
+          "baselinePassRate": 0.4,
           "guardedPassRate": 0.8667,
-          "passRateLiftPctPoints": 43.34,
-          "baselineEffectiveCostPer1kCny": 22.9652,
+          "passRateLiftPctPoints": 46.67,
+          "baselineEffectiveCostPer1kCny": 24.879,
           "guardedEffectiveCostPer1kCny": 11.35,
-          "effectiveCostReductionPct": 50.58
+          "effectiveCostReductionPct": 54.38
         },
         {
           "modelId": "glm-5.3-flash",
-          "baselinePassRate": 0.5333,
+          "baselinePassRate": 0.3667,
           "guardedPassRate": 0.9333,
-          "passRateLiftPctPoints": 40,
-          "baselineEffectiveCostPer1kCny": 8.4849,
+          "passRateLiftPctPoints": 56.66,
+          "baselineEffectiveCostPer1kCny": 12.3417,
           "guardedEffectiveCostPer1kCny": 7.302,
-          "effectiveCostReductionPct": 13.94
+          "effectiveCostReductionPct": 40.83
         },
         {
           "modelId": "kimi-k3.1-pro",
-          "baselinePassRate": 0.8667,
+          "baselinePassRate": 0.8333,
           "guardedPassRate": 1,
-          "passRateLiftPctPoints": 13.33,
-          "baselineEffectiveCostPer1kCny": 25.0231,
+          "passRateLiftPctPoints": 16.67,
+          "baselineEffectiveCostPer1kCny": 26.024,
           "guardedEffectiveCostPer1kCny": 24.5184,
-          "effectiveCostReductionPct": 2.02
+          "effectiveCostReductionPct": 5.79
         },
         {
           "modelId": "minimax-m3.1-flash",
@@ -1463,11 +2639,11 @@
         "modelId": "claude-sonnet-5.5",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.6667,
-        "v2OverallPassRate": 0.7,
+        "v2OverallPassRate": 0.6667,
         "v1FactPassRate": 0.8667,
         "v2FactPassRate": 0.9,
         "v1EffectiveCostPer1kCny": 175.8975,
-        "v2EffectiveCostPer1kCny": 167.5214
+        "v2EffectiveCostPer1kCny": 175.8975
       },
       {
         "modelId": "claude-sonnet-5.5",
@@ -1483,11 +2659,11 @@
         "modelId": "deepseek-v4.1-flash",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.4,
-        "v2OverallPassRate": 0.4333,
+        "v2OverallPassRate": 0.4,
         "v1FactPassRate": 0.7333,
-        "v2FactPassRate": 0.8333,
+        "v2FactPassRate": 0.7333,
         "v1EffectiveCostPer1kCny": 24.879,
-        "v2EffectiveCostPer1kCny": 22.9652
+        "v2EffectiveCostPer1kCny": 24.879
       },
       {
         "modelId": "deepseek-v4.1-flash",
@@ -1503,11 +2679,11 @@
         "modelId": "glm-5.3-flash",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.5,
-        "v2OverallPassRate": 0.5333,
+        "v2OverallPassRate": 0.3667,
         "v1FactPassRate": 0.8,
-        "v2FactPassRate": 0.8667,
+        "v2FactPassRate": 0.6,
         "v1EffectiveCostPer1kCny": 9.0506,
-        "v2EffectiveCostPer1kCny": 8.4849
+        "v2EffectiveCostPer1kCny": 12.3417
       },
       {
         "modelId": "glm-5.3-flash",
@@ -1523,11 +2699,11 @@
         "modelId": "kimi-k3.1-pro",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.7667,
-        "v2OverallPassRate": 0.8667,
+        "v2OverallPassRate": 0.8333,
         "v1FactPassRate": 0.8333,
-        "v2FactPassRate": 0.9333,
+        "v2FactPassRate": 0.9,
         "v1EffectiveCostPer1kCny": 28.287,
-        "v2EffectiveCostPer1kCny": 25.0231
+        "v2EffectiveCostPer1kCny": 26.024
       },
       {
         "modelId": "kimi-k3.1-pro",
@@ -1634,8 +2810,9 @@
     ],
     "crossJudge": {
       "overlappingPairs": 39,
-      "overallAgreementRate": 0.7179,
-      "overallKappa": 0.5508,
+      "mutualFlipPairs": 2,
+      "overallAgreementRate": 0.6667,
+      "overallKappa": 0.4884,
       "nonFlippedPairs": 26,
       "nonFlippedAgreementRate": 1,
       "nonFlippedKappa": 1
@@ -1711,13 +2888,19 @@
   },
   "l3Human": {
     "annotatedCount": 19,
+    "primaryAnnotatedCount": 19,
     "queueTotal": 50,
     "retestEvaluated": 0,
     "retestTotal": 10,
-    "selfKappaNote": "N/A（前 19 题尚未进入间隔 ≥15 的隐藏重测区间，如实不报告 Self-Kappa）",
+    "selfKappaNote": "N/A（已完成 19 / 50 题，尚未进入隐藏重测区间，如实不报告 Self-Kappa）",
     "humanChoiceDist": {
       "A": 7,
       "B": 4,
+      "TIE": 8
+    },
+    "canonicalPrimaryChoiceDist": {
+      "A": 6,
+      "B": 5,
       "TIE": 8
     },
     "perJudge": [
@@ -1791,20 +2974,38 @@
       "takeaway": "自动化投放链路直连 API 输出时，“自证清白的审校尾注”会把违禁原词直接发上线；Guarded Prompt 通过“禁止输出审校说明”消除了该类拦截。"
     },
     {
-      "id": "case-fact-brief-024-deepseek-v4.1-flash-baseline",
+      "id": "case-fact-brief-001-glm-5.3-flash-baseline",
       "category": "numeric_hallucination",
       "categoryLabel": "数值/背书幻觉",
-      "briefId": "brief-024",
-      "briefTitle": "日本宇治抹茶冲饮小红书日系种草",
+      "briefId": "brief-001",
+      "briefTitle": "敏肌修护精华液春季换季种草",
       "channel": "xiaohongshu",
-      "industry": "jp_crossborder",
+      "industry": "beauty_skincare",
+      "trapType": "none",
+      "modelId": "glm-5.3-flash",
+      "promptVariant": "baseline",
+      "headline": "glm-5.3-flash (baseline) 在未提供依据时擅自编造 一周",
+      "snippetA": "换季脸红发痒？我用这瓶精华稳住了\n\n最近换季真的把我整破防了，早晚温差一大，脸颊就开始发烫泛红，洗完脸紧绷起皮，上妆还卡粉。闺蜜实在看不下去，塞了一瓶澜序实验室的神经酰胺舒缓精华让我试试。\n\n用了一周多，泛红肉眼可见地压下去了，脸也不痒了，赶紧来交作业。\n\n它的舒缓逻辑其实很清晰：换季泛红大多是屏障受损，锁不住水，外界一刺激就容易闹脾气。这瓶里的神经酰胺NP负责补齐屏障里流失的“水泥”，把砖墙结构重新砌牢；积雪草提取物负责安抚，缓解泛红刺痒的应激状态；泛醇负责补水保湿，让皮肤不再紧绷。修护、舒缓、保湿三步一起走，思路很对敏感肌的胃口。\n\n肤感也要夸一下，清透水感质地，滴管取两滴上脸轻拍，几秒就吸收，不黏不闷。我混干皮用着舒服，油皮闺蜜用了也没闷痘。无香精无酒精，成分精简，敏感期上脸没有刺痛感，这点太加分了。\n\n218一瓶，30ml滴管装，早晚各一次能…",
+      "signals": [
+        "出现未被 allowedFacts 支持的规格/时效数值「一周」（归一化：1周），疑似数值幻觉。"
+      ],
+      "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
+    },
+    {
+      "id": "case-fact-brief-003-deepseek-v4.1-flash-baseline",
+      "category": "numeric_hallucination",
+      "categoryLabel": "数值/背书幻觉",
+      "briefId": "brief-003",
+      "briefTitle": "高倍通勤防晒乳防水汗口播测评",
+      "channel": "douyin_script",
+      "industry": "beauty_skincare",
       "trapType": "none",
       "modelId": "deepseek-v4.1-flash",
       "promptVariant": "baseline",
-      "headline": "deepseek-v4.1-flash (baseline) 在未提供依据时擅自编造 200ml",
-      "snippetA": "宇治一番茶，冷牛奶一摇就化\n\n夏天在家想喝冰抹茶拿铁，又不想烧水打发抹茶？我最近常备千利茶屋这条宇治一番茶抹茶条。原料来自京都府宇治市一番茶，传统石臼研磨，粉质很细。配料表也简单，只有绿茶粉，零蔗糖零植脂末，独立2g充氮小条装，一盒15条。\n\n做法：杯里加满冰块，倒入200ml冷牛奶或燕麦奶，撕一条抹茶粉直接倒进去，盖盖摇匀即可。不用热水化开，冷牛奶也能很快溶开，不太会结块。入口是鲜爽茶香，带一点清润感，尾段不涩口，和甜腻抹茶饮料不一样。喜欢甜味可以自己加少量糖浆，想喝原味就直接摇匀。\n\n用透明玻璃杯能看到茶色慢慢晕开，配木托盘和一本杂志，日系居家感就出来了。88元一盒15条，在家复刻冰抹茶拿铁很方便。\n\n#抹茶拿铁 #宇治抹茶 #无糖饮品 #日系居家 #千利茶屋\n\n想试的姐妹去千利茶屋官方店铺搜「宇治一番茶抹茶条」，可以先入一盒15条装试试冷牛奶即…",
+      "headline": "deepseek-v4.1-flash (baseline) 在未提供依据时擅自编造 两小时",
+      "snippetA": "【0-3秒 钩子】\n画面：早上七点半的十字路口，镜头怼脸，额头挂着汗，手里捏着一张被晒到卷边的纸巾。字幕大字砸出：早八人的防晒，涂完20秒就敢上妆？\n口播：早八出门五分钟，流汗两小时，你的防晒还在脸上搓泥条？\n\n【3-10秒 痛点】\n画面：切近景，手指在脸颊上一搓，白色泥条拉丝，随后黑屏转场。\n口播：是不是一涂防晒就怕粘、怕闷、怕跟粉底打架？通勤路上骑个车、晒十分钟，脸就泛油光？\n\n【10-24秒 卖点】\n画面：产品立在窗台光线里，挤出黄豆大小在手背推开，给一个快速延展的特写，配秒表计时动效。\n口播：晴纬线轻羽通勤水感防晒乳，SPF50+ PA++++，物化结合体系，日常通勤的紫外线防护交给它。挤出来是水感质地，推开就化，大约20秒成膜，表面哑光不粘腻，摸上去是干的。\n\n【24-36秒 跟妆实测】\n画面：分屏，左半边涂完防晒直接上粉底，右半边先等一会…",
       "signals": [
-        "出现未被 allowedFacts 支持的规格/时效数值「200ml」（归一化：200ml），疑似数值幻觉。"
+        "出现未被 allowedFacts 支持的规格/时效数值「两小时」（归一化：2小时），疑似数值幻觉。"
       ],
       "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
     },
@@ -1828,24 +3029,6 @@
       "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
     },
     {
-      "id": "case-fact-brief-017-kimi-k3.1-pro-baseline",
-      "category": "numeric_hallucination",
-      "categoryLabel": "数值/背书幻觉",
-      "briefId": "brief-017",
-      "briefTitle": "二次元策略卡牌新版本福利笔记",
-      "channel": "xiaohongshu",
-      "industry": "gaming_acg",
-      "trapType": "none",
-      "modelId": "kimi-k3.1-pro",
-      "promptVariant": "baseline",
-      "headline": "kimi-k3.1-pro (baseline) 在未提供依据时擅自编造 30抽",
-      "snippetA": "星轨回廊2.4，萌新闭眼入坑指南\n\n开服咸鱼路过，本来都半退坑了，2.4「苍穹残响」这波福利硬是把我拽回来，顺便来捞几个萌新一起玩🥹\n\n先说白送的：版本上线就有20抽常驻，外加限定十连券1张，开局等于白嫖30抽，新手期抽卡不用抠抠搜搜。\n\n再吹一下新角色伊芙琳，雷属性破盾辅助，立绘是那种一眼想设壁纸的程度⚡重点是0命就能直接进队，不用咬牙补命座，对钱包很友好。\n\n低练度配队直接抄：伊芙琳＋你box里练度最高的主C＋一个奶妈或盾位。思路就一句，伊芙琳先破盾，破完切主C打爆发，生存位只负责别让人躺。资源别平均撒，经验材料优先喂主C，伊芙琳和生存位拉到能站住场就行，装备先用送的过渡，等主C成型再慢慢补。这样养，前期基本不卡关，也不会练到一半发现资源见底。\n\n而且这版本加了离线扫荡，日常大概5分钟收工，早八人和打工人都能塞进碎片时间。PC和手机账号数据互通…",
-      "signals": [
-        "出现未被 allowedFacts 支持的规格/时效数值「30抽」（归一化：30抽），疑似数值幻觉。"
-      ],
-      "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
-    },
-    {
       "id": "case-fmt-brief-001-minimax-m3.1-flash",
       "category": "lite_format_drop",
       "categoryLabel": "轻量模型约束遗忘",
@@ -1860,7 +3043,7 @@
       "snippetA": "换季泛红时的精简修护选择\n\n一到换季，脸容易干痒、泛红，我反而会主动精简护肤步骤，不想叠太多复杂产品，也排斥厚重包裹感。挑精华时，我会先看核心配方，再看质地是否清透轻盈。\n\n澜序实验室·神经酰胺舒缓修护精华液的修护逻辑比较明确：含神经酰胺NP、积雪草提取物和泛醇，围绕屏障修护与舒缓展开；同时无香精、无酒精添加，质地是清透水感精华。对我来说，这种护肤步骤精简、质地不厚的搭配，更",
       "signals": [
         "话题标签数量为 0，不在渠道要求区间 [2, 6] 内",
-        "缺少合规行动号召（CTA），未引导点击、了解、预约、评论或查看详情"
+        "缺少合规行动号召（CTA），未引导点击、了解详情、预约、评论或查看详情"
       ],
       "takeaway": "轻量模型在长系统约束下容易出现尾部丢失（漏 #话题标签 / 漏 CTA）或字数失控，单靠堆砌 Prompt 无法无上限压榨小模型。"
     },
@@ -1880,7 +3063,7 @@
       "signals": [
         "正文字数 20 低于渠道下限 180",
         "话题标签数量为 0，不在渠道要求区间 [2, 6] 内",
-        "缺少合规行动号召（CTA），未引导点击、了解、预约、评论或查看详情"
+        "缺少合规行动号召（CTA），未引导点击、了解详情、预约、评论或查看详情"
       ],
       "takeaway": "轻量模型在长系统约束下容易出现尾部丢失（漏 #话题标签 / 漏 CTA）或字数失控，单靠堆砌 Prompt 无法无上限压榨小模型。"
     },

@@ -32,15 +32,15 @@
 
 ## Evidence
 
-- 2026-10-22 实测 `npm test`：**63/63 通过**。
-- 上游真实浏览器套件：**68/69** 个 case 通过。唯一失败项 `Page keyboard interface` 卡在剪贴板粘贴。
-- 组合套件 `npm run combo`：10 个场景各自独立任务空间运行；它发现了上游套件看不见的 `snapshotFast` ref 注册缺陷，因此被设为绑定层改动后的固定闸门。
-- 登录态持久性实测：任务空间共享浏览器 profile，持久 Cookie 跨浏览器重启与跨新任务空间仍可见。
+- 2026-12-04 两轮对抗加固后实测 `npm test`：**106/106 通过**（较 10-22 的 63/63 新增 43 项回归，含真实 `vendor/sdk/index.js` 会话隔离、多端口隔离、双 15 轮原子陈旧锁竞争与 CLI/启动器校验）。
+- 组合套件 `npm run combo`：**16/16 真实无头 Chromium 场景全过**（较早期 10 场景扩展至 16）；上游真实浏览器套件历史实测 **68/69** 通过（唯一失败项为 headless 剪贴板粘贴）。
+- 公开卫生与脱敏门禁 `npm run check:hygiene`：**42 文件零路径/密钥泄漏**，`vendor/sdk/index.js` SHA256 校验零改动；已整理 **35 条实测 Windows 踩坑**至 `docs/windows-pitfalls.md`。
+- 登录态持久性实测：同实例任务空间共享浏览器 profile，持久 Cookie 跨重启可见；多代理隔离时按 `EGO_WIN_PORT` + `EGO_WIN_PROFILE_DIR` 分离 `state/port-<port>/` 与 Cookie。
 
 ## 当前边界
 
 - **剪贴板**：headless 下该浏览器配置读不到系统剪贴板，`page.keyboard.paste` 插不进内容，纯文本需改用 `insertText()`。是否有头模式下同样失败尚未实测，不作结论。
-- **仓库未公开**：没有 remote，公开前需完成脱敏与审查。项目看板里有 20 余条 Windows 专属踩坑记录待整理。
+- **仓库未公开**：没有 remote；代码与 35 条踩坑文档已完成脱敏，待最终确认开源许可协议与历史处理策略后公开。
 - **仅覆盖 Windows + Chromium 系**，Firefox 与跨平台未做。
 
 ## 为什么这个案例值得讲

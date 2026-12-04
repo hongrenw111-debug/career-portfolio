@@ -61,9 +61,9 @@
 
       <div class="ledger-grid" id="findingsGrid" aria-label="核心实测账本">
         <div class="ledger-cell ledger-cell-lead">
-          <div class="ledger-value">-50.6%</div>
+          <div class="ledger-value">-54.4%</div>
           <div class="ledger-label">DeepSeek 有效成本降幅</div>
-          <div class="ledger-note">Guarded 护栏把通过率从 43.3% 拉升到 86.7%，千篇成本降至 ¥11.35。</div>
+          <div class="ledger-note">Guarded 护栏把通过率从 40.0% 拉升到 86.7%，千篇成本降至 ¥11.35。</div>
         </div>
         <div class="ledger-cell">
           <div class="ledger-value">359 / 360</div>
@@ -288,10 +288,10 @@
           </div>
           <div class="roi-stage" id="roiChartWrap">
             <ul class="static-chart-summary">
-              <li>DeepSeek V4.1 Flash 使用护栏提示词后通过率提升 43.3 个百分点，千篇有效成本降低 50.6%。</li>
-              <li>GLM 5.3 Flash 使用护栏提示词后通过率提升 40.0 个百分点，千篇有效成本降低 13.9%。</li>
-              <li>Claude Sonnet 5.5 使用护栏提示词后通过率提升 30.0 个百分点，千篇有效成本降低 19.8%。</li>
-              <li>Kimi K3.1 Pro 使用护栏提示词后通过率提升 13.3 个百分点，千篇有效成本降低 2.0%。</li>
+              <li>DeepSeek V4.1 Flash 使用护栏提示词后通过率提升 46.7 个百分点，千篇有效成本降低 54.4%。</li>
+              <li>GLM 5.3 Flash 使用护栏提示词后通过率提升 56.7 个百分点，千篇有效成本降低 40.8%。</li>
+              <li>Claude Sonnet 5.5 使用护栏提示词后通过率提升 33.3 个百分点，千篇有效成本降低 23.6%。</li>
+              <li>Kimi K3.1 Pro 使用护栏提示词后通过率提升 16.7 个百分点，千篇有效成本降低 5.8%。</li>
               <li>Qwen 3.8 Max 在基线组已达 96.7%，使用护栏后升至 100.0% 而有效成本反升 52.9%。</li>
               <li>MiniMax M3.1 Flash 使用护栏后通过率回落 6.7 个百分点，有效成本反升 44.2%。</li>
             </ul>
@@ -324,14 +324,14 @@
             </div>
           </div>
           <div class="callout-strip" id="crossJudgeCallout">
-            交叉一致性（39 对重叠）：含翻转总体一致率 71.8%（κ = 0.551），剔除位置翻转后 26 对共识样本一致率跃升至 100.0%（κ = 1.000）。
+            交叉一致性（39 对重叠）：含翻转总体一致率 66.7%（κ = 0.488，双翻转 2 对不计入一致），剔除位置翻转后 26 对共识样本一致率跃升至 100.0%（κ = 1.000）。
           </div>
         </div>
 
         <div class="calibration-block">
           <h3>L3 人工双盲标注（19 / 50 题）与 Anti-Tie 实证</h3>
           <p class="calibration-note" id="l3StatusNote">
-            已完成 19 / 50 题双盲标注（选择分布 A=7，TIE=8，B=4）；前 19 题尚未进入间隔不小于 15 的隐藏重测区间，因此 Self-Kappa 明确标为 N/A。
+            已完成 19 / 50 题双盲标注（展示位 A=7 / TIE=8 / B=4；规范主集 A=6 / TIE=8 / B=5）；尚未进入隐藏重测区间，因此 Self-Kappa 明确标为 N/A。
           </p>
           <div class="table-frame">
             <table class="data-table compact">
@@ -456,7 +456,7 @@
     <div class="container colophon-inner">
       <div class="colophon-meta">
         <strong>adbench-zh</strong>
-        <span>纯静态数据看板（无后端、无跟踪脚本，源码仓库待整理公开）</span>
+        <span>MIT 开源许可，纯静态数据看板（无后端、无跟踪脚本）</span>
       </div>
       <span id="footerGeneratedAt">数据快照生成于 mvp30-v1</span>
     </div>

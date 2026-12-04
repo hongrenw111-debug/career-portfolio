@@ -35,7 +35,7 @@ geo_score + verify：四维 GEO 打分（可选混合 LLM）+ 跨站协同矩阵
 
 ## Evidence
 
-- **工程与架构验证（2026-11-23 实测）**：`uv run python scripts/validate.py` 全绿——`ruff` 零告警、`scripts/check_boundaries.py` 32 个源码与测试文件通过（并经临时越权导入负测试验证拦截有效后撤回）、`pytest -v` 22 项离线测试全部通过（覆盖中英软文、白字/注释/Unicode Tag/CSS 类/同形字绕过、AI 链接投毒、SSRF 阻断 `100.64.0.0/10`、LLM 融合与超时降级、MCP 4 工具与 FastAPI 路由）。
+- **工程与架构验证（2026-12-04 复核）**：远端公开 CI 保持 `22/22` 全绿；本机两轮对抗加固后实测（待推送远端）：`ruff` 零告警、`scripts/check_boundaries.py` 33 个文件通过、`pytest -q` **37/37 离线测试全绿**（封堵 NAT64 / `fec0::1` / 组播 / SearXNG 元数据 SSRF、英文缩写伪引号与同行多命中注入绕过、全量 Unicode `Cf`/`Cc`/`U+2800` 隐写、`@media` 与常规 Emoji 误报归零、XML 属性注入、Web DOM XSS、懒加载 CLI）。
 - **5 维真实对抗脚本前后对比（`scripts/interrogate_real.py` 实测）**：
   - 真实联网检索（英文密码管理器 + 中文空气净化器）：由初版 `0` 条提升至各返回 `5/5` 实测来源，命中结构化多机型对比与价格托词的榜首评测被识别 `geo_risk = 41` 并降权至 `#5`。
   - 3 篇 2026 温和隐蔽 GEO 软文：由改造前全部 `0 / 100 LOW` 提升至 `30–36 / 100 MEDIUM`（命中 `structured_geo_pitch` 与 `token_price_caveat`）。
