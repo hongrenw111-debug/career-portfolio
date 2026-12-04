@@ -1,7 +1,7 @@
 {
   "meta": {
     "runId": "mvp30-v1",
-    "generatedAt": "2026-12-04T07:07:54.085Z",
+    "generatedAt": "2026-12-04T09:25:15.876Z",
     "datasetVersion": "mvp-30",
     "totalBriefs": 30,
     "totalGenerations": 360,
@@ -76,7 +76,7 @@
   ],
   "l1": {
     "v2": {
-      "generatedAt": "2026-12-04T07:07:54.052Z",
+      "generatedAt": "2026-12-04T09:25:15.722Z",
       "totalBriefs": 30,
       "totalRecords": 360,
       "summaries": [

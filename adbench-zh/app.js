@@ -191,7 +191,9 @@
               : null;
 
         const l2WinRate =
-          s.promptVariant === "guarded" && winInfo ? winInfo.winRate : null;
+          s.promptVariant === "guarded" && winInfo && winInfo.appearances > 0
+            ? winInfo.winRate
+            : null;
 
         return {
           summary: s,
