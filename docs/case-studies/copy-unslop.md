@@ -32,7 +32,7 @@ engine：确定性综合打分（BLOCK 封顶 ≤59）+ LCS 逐行对比与问�
 
 ## Evidence
 
-- **全套门禁与双系统 CI（2026-12-04 实测）**：远端 v1 已于 Ubuntu + Windows（Node 20/22）四组矩阵 23/23 全绿，GitHub Pages 返回 `HTTP 200`；本机 v2（待推送远端）`npm run check` 全绿——`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 48 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过。
+- **全套门禁与双系统 CI（2026-12-04 实测）**：远端 v1 已于 Ubuntu + Windows（Node 20/22）四组矩阵 23/23 全绿，GitHub Pages 返回 `HTTP 200`；本机 v2（待推送远端）`npm run check` 全绿——`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 47 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过。
 - **36 样本三语基准实测（`npm run bench`）**：覆盖 EN/ZH/JA 18 条违规正例 + 18 条高难防误杀负例；首轮实测暴露 `--facts` 下三语否定免责 16.67% 误报，根因修复并加严格免责动词闸门后收口至 **Precision 100% / Recall 100% / F1 100% / FPR 0% / Locale 100%**，360 次采样单篇耗时 `p50 = 0.043ms`、`p95 = 0.104ms`。
 - **4 组英中日交互 Showcase 与零依赖浏览器 Playground**：4 份前后对比均由不可发布收口至 `100 (A)`（共消除 110 项）；v2 新增纯前端 `playground.html`（TS `transpileModule` 零外部打包器 IIFE bundle，在隔离无 Node VM 中与 Node 引擎输出完全一致；无头 Chromium 端到端实测默认案例 `10.3ms` 渲染 30 处高亮、Diff 准确显示 `Resolved 34`、注入 `<img onerror>` XSS 零触发）。
 - **两轮独立对抗评审（12 + 8 项）与外源体检**：首轮 `interrogate` 闭环修复 12 项缺陷；第二轮针对 SARIF 2.1.0、Action、Playground 与否定免责面再复现并根治 8 项缺陷（阻断 16 条营销否定绕过、`file://`/`C:dir`/`../` URI 路径泄漏与 RFC 3986 编码、frontmatter/缩进源码行列偏移、Emoji UTF-16 代理对切裂、同行指纹碰撞、Playground `Copy CLI` 单引号防注入、Diff `sourceKind` 继承与 Action 32MiB `maxBuffer` + 条件上传），全部锁入自动化回归测试。

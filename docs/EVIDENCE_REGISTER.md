@@ -253,7 +253,7 @@
 ### 可公开事实
 
 - **A**：GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 许可·支持商业双许可），远端 v1 四组 CI（23/23）全绿，GitHub Pages 在线演示站 `https://hongrenw111-debug.github.io/copy-unslop/` 实测返回 `HTTP 200`。
-- **A**：2026-12-04 本机 v2（待推送远端）实测 `npm run check` 全绿：`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 48 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过；自建 36 样本三语基准（`npm run bench`，18 正 + 18 边界负）实测 Precision 100% / Recall 100% / FPR 0% / Locale 100%，360 次采样单篇 `p50 = 0.043ms`。
+- **A**：2026-12-04 本机 v2（待推送远端）实测 `npm run check` 全绿：`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 47 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过；自建 36 样本三语基准（`npm run bench`，18 正 + 18 边界负）实测 Precision 100% / Recall 100% / FPR 0% / Locale 100%，360 次采样单篇 `p50 = 0.043ms`。
 - **A**：零运行时第三方依赖，新增 SARIF 2.1.0 输出（`--sarif` / `--format sarif`）、Composite GitHub Action（`action.yml`）与纯前端零 CDN 浏览器 Playground（`playground.html`，隔离无 Node VM 对等测试通过，无头 Chromium 实测 10.3ms 渲染 30 处高亮、Diff 准确显示 `Resolved 34`、XSS 零触发）。
 - **A**：4 组英中日交互 Showcase 实测全部由不可发布状态收口至 `100 (A)`（阻断清零、新增回归 `0`）：EN SaaS 落地页（阻断 `9→0`，消除 34 项）、ZH 小红书护肤种草（阻断 `13→0`，消除 26 项）、JA 日本 EC 美容仪（阻断 `11→0`，消除 22 项）、EN Show HN 发布帖（阻断 `7→0`，消除 28 项）。
 - **A**：经两轮独立对抗评审（`interrogate`，12+8 项）与 4 项外源未见文件实测累计闭环修复 24 项缺陷（第二轮覆盖 16 条营销否定绕过、SARIF URI 路径泄漏与 RFC 3986 编码、frontmatter/缩进源码行列偏移、Emoji UTF-16 代理对切裂、同行指纹碰撞、Playground `Copy CLI` 单引号防注入、Diff `sourceKind` 继承与 Action 32MiB `maxBuffer` + 条件上传），全部锁入自动化回归测试。

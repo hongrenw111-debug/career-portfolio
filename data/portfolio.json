@@ -113,7 +113,7 @@
       ],
       "proof": [
         "2026-12-04 公开开源于 github.com/hongrenw111-debug/copy-unslop（GNU AGPL-3.0），远端 v1 四组 CI（23/23）与 GitHub Pages 演示站返回 HTTP 200",
-        "本机 v2（待推送远端）npm run check 全绿：tsc 零错误、12 源码文件 DAG 与 48 公开文件隐私门禁零违规、编译产物 dist/ 30 项测试全部通过",
+        "本机 v2（待推送远端）npm run check 全绿：tsc 零错误、12 源码文件 DAG 与 47 公开文件隐私门禁零违规、编译产物 dist/ 30 项测试全部通过",
         "自建 36 条 EN/ZH/JA 标注基准（18 违规正例 + 18 边界负例，npm run bench）：首轮揪出 --facts 下否定免责 16.67% 误报，修根因后达 Precision 100% / Recall 100% / FPR 0% / p50=0.043ms（360 次采样）",
         "两轮独立对抗评审 interrogate 累计实测复现并根治 20 项缺陷（第二轮覆盖 16 条营销否定绕过、SARIF URI 路径泄漏与 frontmatter 行列偏移、Emoji UTF-16 代理对切裂、Playground Copy CLI 注入、Diff 丢 sourceKind 与 Action 1MiB 溢出），无头 Chromium 实测 Playground 10.3ms 出结果且 XSS 零触发",
         "诚实边界：确定性规则不构成法律意见也不保证平台 100% 过审；v2 新能力（SARIF / Playground / 36 样本基准 / 30 项测试）已在本机提交验证完毕，尚未 push 至 GitHub 远端与 Pages，亦未发布 npm 官方包"
