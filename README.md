@@ -11,12 +11,12 @@
 - 暖矿石纸底（`#f4f2ec`）+ 单一深松绿（`#145c46`）出版物档案风单页作品集：衬线标题、细线分区、核心实证卷宗与可交互的故障处置轨迹
 - 集成 `adbench-zh` 纯静态评测看板（`./adbench-zh/`），内置交互排行榜、帕累托象限、护栏 ROI 对比、尺子校准数据与 14 例真实 Bad Case 浏览器
 - 可切换网络、配额、模型与后端故障的 Failure Atlas（明确「响应头或首个响应字节发出后禁止重放」边界）
-- 十个案例的可访问详情对话框（AI 运营与安全评测向：`adbench-zh` / `GeoShield` / 小红书内容引擎 / FlowForge / Job Apply Agent / AIGC 量产管线；工程与多媒体向：Provider Guard / ego-win / cs2-arb / RyzaChat:AI）
-- 截至 `2026-11-23` 的实测验证快照（逐项标明测试日期与来源）
+- 十个案例的可访问详情对话框（AI 运营与开源质检向：`copy-unslop` / `adbench-zh` / `GeoShield` / 小红书内容引擎 / FlowForge / Job Apply Agent / AIGC 量产管线；工程向：Provider Guard / ego-win / cs2-arb）
+- 截至 `2026-12-04` 的实测验证快照（逐项标明测试日期与来源）
 - Capability × Evidence 能力矩阵
 - 已验证 / 正在作品集化 / 公开边界证据账本
 - 可复制的面试摘要与个人简介
-- 首屏、结尾与页脚均可下载 PDF 简历（2 页，`2026-11-23` 版，与页面 10 个项目口径一致）
+- 首屏、结尾与页脚均可下载 PDF 简历（2 页，`2026-12-04` 版，与页面 10 个项目口径一致）
 - Open Graph 分享卡（1200×630）、深松绿「宏」字印章 Favicon 与 canonical 元数据
 - 零第三方运行依赖的静态服务器（兼容 `/adbench-zh/` 目录访问与路径穿越防御）
 - 内容完整性、敏感信息与可访问性自动检查
@@ -74,6 +74,7 @@ $htmlUri = ([System.Uri](Resolve-Path 'docs\resume-source.html').Path).AbsoluteU
 
 | 项目 | 当前依据 | 公开状态 |
 |---|---|---|
+| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、16 项对抗与实测加固、23 项编译产物测试与 4 组英中日红线案例（2026-12-04） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；Ubuntu + Windows 四组 CI 全绿，GitHub Pages 在线演示站已上线 |
 | adbench-zh评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v2 校准、L2 40 对位置互换、19/50 盲测、79 单测全绿（2026-11-20） | 未开源（仓库待整理公开）；交互看板已集成于 `./adbench-zh/` |
 | GeoShield 防洗脑套件 | Deep Module 无环架构、32 文件 AST 边界校验、22/22 离线回归全绿、5 维对抗脚本实测加固（2026-11-23） | 公开开源（PolyForm 非商业许可，商用需授权，`hongrenw111-debug/geo-shield`）；Ubuntu + Windows 双系统 CI 全绿 |
 | 小红书内容引擎 | 当前源码、175 测试全绿（2026-10-22）、17 条 0-LLM 合规闸门与平铺 DOM 采集链路 | 未开源；流水线就绪，半自动人工确认发布，采集样本 6 篇 |
@@ -83,7 +84,6 @@ $htmlUri = ([System.Uri](Resolve-Path 'docs\resume-source.html').Path).AbsoluteU
 | AIGC 量产管线 | 当前工作流配置、产出资产与一致性方案记录 | 个人工作流 · 未开源；日用交付中 |
 | Provider Guard / AgentGate | 当前源码、2026-08-30 只读运行验证（8+8 节点池、响应头/首字节不可重放边界） | 本地运行 · 未开源（通用公开版本重构准备） |
 | cs2-arb | 当前源码、258 项离线测试全绿（2026-10-22）、3 份 ADR | 决策辅助 · 未开源；不做自动交易 |
-| RyzaChat:AI | 当前源码图谱（63 函数/34 场景）、资产清单（74 音轨/298 骨骼） | 本地原型 · 不计划开源（有已知未修项） |
 
 详细边界见 [`docs/EVIDENCE_REGISTER.md`](docs/EVIDENCE_REGISTER.md)。
 

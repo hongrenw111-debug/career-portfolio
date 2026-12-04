@@ -16,8 +16,13 @@
       },
       {
         "label": "开源项目",
-        "value": "flowforge",
-        "href": "https://github.com/hongrenw111-debug/flowforge"
+        "value": "copy-unslop",
+        "href": "https://github.com/hongrenw111-debug/copy-unslop"
+      },
+      {
+        "label": "在线演示",
+        "value": "copy-unslop Pages",
+        "href": "https://hongrenw111-debug.github.io/copy-unslop/"
       },
       {
         "label": "开源防洗脑",
@@ -27,9 +32,14 @@
     ]
   },
   "snapshot": {
-    "date": "截至 2026-11-23",
+    "date": "截至 2026-12-04",
     "label": "各项目最近一次验证记录，日期与来源逐项标注",
     "metrics": [
+      {
+        "value": "23",
+        "label": "copy-unslop 双系统 CI",
+        "note": "2026-12-04 AGPL-3.0 开源 · 含 Pages 演示"
+      },
       {
         "value": "79",
         "label": "adbench-zh 单测",
@@ -41,11 +51,6 @@
         "note": "2026-10-22 本机实测"
       },
       {
-        "value": "159",
-        "label": "求职 Agent 单测",
-        "note": "2026-10-22 本机实测"
-      },
-      {
         "value": "209",
         "label": "FlowForge CI 测试",
         "note": "2026-09-01 CI 最后成功"
@@ -53,6 +58,76 @@
     ]
   },
   "projects": [
+    {
+      "slug": "copy-unslop",
+      "index": "CASE 11",
+      "name": "copy-unslop · 英中日商业文案去 AI 味、事实核验与合规红线工具",
+      "shortName": "copy-unslop",
+      "category": "OPEN SOURCE · COPY QA & MCP SKILL",
+      "domain": "商业文案质检",
+      "status": "公开开源 · AGPL-3.0 · 在线交互演示",
+      "statusType": "verified",
+      "featured": false,
+      "demoUrl": "https://hongrenw111-debug.github.io/copy-unslop/",
+      "demoLabel": "打开英中日交互红线演示站",
+      "headline": "零运行时依赖、0-LLM，50ms 内揪出三语商业文案的 AI 套话、编造数字与三地广告法红线。",
+      "summary": "面向全球与国内 AI 运营场景的开源商业文案预检工具（GNU AGPL-3.0 + 商业双许可）：整合英/中/日 AI 味检测、币种隔离事实白名单核验、中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）与单文件可交互 Before/After HTML 红线报告，打包为 CLI、零依赖 stdio MCP 服务与 Claude Code / Codex / Antigravity 跨端 Agent Skill。",
+      "problem": "AI 生成的落地页、社媒种草与日区电商详情页普遍夹带模板套话、无依据数字与跨市场合规雷区；而简单正则极易被全角字符、内联标签、否定句式或子串白名单绕过，重后端框架又会劝退开发者与运营团队上手。",
+      "solution": "采用零运行时依赖 TypeScript 无环架构与单一 Finding 模型：用 1:1 偏移保真全角折叠和 Markdown 非正文遮罩防误杀与绕过，用类型化精确 token 集合与币种隔离替代子串白名单，输出按 BLOCK 优先高亮的单文件交互 HTML 红线与在线 GitHub Pages 演示站。",
+      "architecture": [
+        "HTML / Markdown 安全归一化",
+        "假名占比防劫持语种识别（EN/ZH/JA）",
+        "三语 AI 味与结构破绽引擎",
+        "中美日法规同句否定闸门",
+        "币种隔离精确事实白名单",
+        "CLI / MCP / Skill / 单文件 HTML 红线"
+      ],
+      "facts": [
+        {
+          "value": "0→100",
+          "label": "4 组三语案例",
+          "note": "EN/ZH/JA 4 份交互红线阻断全清零，消除 110 项问题"
+        },
+        {
+          "value": "12+4 项",
+          "label": "对抗与实测加固",
+          "note": "独立 interrogate 12 项 + 外源狗粮实测 4 项全闭环"
+        },
+        {
+          "value": "23/23",
+          "label": "双系统 CI 全绿",
+          "note": "2026-12-04 Ubuntu/Windows Node 20/22 + 42 文件边界"
+        },
+        {
+          "value": "0 依赖",
+          "label": "运行时包体",
+          "note": "49.4 KB tar 包洁净目录直跑，agy 插件严格校验 0 告警"
+        }
+      ],
+      "responsibilities": [
+        "设计零运行时依赖的 6 层无环架构、单一 Finding 领域模型与 11 源码文件导入边界及隐私门禁",
+        "构建 EN/ZH/JA 三语 AI 味词典、中美日三地合规规则表（同句否定回看 + 语料放行窗）与币种隔离事实白名单核验器",
+        "实现 XSS 消毒、BLOCK 优先高亮、可交互单文件 HTML 红线报告与 GitHub Pages 自动化演示站",
+        "交付零依赖 JSON-RPC 2.0 stdio MCP 服务（3 工具）及 Claude Code / Codex / Antigravity 跨端插件包",
+        "驱动独立对抗评审 interrogate 与无头 Chromium 桌面/390px 移动端验收，闭环修复 16 项真实缺陷并锁入 23 项回归测试"
+      ],
+      "proof": [
+        "2026-12-04 公开开源于 github.com/hongrenw111-debug/copy-unslop（GNU AGPL-3.0），在线演示站 hongrenw111-debug.github.io/copy-unslop/ 返回 HTTP 200",
+        "pnpm run check 全绿：tsc --noEmit 零错误、42 文件边界与隐私扫描通过、编译产物 dist/ 23 项测试全部通过（728ms）",
+        "独立对抗评审 interrogate 实测复现并修复 12 项缺陷（状态正则、否定绕过、白名单子串/跨币种穿透、HTML 切词、高亮遮挡、MCP 校验与 javascript: XSS）",
+        "实测未见真实网页与文档（作品集首页 87 B、adbench-zh 样本、三语 README 自检均 100 A）、49.4 KB 洁净 tar 解包、agy plugin validate --strict 0 告警及 390px 移动端零溢出",
+        "诚实边界：确定性规则不构成法律意见也不保证平台 100% 过审；纯技术文档中偶发技术词 warn（如 elevate）；尚未发 npm 官方包"
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js 20+",
+        "Zero-Dep MCP",
+        "Agent Skills",
+        "Interactive HTML",
+        "GitHub Actions & Pages"
+      ],
+      "next": "发布 npm 官方包以开放 npx 一键运行，并扩充真实跨境电商与投放落地页 Before/After 公开案例库。"
+    },
     {
       "slug": "adbench-zh",
       "index": "CASE 09",
@@ -644,73 +719,13 @@
         "离线快照回放"
       ],
       "next": "补齐公开演示快照与录屏；把 ADR 里的风控探测过程整理成可公开的工程笔记。"
-    },
-    {
-      "slug": "ryzachat-ai",
-      "index": "CASE 08",
-      "name": "RyzaChat:AI Character Game",
-      "shortName": "RyzaChat:AI",
-      "category": "REALTIME AI · INTERACTIVE MEDIA",
-      "domain": "实时交互媒体",
-      "status": "本地原型 · 不计划开源（有已知未修项）",
-      "statusType": "active",
-      "featured": false,
-      "headline": "把大模型、语音、Spine 动画与面捕组合成一款本地 AI 角色游戏。",
-      "summary": "面向 Windows 的本地 AI 角色互动游戏：主客户端连接本地或 OpenAI 兼容模型、语音合成、Spine 4.2 动画、多会话与多场景系统；独立 Puppet 客户端使用本地面部追踪驱动角色，可作为 OBS 浏览器源。",
-      "problem": "角色互动体验不是把聊天接口接到立绘上：模型回复、语音播放、口型、表情、动作、场景和环境音必须在资源受限的本地设备上保持同步，还要处理会话持久化、资源加载和多音频竞争。",
-      "solution": "将对话状态、Provider 配置、语音总线、Spine 动作轨道和场景系统拆成明确模块；场景纹理按需加载，环境音支持昼夜切换与语音闪避，面捕作为独立 Web 客户端隔离运行。",
-      "architecture": [
-        "Player input",
-        "LLM provider",
-        "Dialogue state",
-        "Voice / audio bus",
-        "Spine runtime",
-        "Scene system"
-      ],
-      "facts": [
-        {
-          "value": "34",
-          "label": "场景变体",
-          "note": "8 个场景 × 4 时段 + 2 张插画"
-        },
-        {
-          "value": "74",
-          "label": "环境音轨",
-          "note": "本地资产清单实测"
-        },
-        {
-          "value": "2",
-          "label": "交互客户端",
-          "note": "游戏本体与独立面捕皮套"
-        }
-      ],
-      "responsibilities": [
-        "构建 Spine 4.2 多轨动作、姿态切换、表情、眨眼与实时口型系统",
-        "实现多 Provider 配置、角色卡、多会话存档和历史回顾交互",
-        "设计场景纹理懒加载、昼夜环境音切换、交叉淡化与语音闪避",
-        "拆分本地 MediaPipe 面捕客户端，将头部姿态、眨眼、口型和表情映射到角色骨骼"
-      ],
-      "proof": [
-        "当前代码图谱在游戏主客户端识别 63 个函数，覆盖场景、会话、语音、环境音与皮肤切换",
-        "当前源码定义 8 个实景场景的四时段变体及 2 张独立插画场景，共 34 个可切换场景",
-        "当前本地资产清单包含 74 条环境音；独立 Puppet 客户端包含本地面捕启停、平滑和镜像入口",
-        "2026-09-05 交接记录包含浏览器验收，但公开前仍需修复已知安全与并发缺陷并重新回归"
-      ],
-      "stack": [
-        "JavaScript",
-        "Vite",
-        "Spine WebGL",
-        "MediaPipe",
-        "Web Audio",
-        "Local LLM / TTS"
-      ],
-      "next": "作为本地原型保留：公开演示需先替换不可分发的商业素材，并补齐 E2E 与一段完整链路录像。当前不计划开源。"
     }
   ],
   "capabilities": [
     {
       "name": "AI 运营与内容生产",
       "projects": [
+        "copy-unslop",
         "adbench-zh",
         "flowforge",
         "xhs-content-engine",
@@ -721,6 +736,7 @@
     {
       "name": "LLM 应用与提示词工程",
       "projects": [
+        "copy-unslop",
         "adbench-zh",
         "geo-shield",
         "job-apply-agent",
@@ -741,16 +757,17 @@
     {
       "name": "协议与 API",
       "projects": [
+        "copy-unslop",
         "geo-shield",
         "agentgate",
         "ego-win",
-        "cs2-arb",
-        "ryzachat-ai"
+        "cs2-arb"
       ]
     },
     {
       "name": "可靠性与恢复",
       "projects": [
+        "copy-unslop",
         "adbench-zh",
         "geo-shield",
         "agentgate",
@@ -762,6 +779,7 @@
     {
       "name": "Agent 工程",
       "projects": [
+        "copy-unslop",
         "geo-shield",
         "agentgate",
         "flowforge",
@@ -781,6 +799,7 @@
     {
       "name": "领域建模",
       "projects": [
+        "copy-unslop",
         "adbench-zh",
         "cs2-arb"
       ]
@@ -788,28 +807,29 @@
     {
       "name": "实时多媒体与交互",
       "projects": [
-        "flowforge",
-        "ryzachat-ai"
+        "copy-unslop",
+        "flowforge"
       ]
     },
     {
       "name": "端到端交付",
       "projects": [
+        "copy-unslop",
         "adbench-zh",
         "geo-shield",
         "agentgate",
         "flowforge",
         "xhs-content-engine",
         "ego-win",
-        "cs2-arb",
-        "ryzachat-ai"
+        "cs2-arb"
       ]
     }
   ],
   "resume": {
     "headline": "AI 运营 / AI 应用落地方向",
-    "intro": "广告学背景 + AI 工程实操的复合型选手：既能策划内容与商业转化，也能亲手搭建中文营销 AIGC 评测基准、开源 AI 导演工作台、小红书合规引擎与求职 Agent，并用严格的测试与护栏保证它们可靠运行。",
+    "intro": "广告学背景 + AI 工程实操的复合型选手：既能策划内容与商业转化，也能亲手搭建三语商业文案质检开源工具（copy-unslop）、中文营销评测基准、小红书合规引擎与求职 Agent，并用严格的对抗测试与护栏保证它们可靠运行。",
     "bullets": [
+      "公开开源 copy-unslop（AGPL-3.0 + 商业双许可，含在线 GitHub Pages 演示站）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / stdio MCP / Claude Code & Antigravity 跨端 Skill 与单文件交互 HTML 红线报告；经独立对抗评审 interrogate 闭环修复 16 项真实缺陷，双系统 CI 23 项测试全绿。",
       "独立构建 adbench-zh 中文营销 AIGC 评测基准：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料校准 4 类 L1 零 LLM 硬检误杀（v1→v2），再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 50.6% 而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（79 项自动测试全绿）。",
       "开源 GeoShield（反 GEO 软文洗脑与抗提示注入套件，PolyForm 非商业许可·商用需授权）：基于 Deep Module 无环架构交付 CLI / mcp>=2.0 / FastAPI 审计台（32 文件 AST 边界校验 + 22 项离线测试全绿），经 5 维对抗脚本闭环加固隐身 DOM/Unicode/嵌套 AI 链接清洗与跨站改写协同聚类（3 篇改写软文聚簇降权至后排、安全科普误报 100→0）。",
       "开源 FlowForge（AI 导演调度工作台）：设计尾帧接力模式（MAD=2.00 连贯运镜衔接），复用 Chrome 会话零 API Key 驱动 Google Flow，Ubuntu + Windows 双系统 CI 209 测试通过。",

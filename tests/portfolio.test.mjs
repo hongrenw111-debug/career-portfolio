@@ -59,6 +59,15 @@ test("geo-shield case links public GitHub repository and records local boundary"
   assert.match(geo.proof.join(" "), /MEDIUM|403/);
 });
 
+test("copy-unslop case links live GitHub Pages demo and records honest boundaries", () => {
+  const unslop = data.projects.find((project) => project.slug === "copy-unslop");
+  assert.ok(unslop);
+  assert.equal(unslop.demoUrl, "https://hongrenw111-debug.github.io/copy-unslop/");
+  assert.match(unslop.proof.join(" "), /23/);
+  assert.match(unslop.proof.join(" "), /AGPL-3\.0/);
+  assert.match(unslop.proof.join(" "), /不构成法律意见/);
+});
+
 test("dynamic text is escaped before template rendering", () => {
   assert.match(app, /const escapeHtml/);
   assert.match(app, /escapeHtml\(project\.headline\)/);
