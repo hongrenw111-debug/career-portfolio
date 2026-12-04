@@ -2,7 +2,7 @@
 
 ## 结论
 
-面向海外与国内商业营销场景的零运行时依赖开源工具（GitHub 公开仓库 `hongrenw111-debug/copy-unslop`，GNU AGPL-3.0 许可·支持商业双许可，在线交互红线站 `https://hongrenw111-debug.github.io/copy-unslop/`）：在 50ms 内完成落地页、发布帖、社媒笔记与电商详情页的 0-LLM 确定性审计，同步覆盖中/美/日三地法规与事实白名单核验，输出单文件可交互 Before/After HTML 红线报告，并打包为 CLI、stdio MCP 服务与 Claude Code / Codex / Antigravity 跨端 Agent Skill。经独立对抗评审（`interrogate`）与真实未见文件实测暴露并修复 16 项真实缺陷，Ubuntu + Windows（Node 20/22）双系统 CI 23 项测试全绿，Antigravity 严格插件校验零告警通过。
+面向海外与国内商业营销场景的零运行时依赖开源工具（GitHub 公开仓库 `hongrenw111-debug/copy-unslop`，GNU AGPL-3.0 许可·支持商业双许可，在线交互红线站 `https://hongrenw111-debug.github.io/copy-unslop/`）：在 50ms 内完成落地页、发布帖、社媒笔记与电商详情页的 0-LLM 确定性审计，同步覆盖中/美/日三地法规与事实白名单核验，输出单文件可交互 Before/After HTML 红线报告、SARIF 2.1.0 / Composite GitHub Action、零依赖纯前端浏览器 Playground，并打包为 CLI、stdio MCP 服务与 Claude Code / Codex / Antigravity 跨端 Agent Skill。经两轮独立对抗评审（`interrogate`，12+8）与 4 项真实未见文件实测累计闭环修复 24 项真实缺陷，自建 36 样本三语标注基准 Precision 100% / Recall 100% / FPR 0% / p50=0.043ms，本机 v2 30 项编译产物测试全绿（远端 v1 双系统 CI 23 绿，v2 待推送）。
 
 ## Constraint
 
@@ -32,12 +32,13 @@ engine：确定性综合打分（BLOCK 封顶 ≤59）+ LCS 逐行对比与问�
 
 ## Evidence
 
-- **全套门禁与双系统 CI（2026-12-04 实测）**：`pnpm run check` 全绿——`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 11 个源码文件 DAG 与 42 个公开文件隐私扫描零违规、23 项编译产物 `dist/` 测试全绿（728ms）；GitHub Actions Ubuntu + Windows（Node 20/22）四组矩阵全绿，GitHub Pages 在线演示站返回 `HTTP 200`。
-- **4 组英中日交互 Showcase 实测对比**：EN SaaS 落地页（综合分 `0→100`，阻断 `9→0`，消除 34 项）、ZH 小红书护肤种草（`0→100`，阻断 `13→0`，消除 26 项）、JA 日本 EC 美容仪（`0→100`，阻断 `11→0`，消除 22 项）、EN Show HN 发布帖（`0→100`，阻断 `7→0`，消除 28 项）。
-- **独立对抗评审与真实外源体检**：独立子代理 `interrogate` 实测复现 12 项高/中危缺陷（状态正则漂移、否定误放行法定红线、白名单子串穿透、HTML 切词、低级高亮遮挡 `BLOCK`、MCP `-32600` 校验与 `javascript:` 链接 XSS），全部按根因修复并固化为回归测试；额外对本机未见真实网页与文档（作品集首页 `87 B`、`adbench-zh` 样本、三语 README 自检全 `100 A`）、`49.4 KB` 洁净目录 tar 解包、`agy plugin validate --strict`（`skills 1 · mcpServers 1 · 0 warning`）及无头 Chromium 桌面（`929px`）+ 移动（`390px`）零溢出交互完成端到端验收。
+- **全套门禁与双系统 CI（2026-12-04 实测）**：远端 v1 已于 Ubuntu + Windows（Node 20/22）四组矩阵 23/23 全绿，GitHub Pages 返回 `HTTP 200`；本机 v2（待推送远端）`npm run check` 全绿——`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 48 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过。
+- **36 样本三语基准实测（`npm run bench`）**：覆盖 EN/ZH/JA 18 条违规正例 + 18 条高难防误杀负例；首轮实测暴露 `--facts` 下三语否定免责 16.67% 误报，根因修复并加严格免责动词闸门后收口至 **Precision 100% / Recall 100% / F1 100% / FPR 0% / Locale 100%**，360 次采样单篇耗时 `p50 = 0.043ms`、`p95 = 0.104ms`。
+- **4 组英中日交互 Showcase 与零依赖浏览器 Playground**：4 份前后对比均由不可发布收口至 `100 (A)`（共消除 110 项）；v2 新增纯前端 `playground.html`（TS `transpileModule` 零外部打包器 IIFE bundle，在隔离无 Node VM 中与 Node 引擎输出完全一致；无头 Chromium 端到端实测默认案例 `10.3ms` 渲染 30 处高亮、Diff 准确显示 `Resolved 34`、注入 `<img onerror>` XSS 零触发）。
+- **两轮独立对抗评审（12 + 8 项）与外源体检**：首轮 `interrogate` 闭环修复 12 项缺陷；第二轮针对 SARIF 2.1.0、Action、Playground 与否定免责面再复现并根治 8 项缺陷（阻断 16 条营销否定绕过、`file://`/`C:dir`/`../` URI 路径泄漏与 RFC 3986 编码、frontmatter/缩进源码行列偏移、Emoji UTF-16 代理对切裂、同行指纹碰撞、Playground `Copy CLI` 单引号防注入、Diff `sourceKind` 继承与 Action 32MiB `maxBuffer` + 条件上传），全部锁入自动化回归测试。
 
 ## 证据边界
 
 - **非法律意见边界**：确定性规则与事实白名单用于显著降低合规与数值幻觉风险，不构成法律意见，也不保证广告平台 100% 过审。
 - **语义隐蔽夸大与技术词噪声**：不含词法或数值信号的隐蔽语义夸大仍需人工或模型复审；纯技术文档中的英文动词（如实测 `geo-shield/README.md` 中的 `elevate`）偶发触发 1 条 `warn`。
-- **分发边界**：当前已公开 GitHub 仓库与 GitHub Pages 演示站，尚未发布至 npm 官方仓库，本地克隆或插件安装后直接通过 `node dist/src/cli.js` 或 MCP 运行。
+- **分发与同步边界**：GitHub 远端与 Pages 当前为已上线 v1（23 项 CI 绿）；本机 v2（SARIF 2.1.0 / 实时 Playground / 36 样本基准 / 30 项测试）已提交验证完毕，待推送至远端更新 Pages；尚未发布至 npm 官方仓库。

@@ -8,8 +8,8 @@
 
 ## copy-unslop（开源英中日商业文案去 AI 味与三地广告法预检工具）
 
-- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，含在线 GitHub Pages 演示站），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、stdio MCP 服务、跨端 Agent Skill 与单文件交互 Before/After HTML 红线报告。
-- 经独立对抗评审 `interrogate` 与真实外源狗粮测试暴露并按根因修复 16 项真实缺陷（状态正则、否定回看误放行、白名单子串与跨币种穿透、HTML 切词、高亮遮挡、`javascript:` XSS 与 Markdown 代码误报），固化为 23 项编译产物回归测试；Ubuntu + Windows（Node 20/22）四组 CI 全绿，Antigravity 插件严格校验 0 告警，4 组英中日案例阻断全清零（消除 110 项问题，桌面/390px 移动端零溢出）。
+- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，含在线 GitHub Pages 演示站），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、SARIF 2.1.0 / Composite GitHub Action、零依赖浏览器实时 Playground、stdio MCP 服务、跨端 Agent Skill 与单文件交互 Before/After HTML 红线报告。
+- 自建 36 样本三语标注基准（18 违规正例 + 18 边界负例，Precision 100% / Recall 100% / FPR 0% / p50=0.043ms），经两轮独立对抗评审 `interrogate`（12+8）与 4 项外源实测累计根因修复 24 项真实缺陷并固化为 30 项编译产物回归测试（本地 v2 30 绿待推，远端 v1 Ubuntu+Windows 四组 CI 23 绿，4 组英中日案例阻断清零消除 110 项问题，无头 Chromium 10.3ms 实测且 XSS 零触发）。
 
 ## adbench-zh（中文营销 AIGC 评测基准与有效成本看板）
 

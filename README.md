@@ -74,7 +74,7 @@ $htmlUri = ([System.Uri](Resolve-Path 'docs\resume-source.html').Path).AbsoluteU
 
 | 项目 | 当前依据 | 公开状态 |
 |---|---|---|
-| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、16 项对抗与实测加固、23 项编译产物测试与 4 组英中日红线案例（2026-12-04） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；Ubuntu + Windows 四组 CI 全绿，GitHub Pages 在线演示站已上线 |
+| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、36 样本三语基准（P/R 100%、FPR 0%、p50 0.043ms）、两轮 24 项对抗与实测加固、SARIF 2.1.0 + 浏览器 Playground 与 30 项编译产物测试（2026-12-04） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；远端 v1 CI（23 绿）与 Pages 已上线，本地 v2（30 绿）待推送 |
 | adbench-zh评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v2 校准、L2 40 对位置互换、19/50 盲测、79 单测全绿（2026-11-20） | 未开源（仓库待整理公开）；交互看板已集成于 `./adbench-zh/` |
 | GeoShield 防洗脑套件 | Deep Module 无环架构、32 文件 AST 边界校验、22/22 离线回归全绿、5 维对抗脚本实测加固（2026-11-23） | 公开开源（PolyForm 非商业许可，商用需授权，`hongrenw111-debug/geo-shield`）；Ubuntu + Windows 双系统 CI 全绿 |
 | 小红书内容引擎 | 当前源码、175 测试全绿（2026-10-22）、17 条 0-LLM 合规闸门与平铺 DOM 采集链路 | 未开源；流水线就绪，半自动人工确认发布，采集样本 6 篇 |

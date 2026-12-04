@@ -63,7 +63,7 @@ test("copy-unslop case links live GitHub Pages demo and records honest boundarie
   const unslop = data.projects.find((project) => project.slug === "copy-unslop");
   assert.ok(unslop);
   assert.equal(unslop.demoUrl, "https://hongrenw111-debug.github.io/copy-unslop/");
-  assert.match(unslop.proof.join(" "), /23/);
+  assert.match(unslop.proof.join(" "), /30/);
   assert.match(unslop.proof.join(" "), /AGPL-3\.0/);
   assert.match(unslop.proof.join(" "), /不构成法律意见/);
 });

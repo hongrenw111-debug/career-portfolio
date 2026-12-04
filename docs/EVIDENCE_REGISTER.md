@@ -252,21 +252,22 @@
 
 ### 可公开事实
 
-- **A**：GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 许可·支持商业双许可），GitHub Pages 在线演示站 `https://hongrenw111-debug.github.io/copy-unslop/` 实测返回 `HTTP 200`。
-- **A**：2026-12-04 实测 `pnpm run check` 与 GitHub Actions（Ubuntu + Windows × Node 20/22 四组矩阵）全绿：`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 11 个源码文件 DAG 与 42 个公开文件隐私扫描零违规、编译产物 `dist/` 23 项测试全部通过（728ms）。
-- **A**：零运行时第三方依赖（`npm pack` 实测 `49.4 KB` 压缩包 / `157.5 KB` 解压体积，洁净目录直跑通过），交付 CLI（`exit 0/1/2`）、零依赖 JSON-RPC 2.0 stdio MCP 服务（3 工具）、Claude Code / Codex / Antigravity 跨端插件包（`agy plugin validate --strict` 实测 `skills 1 · agents 0 · mcpServers 1`，0 error / 0 warning）与单文件可交互 Before/After HTML 红线报告。
+- **A**：GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 许可·支持商业双许可），远端 v1 四组 CI（23/23）全绿，GitHub Pages 在线演示站 `https://hongrenw111-debug.github.io/copy-unslop/` 实测返回 `HTTP 200`。
+- **A**：2026-12-04 本机 v2（待推送远端）实测 `npm run check` 全绿：`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 48 个公开文件隐私扫描零违规、编译产物 `dist/` **30 项测试**全部通过；自建 36 样本三语基准（`npm run bench`，18 正 + 18 边界负）实测 Precision 100% / Recall 100% / FPR 0% / Locale 100%，360 次采样单篇 `p50 = 0.043ms`。
+- **A**：零运行时第三方依赖，新增 SARIF 2.1.0 输出（`--sarif` / `--format sarif`）、Composite GitHub Action（`action.yml`）与纯前端零 CDN 浏览器 Playground（`playground.html`，隔离无 Node VM 对等测试通过，无头 Chromium 实测 10.3ms 渲染 30 处高亮、Diff 准确显示 `Resolved 34`、XSS 零触发）。
 - **A**：4 组英中日交互 Showcase 实测全部由不可发布状态收口至 `100 (A)`（阻断清零、新增回归 `0`）：EN SaaS 落地页（阻断 `9→0`，消除 34 项）、ZH 小红书护肤种草（阻断 `13→0`，消除 26 项）、JA 日本 EC 美容仪（阻断 `11→0`，消除 22 项）、EN Show HN 发布帖（阻断 `7→0`，消除 28 项）。
-- **A**：经独立对抗评审（`interrogate`）与真实未见文件实测闭环修复 16 项缺陷（含状态正则、否定绕过、白名单子串与跨币种穿透、语种劫持、HTML 内联标签切词、全角绕过、低级高亮遮挡 `BLOCK`、CLI 未知参数、MCP `-32600` 校验、`javascript:` 链接 XSS、Markdown 代码与表格误报），并经无头 Chromium 桌面（`929px`）与移动端（`390px`）零溢出交互验收。
+- **A**：经两轮独立对抗评审（`interrogate`，12+8 项）与 4 项外源未见文件实测累计闭环修复 24 项缺陷（第二轮覆盖 16 条营销否定绕过、SARIF URI 路径泄漏与 RFC 3986 编码、frontmatter/缩进源码行列偏移、Emoji UTF-16 代理对切裂、同行指纹碰撞、Playground `Copy CLI` 单引号防注入、Diff `sourceKind` 继承与 Action 32MiB `maxBuffer` + 条件上传），全部锁入自动化回归测试。
 
 ### 当前漂移
 
+- 本机 v2（SARIF 2.1.0 / 实时浏览器 Playground / 36 样本基准 / 30 项测试）已提交并通过验证，但尚未 `git push` 至 GitHub 远端刷新 CI 与 Pages；线上演示站目前为 v1。
 - 尚未发布至 npm 官方仓库，`npx copy-unslop` 需待发包后可用；本地克隆或插件安装后直接通过 `node dist/src/cli.js` 或 MCP 运行。
 - 纯技术文档中个别英文动词（如实测 `geo-shield/README.md` 的 `elevate`）偶发触发 1 条 `warn`。
 
 ### 禁止表述
 
 - 不写“可替代法律审查”或“保证广告 100% 过审”。
-- 不把未发布的 `npx` 写成当前已上架 npm 的能力。
+- 不把未推送至远端的 v2 浏览器 Playground 写成远端 Pages 已上线能力，亦不把未发布的 `npx` 写成当前已上架 npm 的能力。
 - 不公开本机绝对路径、私有代理端口或私人凭据。
 
 ## 发布前红线
