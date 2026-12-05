@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -86,16 +87,59 @@ for (const project of data.projects ?? []) {
 
 const forbiddenContent = [
   { label: "Windows 本地绝对路径", pattern: /[A-Z]:\\Users\\/i },
+  { label: "本地私有目录词（反代）", pattern: /反代/ },
+  { label: "私有代理软件名（Clash）", pattern: /\bClash\b/i },
+  { label: "私有本地网关端口", pattern: /\b(?:7896|8325|8317|8771)\b/ },
   { label: "Google API key", pattern: /AIza[0-9A-Za-z_-]{20,}/ },
   { label: "通用 secret/key 赋值", pattern: /(?:api[_-]?key|secret|token)\s*[:=]\s*["'][^"']{12,}["']/i },
   { label: "Cookie header", pattern: /cookie:\s*[^\n]{8,}/i },
+  { label: "个人中国大陆手机号", pattern: /(?<!\d)1[3-9]\d{9}(?!\d)/ },
+  { label: "个人 QQ 邮箱", pattern: /\b\d{5,12}@qq\.com\b/i },
+  { label: "个人微信号字段", pattern: /(?:微信|wechat)\s*[:：]\s*[A-Za-z0-9_-]{5,}/i },
   { label: "占位文案", pattern: /\b(?:lorem ipsum|todo|fixme)\b/i }
 ];
 
-for (const relativePath of publicFiles) {
+// 精确 SHA-256 哈希防线：零明文泄露下拦截特定私密投递联系标识（手机号 / 微信号 / 私人 QQ 邮箱）
+const forbiddenPrivateHashes = new Map([
+  ["4034f376f483057528439a96f868b9cbd80d380ea7db1569f8b1f7a99290ec59", "个人私密手机号（哈希命中）"],
+  ["d28035bc57b9c87381ec888aeb48fda9af442a6bf9b4e8030d8f1b513baca4e4", "个人私密微信号（哈希命中）"],
+  ["aa7abcf11fffa2a2ee7c94e15c068d3a9a061fb2725a667471d72b708f0f570b", "个人私密 QQ 邮箱（哈希命中）"]
+]);
+
+const scanExtensions = new Set([".md", ".html", ".json", ".js", ".mjs", ".css"]);
+
+async function collectTextFiles(relativeDir, out) {
+  const entries = await readdir(resolve(root, relativeDir), { withFileTypes: true });
+  for (const entry of entries) {
+    const rel = `${relativeDir}/${entry.name}`;
+    if (entry.isDirectory()) {
+      await collectTextFiles(rel, out);
+    } else if (entry.isFile()) {
+      const dot = entry.name.lastIndexOf(".");
+      if (dot >= 0 && scanExtensions.has(entry.name.slice(dot).toLowerCase())) {
+        out.add(rel);
+      }
+    }
+  }
+}
+
+const scanFiles = new Set([...publicFiles, "README.md", "PRODUCT.md"]);
+await collectTextFiles("docs", scanFiles);
+await collectTextFiles("archive", scanFiles);
+
+for (const relativePath of scanFiles) {
   const content = await readFile(resolve(root, relativePath), "utf8");
   for (const rule of forbiddenContent) {
     if (rule.pattern.test(content)) failures.push(`${relativePath} 命中禁止项：${rule.label}`);
+  }
+  const seenTokens = new Set();
+  for (const match of content.matchAll(/[A-Za-z0-9_.+-]+(?:@[A-Za-z0-9.-]+)?/g)) {
+    const token = match[0].toLowerCase();
+    if (token.length < 8 || seenTokens.has(token)) continue;
+    seenTokens.add(token);
+    const digest = createHash("sha256").update(token).digest("hex");
+    const hitLabel = forbiddenPrivateHashes.get(digest);
+    if (hitLabel) failures.push(`${relativePath} 命中禁止项：${hitLabel}`);
   }
 }
 
@@ -107,5 +151,5 @@ if (failures.length > 0) {
   process.stderr.write(`验证失败（${failures.length}）：\n- ${failures.join("\n- ")}\n`);
   process.exitCode = 1;
 } else {
-  process.stdout.write(`验证通过：${requiredFiles.length} 个核心文件、${data.projects.length} 个项目、${localReferences.length} 个本地资源引用。\n`);
+  process.stdout.write(`验证通过：${requiredFiles.length} 个核心文件、${data.projects.length} 个项目、${localReferences.length} 个本地资源引用、${scanFiles.size} 个文本文件隐私扫描 0 违规。\n`);
 }

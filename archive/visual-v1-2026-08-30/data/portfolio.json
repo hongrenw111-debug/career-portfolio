@@ -25,9 +25,9 @@
       "statusType": "verified",
       "featured": true,
       "headline": "给模型调用增加一层真正理解故障的可靠性边界。",
-      "summary": "双账号 Gemini Provider Guard 将入口、Provider 后端、listener 与节点池分开管理。系统按根因决定换节点、重启后端或直接返回，并严格限制安全重放范围；两个通道共享一个 Clash 进程，由单一 Guard 负责恢复。AgentGate 是其计划中的通用化公开版本。",
+      "summary": "双账号 Gemini Provider Guard 将入口、Provider 后端、listener 与节点池分开管理。系统按根因决定换节点、重启后端或直接返回，并严格限制安全重放范围；两个通道共享一个出口代理进程，由单一 Guard 负责恢复。AgentGate 是其计划中的通用化公开版本。",
       "problem": "外部模型调用会同时受到网络出口、地区策略、本地后端、模型目录和上游配额影响。把所有错误都交给通用 retry，会产生重复调用、误重启和不可解释的失败。",
-      "solution": "建立故障分类矩阵、分离节点池、双路由健康探测、冷却状态、共享 Clash 的单一恢复所有者与首个下游响应发出后的不可重放边界，并用只读验证器核对运行状态。",
+      "solution": "建立故障分类矩阵、分离节点池、双路由健康探测、冷却状态、共享出口代理的单一恢复所有者与首个下游响应发出后的不可重放边界，并用只读验证器核对运行状态。",
       "architecture": ["Client", "Provider Guard", "Provider backend", "Separated listener / node group", "Gemini API"],
       "facts": [
         { "value": "2", "label": "分离通道", "note": "独立后端、listener、节点组与任务" },

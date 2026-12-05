@@ -2,7 +2,7 @@
 
 ## 结论
 
-面向 AI 搜索与 Agent 联网选品的非商业开源防洗脑引擎与安全审计台（GitHub 公开仓库 `hongrenw111-debug/geo-shield`，PolyForm 非商业许可，商用需作者书面授权）：先以可逆清洗层剥离网页白字、`<style>` 隐藏类、零宽/Unicode Tag 隐写与跨行提示注入，并专设「用 AI 总结」跳转链接的记忆投毒安检；再以四维可解释本地打分 + 可选 OpenAI 兼容语义审计 + 跨站改写协同矩阵聚类重排，远端双系统 CI 保持 22/22 全绿，本机工作区经三轮对抗闭环加固扩至 41/41 离线回归测试与 33 文件 AST 模块边界校验（待提交并推送远端）。
+面向 AI 搜索与 Agent 联网选品的非商业开源防洗脑引擎与安全审计台（GitHub 公开仓库 `hongrenw111-debug/geo-shield`，PolyForm-Noncommercial-1.0.0 官方完整全文，商用需作者书面授权；商业 Pro 版于 Agensi $4.99 在架）：先以可逆清洗层剥离网页白字、`<style>` 隐藏类、零宽/Unicode Tag 隐写与跨行提示注入，并专设「用 AI 总结」跳转链接的记忆投毒安检；再以四维可解释本地打分 + 可选 OpenAI 兼容语义审计 + 跨站改写协同矩阵聚类重排。OSS 远端双系统 CI 保持 22/22 全绿，本机工作区扩至 41/41 与 33 文件 AST 边界校验（待提交推送）；Pro v2.1 本机实测 66/66 与 53 文件 AST 边界（待上架更新），新增主帖/自回复商业漏斗联合审计与离线 X 审计证据卡管线。
 
 ## Constraint
 
@@ -35,7 +35,7 @@ geo_score + verify：四维 GEO 打分（可选混合 LLM）+ 跨站协同矩阵
 
 ## Evidence
 
-- **工程与架构验证（2026-12-04 复核）**：远端公开 CI 保持 `22/22` 全绿；本机工作区三轮对抗加固后实测（待提交并推送远端）：`ruff` 零告警、`scripts/check_boundaries.py` 33 个文件通过、`pytest -q` **41/41 离线测试全绿**（封堵 RFC 8215 NAT64 / `fec0::1` / 组播 / SearXNG DNS 元数据 SSRF、CommonMark 链接/弯引号/英文缩写伪引号与同行多命中注入绕过、`@layer`/`@import` 与 data-URI CSS、零宽域名与双编码片段 URL 投毒、全量 Unicode `Cf`/`Cc`/`U+2800` 隐写、`@media`/渐变与常规 Emoji 误报归零、XML 属性注入、Web DOM XSS、懒加载 CLI）。
+- **工程与架构验证（2026-12-05 复核）**：OSS 远端公开 CI 保持 `22/22` 全绿；本机 OSS 工作区三轮对抗加固后实测（待提交并推送远端）：`ruff` 零告警、`scripts/check_boundaries.py` 33 个文件通过、`validate.py` **41/41 离线测试全绿**；GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 更新包待上架）实测 **66/66 全绿** + `ruff` 0 错 + 53 文件 AST 边界 PASS + 19/19 共享文件 SHA256 一致，新增主帖/作者自回复商业漏斗联合审计、中文住宅 IP 软广、官方入口防误杀护栏（5 类负样本 0 误报）与 `geo_shield.x_ops` 离线 X 审计证据卡及多语事实草稿管线。
 - **5 维真实对抗脚本前后对比（`scripts/interrogate_real.py` 实测）**：
   - 真实联网检索（英文密码管理器 + 中文空气净化器）：由初版 `0` 条提升至各返回 `5/5` 实测来源，命中结构化多机型对比与价格托词的榜首评测被识别 `geo_risk = 41` 并降权至 `#5`。
   - 3 篇 2026 温和隐蔽 GEO 软文：由改造前全部 `0 / 100 LOW` 提升至 `30–36 / 100 MEDIUM`（命中 `structured_geo_pitch` 与 `token_price_caveat`）。

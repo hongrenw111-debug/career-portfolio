@@ -32,15 +32,15 @@
 
 ## Evidence
 
-- 2026-12-04 三轮对抗加固后实测 `npm test`：**117/117 通过**（较 10-22 的 63/63 新增 54 项回归，含 Windows NTFS 并发原子写、真实 `vendor/sdk/index.js` 会话隔离、多端口隔离、双 15 轮原子陈旧锁竞争与 CLI/启动器校验）。
-- 组合套件 `npm run combo`：**16/16 真实无头 Chromium 场景全过**（较早期 10 场景扩展至 16）；上游真实浏览器套件历史实测 **68/69** 通过（唯一失败项为 headless 剪贴板粘贴）。
-- 公开卫生与脱敏门禁 `npm run check:hygiene`：**42 文件零路径/密钥泄漏**，`vendor/sdk/index.js` SHA256 校验零改动；已整理 **35 条实测 Windows 踩坑**至 `docs/windows-pitfalls.md`。
+- 2026-12-05 基于本地提交 `b20d390` 的工作区（已补齐 PolyForm 官方全文与双系统 CI，待提交推送）实测 `npm test`：**117/117 通过**（较 10-22 的 63/63 新增 54 项回归，含 Windows NTFS 并发原子写、真实 `vendor/sdk/index.js` 会话隔离、多端口隔离、双 15 轮原子陈旧锁竞争与 CLI/启动器校验）。
+- 组合套件 `npm run combo`：**16/16 真实无头 Chromium 场景全过**（较早期 10 场景扩展至 16）；上游真实浏览器套件实测 **68/69** 通过（唯一失败项为 headless 剪贴板粘贴）。
+- 公开卫生与脱敏门禁 `npm run check:hygiene`：**44 文件零路径/密钥泄漏、0 BOM**，`vendor/sdk/index.js` SHA256 校验零改动；已整理 **35 条实测 Windows 踩坑**至 `docs/windows-pitfalls.md`。
 - 登录态持久性实测：同实例任务空间共享浏览器 profile，持久 Cookie 跨重启可见；多代理隔离时按 `EGO_WIN_PORT` + `EGO_WIN_PROFILE_DIR` 分离 `state/port-<port>/` 与 Cookie。
 
 ## 当前边界
 
 - **剪贴板**：headless 下该浏览器配置读不到系统剪贴板，`page.keyboard.paste` 插不进内容，纯文本需改用 `insertText()`。是否有头模式下同样失败尚未实测，不作结论。
-- **仓库未公开**：没有 remote；代码与 35 条踩坑文档已完成脱敏，并已对齐 `PolyForm-Noncommercial-1.0.0` 元数据，待确认历史处理策略后公开。
+- **仓库未公开**：没有 remote；代码与 35 条踩坑文档已完成脱敏，并已配齐 `PolyForm-Noncommercial-1.0.0` 官方完整全文与双系统 CI，待确认历史处理策略后公开。
 - **仅覆盖 Windows + Chromium 系**，Firefox 与跨平台未做。
 
 ## 为什么这个案例值得讲

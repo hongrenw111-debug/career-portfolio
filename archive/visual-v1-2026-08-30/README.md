@@ -22,7 +22,7 @@
 需要 Node.js 20 或更高版本。
 
 ```powershell
-cd "C:\Users\Ra\Documents\ChatGPT\反代\career-portfolio"
+cd career-portfolio
 npm run dev
 ```
 
