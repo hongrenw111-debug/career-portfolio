@@ -32,7 +32,7 @@ engine：确定性综合打分（BLOCK 封顶 ≤59）+ LCS 逐行对比与问�
 
 ## Evidence
 
-- **全套门禁与云端 CI（2026-12-05 实测）**：`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` **4/4 全绿**（Ubuntu + Windows，Node 20/22），GitHub Pages `#47505255611` 成功部署（`/` 与 `/playground.html` 返回 `HTTP 200`）；`npm run check` 全绿——`tsc --noEmit` 零错误、12 个源码文件严格 DAG 与 **97 个文件** 0 BOM 0 泄漏、编译产物 `dist/` **40/40 测试**全过，**26 文件** Agensi MCP 白名单包通过 3 宿主沙箱验证。
+- **全套门禁与云端 CI（2026-12-05 实测）**：`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` **4/4 全绿**（Ubuntu + Windows，Node 20/22），GitHub Pages `#47505255611` 成功部署（`/` 与 `/playground.html` 返回 `HTTP 200`）；`npm run check` 全绿——`tsc --noEmit` 零错误、12 个源码文件严格 DAG 与 **97 个文件** 0 BOM 0 泄漏、编译产物 `dist/` **40/40 测试**全过；**26 文件** Agensi MCP 白名单包通过 3 宿主沙箱验证并已正式提交 Agensi 审核中（免费，`https://agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker`）。
 - **36 样本三语基准实测（`npm run bench`）**：覆盖 EN/ZH/JA 18 条违规正例 + 18 条高难防误杀负例，实测 **Precision 100% / Recall 100% / F1 100% / Locale 100% / FPR 0%**，`p50 = 0.059ms`。
 - **变异测试、10,000 次 Fuzz 与 ReDoS 防护**：零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）达成 **118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀率（0 存活）**；**10,000 次**对抗 Fuzz **0 崩溃** + **28/28 ReDoS 探针 ≤ 25.26ms**（消除二次方正则热点，最高提速约 **1,425x**）。
 - **4 组英中日交互 Showcase 与零依赖浏览器 Playground**：4 份前后对比均由不可发布收口至 `100 (A)`（共消除 110 项）；纯前端 `playground.html`（TS `transpileModule` 零外部打包器 IIFE bundle）与 Node 引擎同源，已随 GitHub Pages 上线并经无头 Chromium 端到端验证 XSS 零触发。
@@ -41,4 +41,4 @@ engine：确定性综合打分（BLOCK 封顶 ≤59）+ LCS 逐行对比与问�
 
 - **非法律意见边界**：确定性规则与事实白名单用于显著降低合规与数值幻觉风险，不构成法律意见，也不保证广告平台 100% 过审。
 - **语义隐蔽夸大与技术词噪声**：不含词法或数值信号的隐蔽语义夸大仍需人工或模型复审；纯技术文档中的英文动词（如实测 `geo-shield/README.md` 中的 `elevate`）偶发触发 1 条 `warn`。
-- **分发边界**：GitHub 仓库（`main` `f26f425`）、云端 CI 与 Pages（含 `/playground.html`）均已上线；尚未发布至 npm 官方仓库（`npx` 暂未开放）。
+- **分发边界**：GitHub 仓库（`main` `f26f425`）、云端 CI 与 Pages（含 `/playground.html`）均已上线；26 文件免费包已正式提交 Agensi 审核中；尚未发布至 npm 官方仓库（`npx` 暂未开放）。

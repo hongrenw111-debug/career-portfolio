@@ -49,6 +49,7 @@ test("adbench-zh case includes live dashboard link and honest 19/50 calibration 
   assert.equal(adbench.demoUrl, "./adbench-zh/");
   assert.match(adbench.proof.join(" "), /19\s*\/\s*50/);
   assert.match(adbench.proof.join(" "), /N\/A/);
+  assert.match(adbench.proof.join(" "), /github\.com\/hongrenw111-debug\/adbench-zh/);
 });
 
 test("geo-shield case links public GitHub repository and records local boundary", () => {

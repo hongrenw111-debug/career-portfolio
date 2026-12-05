@@ -74,13 +74,13 @@ $htmlUri = ([System.Uri](Resolve-Path 'docs\resume-source.html').Path).AbsoluteU
 
 | 项目 | 当前依据 | 公开状态 |
 |---|---|---|
-| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、36 样本三语基准（P/R/F1/Locale 100%、FPR 0%、p50 0.059ms）、40 项编译产物测试、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀 / 0 存活）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏与 26 文件 3 宿主沙箱 Agensi 包（2026-12-05） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611`（`/` 与 `/playground.html`）HTTP 200（尚未发布 npm 包） |
-| adbench-zh 评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v3 校准（零回归）、L2 40 对位置互换（修复互翻计入：66.7%→100% 共识）、19/50 盲测（Self-κ 标 N/A）、110/110 单测、102/102（100%）变异测试全杀、5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义健全性探针与 52 文件 0 泄漏 0 BOM（2026-12-05） | 未开源（PolyForm 非商业许可全文与双系统 CI 就绪，待首提交公开）；交互看板已集成于 `./adbench-zh/` |
+| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、36 样本三语基准（P/R/F1/Locale 100%、FPR 0%、p50 0.059ms）、40 项编译产物测试、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀 / 0 存活）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏与 26 文件 3 宿主沙箱 Agensi 包（2026-12-05） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；`main` `f26f425` 云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` HTTP 200；已正式提交 Agensi 审核中（免费 26 文件，`ai-copy-humanizer-tri-market-ad-law-checker`）；尚未发 npm |
+| adbench-zh 评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v3 校准（零回归）、L2 40 对位置互换（修复互翻计入：66.7%→100% 共识）、19/50 盲测（Self-κ 标 N/A）、110/110 单测、102/102（100%）变异测试全杀、5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义健全性探针与 52 文件 0 泄漏 0 BOM（2026-12-05） | 公开开源（PolyForm-Noncommercial-1.0.0，`hongrenw111-debug/adbench-zh`，`main` `eb4e456`）；云端 CI `#47508845540` 4/4 全绿（Ubuntu+Windows Node 22/24）；独立 GitHub Pages `#47508845568`（`hongrenw111-debug.github.io/adbench-zh/`）HTTP 200，并同步集成于 `./adbench-zh/` |
 | GeoShield 防洗脑套件 | Deep Module 无环架构、OSS 46/46 离线测试 + `ruff` 0 错 + 34 文件 AST 边界 PASS（已推 `main` `de4fbc2` 配双系统 CI）；Pro v2.1 独立 `uv` 83/83 + 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致 + 6 模块 AST 变异 100.00% 有效击杀 + 5,000 次 Fuzz 0 失败（2,000 XML/SVG、4,250 XSS 断言）+ CJK 矩阵 >5,600x / 链接正则 >1,800x 提速，zip 已备齐待后台上传更新（2026-12-05） | 公开开源（PolyForm 非商业许可，商用需授权，`hongrenw111-debug/geo-shield`）；Pro 版于 Agensi $4.99 在架 |
 | 小红书内容引擎 | 当前源码、201 测试全绿（2026-12-05 实测，较 10-22 新增 26 项）、17 条 0-LLM 合规闸门、离线 HTML Diff（`--html`）、只读演示模式（`serve --demo`）与 88 文件密钥 0 泄漏 | 未开源；流水线就绪，半自动人工确认发布，采集样本 6 篇 |
 | FlowForge AI 导演 | GitHub 公开开源仓库、GitHub Actions CI 209 测试通过（最后成功运行 2026-09-01） | 公开开源（MIT）；仓库自 2026-09-01 后无提交 |
 | Job Apply Agent | 当前源码、4 份 ADR、2026-12-05 `npm test` 184/184 实测（较 10-22 的 159 新增 25 项，含三平台适配层与 SQLite 控制台加固） | 本地运行 · 未开源；三平台真机选择器校准中 |
-| ego-win | 上游 SDK 逐字节 vendored、基于本地提交 `b20d390` 的工作区（已补齐 PolyForm 全文与双系统 CI，待提交推送）、117/117 单测、16/16 真实浏览器组合套、35 条 Windows 踩坑与 44 文件 0 BOM 卫生门禁（2026-12-05） | 本地运行 · 未开源（待清理历史并推送公开） |
+| ego-win | 上游 SDK 逐字节 vendored、洁净脱敏单提交公开于 `hongrenw111-debug/ego-win`（`main` `0bfbd10`）、云端 CI `#47509480126` 4/4 全绿（Ubuntu+Windows Node 22/24，含 DPAPI PowerShell 5.1 `PSModulePath` 隔离与 Node 22 `process.ppid` 修复）、117/117 单测、16/16 真实浏览器组合套、上游 68/69、35 条 Windows 踩坑与 44 文件 0 BOM 卫生门禁（2026-12-05） | 公开开源（PolyForm-Noncommercial-1.0.0，`hongrenw111-debug/ego-win`）；headless 剪贴板粘贴为已知限制，仅覆盖 Windows + Chromium 系 |
 | AIGC 量产管线 | 当前工作流配置、产出资产与一致性方案记录 | 个人工作流 · 未开源；日用交付中 |
 | Provider Guard / AgentGate | 当前源码、2026-08-30 只读运行验证（8+8 节点池、响应头/首字节不可重放边界） | 本地运行 · 未开源（通用公开版本重构准备） |
 | cs2-arb | 当前源码、285 项离线测试全绿（2026-12-05，较 10-22 +27 项，含整数 FeeModel、冷却前视隔离、零依赖 HTML 看板与 80 文件隐私 0 泄漏）、3 份 ADR | 决策辅助 · 未开源；不做自动交易 |
@@ -142,7 +142,7 @@ career-portfolio/
 
 ## 下一阶段
 
-1. 将 `AgentGate` 抽离脱敏为独立通用公开仓，并将已完成 PolyForm 许可全文与双系统 CI 的 `adbench-zh`、`ego-win` 等本地仓择机推送公开。
+1. 将 `AgentGate` 抽离脱敏为独立通用公开仓，并推进 `copy-unslop` npm 官方发包与 `GeoShield Pro` v2.1 Agensi 后台更新。
 2. 扩充 `adbench-zh` 商业 Brief 至百条级，并完成完整 50 题双盲标注以测出有效 Self-Kappa。
 3. 真机校准 `Job Apply Agent` 三平台选择器并完成小批次验证。
 4. 为核心项目各录制 60–90 秒端到端演示并补充合规纯函数闸门、Provider 故障恢复工程笔记。

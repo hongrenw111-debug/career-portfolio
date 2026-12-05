@@ -43,7 +43,7 @@
       {
         "value": "110",
         "label": "adbench-zh 单测",
-        "note": "2026-12-05 102/102 变异全杀 · 5,000 Fuzz 0 崩"
+        "note": "2026-12-05 云端 CI 4/4 绿 · 102/102 变异全杀"
       },
       {
         "value": "201",
@@ -113,10 +113,10 @@
       ],
       "proof": [
         "2026-12-05 已上线 github.com/hongrenw111-debug/copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425）：云端 CI #47505255576 4/4 全绿（Ubuntu + Windows，Node 20/22），GitHub Pages #47505255611 成功部署（/ 与 /playground.html 实测返回 HTTP 200）",
-        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过，26 文件 Agensi MCP 白名单包经 3 宿主沙箱验证",
+        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过；26 文件 Agensi MCP 白名单包通过 3 宿主沙箱验证并已正式提交 Agensi 审核中（免费，agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker）",
         "自建 36 条 EN/ZH/JA 标注基准（18 正 + 18 边界负，npm run bench）：Precision / Recall / F1 / Locale 100%、FPR 0%、p50 = 0.059ms",
         "零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）实测 118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀（0 存活）；10,000 次对抗 Fuzz 0 崩溃 + 28/28 ReDoS 探针 ≤ 25.26ms（消除二次方正则热点，最高提速约 1,425x）",
-        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审；尚未发布 npm 官方包（npx 暂未开放）"
+        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审；Agensi 上架审核中，尚未发布 npm 官方包（npx 暂未开放）"
       ],
       "stack": [
         "TypeScript",
@@ -135,13 +135,13 @@
       "shortName": "adbench-zh",
       "category": "EVALUATION · COST & COMPLIANCE",
       "domain": "AIGC 评测",
-      "status": "未开源 · 交互看板已集成",
+      "status": "公开开源 · 双系统 CI 4/4 · 交互看板已集成",
       "statusType": "verified",
       "featured": false,
       "demoUrl": "./adbench-zh/",
       "demoLabel": "打开在线评测排行榜与 Bad Case 看板",
       "headline": "先校准评测尺子与位置偏见，再算清商业文案的千篇有效成本。",
-      "summary": "面向中文商业营销投放的 AIGC 评测基准与纯静态数据看板：基于 30 条跨行业跨渠道 Brief（含 40% 对抗陷阱）完成 6 个主力模型 × 2 套提示词共 359 / 360 次真实采样，串起零大模型硬检（v1→v3 真实语料校准）、千篇有效成本折算、异构双裁判位置互换与 19 题双盲 Anti-Tie 偏见实证。",
+      "summary": "公开开源的中文商业营销 AIGC 评测基准与纯静态数据看板（GitHub hongrenw111-debug/adbench-zh，PolyForm-Noncommercial-1.0.0，云端双系统 CI 4/4 全绿，独立 GitHub Pages 返回 HTTP 200 并同步集成于 ./adbench-zh/）：基于 30 条跨行业跨渠道 Brief（含 40% 对抗陷阱）完成 6 个主力模型 × 2 套提示词共 359 / 360 次真实采样，串起零大模型硬检（v1→v3 真实语料校准）、千篇有效成本折算、异构双裁判位置互换与 19 题双盲 Anti-Tie 偏见实证。",
       "problem": "商业营销文案同时受《广告法》、平台合规和产品事实红线约束。直接让 LLM 打分容易放过『口头拒绝却在文末重述违禁词』的泄漏；只比较 API 裸价会忽略一次通过率差异，而一刀切塞进长护栏提示词又会反推高基线模型的成本。",
       "solution": "将硬约束与主观质量评估分层解耦：L1 用零 LLM 纯函数检测合规、隔离事实白名单（allowedFacts + scenarioFacts 与 clientRequest 严格分开）和渠道契约，并用首轮 359 条真实产出回扫修复误杀；L2 用与被测六家族无重叠的 Gemini 4 Neon + Grok 4.7 做 40 对位置互换对比，再导出不含网关路由与凭证的静态交互看板。",
       "architecture": [
@@ -182,11 +182,11 @@
         "执行单人双盲标注至 19 / 50 题发现 AI 裁判 Anti-Tie 偏见（0/8 判平），如实保留 N/A Self-Kappa 并加固盲测隔离与静态看板"
       ],
       "proof": [
-        "2026-12-05 实测 pnpm check：tsc --noEmit 零错误，8 个测试文件 110/110 用例全过，30 条 Brief Schema 校验通过，52 文件隐私与 0 BOM 检查 0 泄漏，359/360 真实样本零回归；变异测试 102/102（100% 击杀，0 存活），5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS 探针 ≤ 22.77ms + 13/13 语义健全性探针全过",
+        "2026-12-05 公开开源于 github.com/hongrenw111-debug/adbench-zh（main eb4e456，PolyForm-Noncommercial-1.0.0）：云端 CI #47508845540 4/4 全绿（Ubuntu + Windows，Node 22/24），独立 GitHub Pages #47508845568（hongrenw111-debug.github.io/adbench-zh/）HTTP 200；pnpm check 8 文件 110/110 全过、30 Brief 校验通过、52 文件 0 泄漏 0 BOM、359/360 零回归；变异测试 102/102（100% 击杀，0 存活），5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义健全性探针全过",
         "mvp30-v1 全量采样 359 / 360 有效（L1 v3 复核，6 组 Guarded 零误杀回归）：DeepSeek V4.1 Flash 通过率 40.0%→86.7%（有效成本 ¥24.88→¥11.35，-54.4%）；Qwen 3.8 Max 由 96.7%→100.0% 反而涨价 +52.9%",
         "L2 位置互换实验：Grok 4.7 翻转率 32.5%（13/40），Gemini 4 Neon 7.7%（3/39）；修复双翻转不计一致后 39 对重叠总体一致率为 66.7%（26/39，κ = 0.4884，2 对互翻），剔除翻转后 26 对共识样本一致率 100.0%（κ = 1.0）",
         "L3 人工盲测实测完成 19 / 50 题（展示分布 A=7, TIE=8, B=4；主序归位 A=6, TIE=8, B=5；重测 0 / 10 故 Self-Kappa 标 N/A）：8 题人类判平 AI 全员 0 判平，11 题分胜负 Gemini 一致率 9 / 11（81.8%）",
-        "静态交互看板已集成至作品集 ./adbench-zh/，内置导出期运行时脱敏门禁与异常 URL 400 防护，并通过静态服务路径穿越测试回归"
+        "纯静态交互看板同时上线独立 GitHub Pages（hongrenw111-debug.github.io/adbench-zh/）与作品集 ./adbench-zh/，内置导出期运行时脱敏门禁与异常 URL 400 防护，并通过静态服务路径穿越测试回归"
       ],
       "stack": [
         "TypeScript",
@@ -196,7 +196,7 @@
         "OpenAI-compatible API",
         "Static SVG Dashboard"
       ],
-      "next": "扩充商业 Brief 至百条级并完成完整 50 题双盲队列以测出有效 Self-Kappa，并将已配齐 PolyForm 非商业许可与双系统 CI 的源码仓库推至公开远端。"
+      "next": "扩充商业 Brief 至百条级并完成完整 50 题双盲队列以测出有效 Self-Kappa。"
     },
     {
       "slug": "geo-shield",
@@ -535,11 +535,13 @@
       "shortName": "ego-win",
       "category": "RUNTIME PORT · CDP BINDING",
       "domain": "浏览器自动化",
-      "status": "本地运行 · 未开源（仓库待公开）",
-      "statusType": "active",
+      "status": "公开开源 · 双系统 CI 4/4 全绿",
+      "statusType": "verified",
       "featured": false,
+      "demoUrl": "https://github.com/hongrenw111-debug/ego-win",
+      "demoLabel": "查看 GitHub 开源仓库",
       "headline": "上游是 macOS 应用，缺的只是一层原生绑定——那就只补这一层。",
-      "summary": "ego lite 是 macOS 上的浏览器自动化 harness，它的 SDK 开源（MIT），但运行在一个闭源浏览器注入的 globalThis.ego 原生绑定上。这个项目用 Chrome DevTools Protocol 在 Windows 上实现了那层绑定：上游 SDK 以 citrolabs/ego-lite@4cf7935 逐字节 vendored，83 万字节代码一行未改，Page 模型、refs、定位符、等待、弹窗、下载与站点 learnings 全部来自上游。",
+      "summary": "ego lite 是 macOS 上的浏览器自动化 harness，它的 SDK 开源（MIT），但运行在一个闭源浏览器注入的 globalThis.ego 原生绑定上。这个项目（GitHub 公开仓库 hongrenw111-debug/ego-win，PolyForm-Noncommercial-1.0.0）用 Chrome DevTools Protocol 在 Windows 上实现了那层绑定：上游 SDK 以 citrolabs/ego-lite@4cf7935 逐字节 vendored，83 万字节代码一行未改，Page 模型、refs、定位符、等待、弹窗、下载与站点 learnings 全部来自上游。",
       "problem": "上游只有 macOS 构建，Windows 上整条工具链不可用。而重写一遍 API 是最直觉也最错误的选择：两套实现会持续漂移，语义细节（快照嵌套、iframe 内 ref、跨导航失效）靠猜必然出错。",
       "solution": "把移植面收紧到「原版由浏览器注入的那 15 个原生绑定」，其余全部复用上游。绑定层之下是 CDP 会话、任务空间（映射到浏览器上下文）、无障碍快照渲染与页内光标；绑定层之上原样运行上游代码。判断对不对由上游真实浏览器套件裁定，而不是自己写的断言。",
       "architecture": [
@@ -552,8 +554,8 @@
       "facts": [
         {
           "value": "117/117",
-          "label": "单元测试",
-          "note": "2026-12-05 含 NTFS 原子写、会话隔离、原子锁与 CLI 回归"
+          "label": "单元测试 CI 4/4",
+          "note": "2026-12-05 main 0bfbd10 · Ubuntu+Windows Node 22/24 云端全绿"
         },
         {
           "value": "16/16",
@@ -568,7 +570,7 @@
         {
           "value": "35 条",
           "label": "Windows 踩坑志",
-          "note": "脱敏完成，44 文件公开卫生/0 BOM 门禁 0 泄漏"
+          "note": "洁净单提交公开，44 文件 0 BOM 卫生门禁 0 泄漏"
         }
       ],
       "responsibilities": [
@@ -578,10 +580,10 @@
         "构造 16 场景真实浏览器组合测试套件与 44 文件公开卫生门禁，沉淀 35 条实测 Windows 踩坑文档"
       ],
       "proof": [
-        "2026-12-05 基于本地提交 b20d390 的工作区（已补齐 PolyForm 官方全文与双系统 CI，待提交推送）实测 npm test：117/117 通过（含 NTFS 并发原子写、真实 vendored SDK 会话隔离、双 15 轮陈旧锁竞争与多端口隔离回归）",
+        "2026-12-05 公开开源于 github.com/hongrenw111-debug/ego-win（洁净单提交脱敏 main 0bfbd10，PolyForm-Noncommercial-1.0.0）：云端 CI #47509480126 4/4 全绿（Ubuntu + Windows，Node 22/24，含 DPAPI PowerShell 5.1 PSModulePath 隔离与 Node 22 process.ppid 修复），npm test 117/117 全过",
         "真实无头 Chromium 组合套件（npm run combo）16/16 场景全绿；上游真实浏览器套件 68/69 通过，唯一失败项为 headless 剪贴板粘贴（已记为已知浏览器限制）",
-        "公开前脱敏与卫生门禁（npm run check:hygiene）44 文件零路径/密钥泄漏、0 BOM，vendor/sdk/index.js SHA256 校验零改动，整理 35 条实测 Windows 踩坑至 docs/windows-pitfalls.md",
-        "登录态持久性实测：同实例任务空间共享浏览器 profile，持久 Cookie 跨重启可见；多代理隔离时按 EGO_WIN_PORT + EGO_WIN_PROFILE_DIR 分离状态与 Cookie"
+        "公开脱敏与卫生门禁（npm run check:hygiene）44 文件零路径/密钥泄漏、0 BOM，vendor/sdk/index.js SHA256 校验零改动，整理 35 条实测 Windows 踩坑至 docs/windows-pitfalls.md",
+        "登录态持久性实测：同实例任务空间共享浏览器 profile，持久 Cookie 跨重启可见；多代理隔离时按 EGO_WIN_PORT + EGO_WIN_PROFILE_DIR 分离状态与 Cookie；仅覆盖 Windows + Chromium 系"
       ],
       "stack": [
         "Node.js (ESM)",
@@ -590,7 +592,7 @@
         "vendored upstream SDK",
         "Node test runner"
       ],
-      "next": "已完成代码脱敏、PolyForm-Noncommercial-1.0.0 官方完整全文、双系统 CI 与 44 文件卫生门禁；待确认历史处理策略后推至公开远端，并补齐剪贴板有头模式实测。"
+      "next": "补齐剪贴板有头模式实测并持续跟进上游 Chromium / CDP 协议变更。"
     },
     {
       "slug": "aigc-pipeline",
@@ -829,14 +831,14 @@
     "headline": "AI 运营 / AI 应用落地方向",
     "intro": "广告学背景 + AI 工程实操的复合型选手：既能策划内容与商业转化，也能亲手搭建三语商业文案质检开源工具（copy-unslop）、中文营销评测基准、小红书合规引擎与求职 Agent，并用严格的对抗测试与护栏保证它们可靠运行。",
     "bullets": [
-      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP / 26 文件 3 宿主沙箱 Agensi 包；40/40 编译测试、36 样本基准 P/R/F1/Locale 100% / FPR 0% / p50=0.059ms、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏。",
-      "独立构建 adbench-zh 中文营销 AIGC 评测基准（PolyForm 非商业许可·待公开）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料完成 L1 v1→v3 校准，再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（39 对诚实一致率 66.7%、共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 54.4%（¥24.88→¥11.35）而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（110/110 单测、102/102 变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义探针与 52 文件 0 泄漏 0 BOM 全绿）。",
+      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200，已正式提交 Agensi 审核中）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP / 26 文件 3 宿主沙箱 Agensi 包；40/40 编译测试、36 样本基准 P/R/F1/Locale 100% / FPR 0% / p50=0.059ms、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏。",
+      "公开开源 adbench-zh 中文营销 AIGC 评测基准（PolyForm-Noncommercial-1.0.0，github.com/hongrenw111-debug/adbench-zh main eb4e456，云端双系统 CI 4/4 全绿 + 独立 GitHub Pages 200）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料完成 L1 v1→v3 校准，再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（39 对诚实一致率 66.7%、共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 54.4%（¥24.88→¥11.35）而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（110/110 单测、102/102 变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义探针与 52 文件 0 泄漏 0 BOM 全绿）。",
       "开源 GeoShield（反 GEO 软文洗脑与抗提示注入套件，PolyForm 非商业许可·商用需授权；Pro Agensi $4.99 在架）：OSS 已推送 main de4fbc2 配双系统 CI，实测 46/46 测试 + ruff 0 错 + 34 文件 AST 边界 PASS；Pro v2.1（zip 待后台上传更新）独立 uv 83/83 + 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致 + 6 模块 Python AST 变异 100.00% 有效击杀 + 5,000 Fuzz 0 失败（2,000 XML/SVG、4,250 XSS 断言）+ CJK 矩阵 >5,600x / 链接正则 >1,800x 提速。",
       "开源 FlowForge（AI 导演调度工作台，MIT 开源）：设计尾帧接力模式（MAD=2.00 连贯运镜衔接），复用 Chrome 会话零 API Key 驱动 Google Flow，Ubuntu + Windows 双系统 CI 209 测试通过（2026-09-01）。",
       "搭建双通道 Gemini Provider Guard（AgentGate 原型）：隔离后端与 8+8 无重叠节点池，按网络、配额、模型缺失与后端失联根因分类恢复，响应头或首个响应字节发出后禁止自动重放。",
       "构建小红书内容自动化引擎与 0-LLM 合规检测闸门：17 条规则反向校准平台真实拒绝日志，存量未通过违规 13→0 清零，新增子句级否定锚定、修复幂等、哈希过期校验、离线 HTML Diff（--html）与只读演示模式（serve --demo），打通无 table DOM 真实指标采集链路（当前 6 篇已发布样本），201 项测试与 88 文件密钥检查全绿。",
       "独立开发 job-apply-agent 求职 Agent：JD 解构、证据映射、按岗定制简历与话术，取材红线加 cannot-align 拦截保证不编造经历，新增三平台适配层与 SQLite 控制台加固，184 项测试全绿（三平台选择器待真机校准）。",
-      "开发 ego-win（PolyForm 非商业许可·基于本地提交 b20d390 的工作区，已补齐 PolyForm 全文与双系统 CI 待提交公开）：用 CDP 实现 ego lite 官方 harness 在 Windows 上缺失的 15 个原生绑定层，83 万字节上游 SDK SHA256 锁定零改动；117/117 单测、16/16 真实浏览器组合套、上游 68/69 用例与 44 文件 0 BOM 卫生门禁把关，沉淀 35 条 Windows 踩坑。",
+      "公开开源 ego-win（PolyForm-Noncommercial-1.0.0，github.com/hongrenw111-debug/ego-win 洁净单提交 main 0bfbd10，云端 CI #47509480126 4/4 全绿）：用 CDP 实现 ego lite 官方 harness 在 Windows 上缺失的 15 个原生绑定层，83 万字节上游 SDK SHA256 锁定零改动；117/117 单测、16/16 真实浏览器组合套、上游 68/69 用例（headless 剪贴板限制）与 44 文件 0 BOM 卫生门禁把关，沉淀 35 条 Windows 踩坑。",
       "开发 cs2-arb 跨平台套利决策辅助工具：把手续费结构、7 天冷却期前视隔离与余额折价建成整数定标可配置 FeeModel 并交付零依赖 HTML 决策与回测看板，285 项离线测试与 80 文件隐私检查全绿；明确不做自动交易。",
       "搭建 AIGC 图像量产流水线：以垫图约束与提示词规范解决角色形变和画风漂移，单图制作周期由 1 小时压缩至 1 分钟，支持百张级批量交付。"
     ]

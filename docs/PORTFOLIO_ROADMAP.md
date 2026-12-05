@@ -19,19 +19,19 @@
 
 - 确定公开个人身份与 GitHub 主页，制作 2 页 A4 PDF 简历并加入下载入口。
 - 重构页面为暖矿石纸底（`#f4f2ec`）+ 深松绿（`#145c46`）出版物档案风，同步更新 Favicon 与 Open Graph 分享图。
-- 扩充并稳定为 10 个核心案例（含公开开源的 `copy-unslop`、`GeoShield`、`FlowForge` 以及纯静态交互评测看板 `./adbench-zh/`），打通 `npm run build`（`dist/`）、全仓隐私门禁与 GitHub Pages 部署流水线；在 `docs/EVIDENCE_REGISTER.md` 增设扩展工程实证节收录 `tla-model-checking-helper` v1.1、`agent-supply-chain-guard`、`mcp-context-lens` v1.0 等项目。
+- 扩充并稳定为 10 个核心案例（其中 `copy-unslop`、`adbench-zh`、`GeoShield`、`FlowForge`、`ego-win` 5 座已公开开源并配齐双系统 CI，另附 `./adbench-zh/` 纯静态交互评测看板），打通 `npm run build`（`dist/`）、全仓隐私门禁与 GitHub Pages 部署流水线；在 `docs/EVIDENCE_REGISTER.md` 扩展工程实证节收录已公开开源的 `tla-model-checking-helper` v1.1、`agent-supply-chain-guard`、`mcp-context-lens` v1.0 与 `shuangxiugou`。
 
 ## Milestone 3 — Public Release & AgentGate Refactor（进行中）
 
-- 从现有 Provider Guard 中提取无账号、无节点、无本地路径的通用状态机，整理为独立可公开 `AgentGate` 仓库，补充 mock providers 故障演练与 OpenTelemetry traces。
-- 将已完成 PolyForm-Noncommercial-1.0.0 官方全文、双系统 CI 与脱敏门禁的 `adbench-zh`、`ego-win`、`tla-model-checking-helper`、`agent-supply-chain-guard`、`mcp-context-lens` 等本地仓库择机推送公开；为 `adbench-zh` 扩充商业 Brief 至百条级并补齐 50 题双盲标注有效 Self-Kappa。
+- **已完成（2026-12-05）**：`adbench-zh`、`ego-win`、`tla-model-checking-helper`、`agent-supply-chain-guard`、`mcp-context-lens`、`shuangxiugou` 6 座 PolyForm-Noncommercial-1.0.0 仓库全部完成 GitHub 公开建仓且云端双系统 CI 全绿；3 座新 GitHub Pages 交互站（`adbench-zh`、`tla-model-checking-helper`、`mcp-context-lens`）实测返回 HTTP 200；`copy-unslop` 与 `tla-model-checking-helper` 已正式提交 Agensi 审核中。
+- **进行中**：从现有 Provider Guard 中提取无账号、无节点、无本地路径的通用状态机，整理为独立可公开 `AgentGate` 仓库（补齐 mock providers 故障演练与 OpenTelemetry traces）；为 `adbench-zh` 扩充商业 Brief 至百条级并补齐 50 题双盲标注有效 Self-Kappa；推进 `copy-unslop` npm 发包与 `GeoShield Pro` v2.1 Agensi 后台更新。
 
 ## Milestone 4 — Supporting Evidence（进行中）
 
 - Job Apply Agent：真机校准三平台选择器，补充定制前后对比样例与小批次运行记录（当前 184 项测试全绿）。
 - AIGC 图像量产工作流：整理脱敏后的生成前后对比样例与参数化提示词说明。
 - `cs2-arb`：补充离线行情快照回放演示与 ADR 风控探测工程笔记（当前 285 项离线测试全绿与单文件零依赖 HTML 看板已就绪）。
-- `ego-win`：已完成 44 文件 0 BOM 脱敏门禁与 35 条 Windows 踩坑文档化，待确认历史清理策略后公开并补齐有头模式剪贴板实测。
+- `ego-win`：已以洁净单提交 `0bfbd10` 公开开源于 `hongrenw111-debug/ego-win` 且双系统 CI 4/4 全绿；后续补齐有头模式剪贴板实测。
 - `RyzaChat:AI`：4 项历史安全与并发问题已于 2026-12-05 修复并通过 51/51 离线自动化单元测试及 `oxlint`/`vite build` 零错误验收；仍作为本地原型保留，若需公开演示与分发须先将商业游戏素材替换为可分发占位素材。
 
 ## Definition of Done

@@ -80,8 +80,8 @@
   <section>
     <h2>核心优势</h2>
     <ul>
-      <li><strong>三语商业文案质检与评测闭环</strong>：开源 <code>copy-unslop</code>（英/中/日 0-LLM 合规与事实核验，在线红线演示站）并构建 <code>adbench-zh</code> 商业评测基准（359/360 实测采样、19/50 盲测校准），所有规则和成本 ROI 均由真实样本校准。</li>
-      <li><strong>开源 Agent 工程与对抗加固习惯</strong>：公开开源 <code>copy-unslop</code>（AGPL-3.0）、<code>GeoShield</code> 与 <code>FlowForge</code>（均配双系统 CI），习惯先用独立对抗测试暴露盲区再修根因，并如实交代样本与本地边界。</li>
+      <li><strong>三语商业文案质检与评测闭环</strong>：开源 <code>copy-unslop</code>（英/中/日 0-LLM 合规与事实核验，在线 Playground）与 <code>adbench-zh</code> 商业评测基准（359/360 实测采样、19/50 盲测校准、云端 CI 4/4），所有规则和成本 ROI 均由真实样本校准。</li>
+      <li><strong>开源 Agent 工程与对抗加固习惯</strong>：GitHub 公开 <strong>9 座开源仓库</strong>（<code>copy-unslop</code>、<code>adbench-zh</code>、<code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>TLA+ Helper</code>、<code>ASCG</code>、<code>mcp-context-lens</code>、<code>shuangxiugou</code>，云端双系统 CI 全绿，配 <strong>4 座在线交互站</strong>），习惯以变异测试/Fuzz 暴露盲区并如实交代边界。</li>
       <li><strong>广告专业背景与跨语言执行力</strong>：广告学本科 + 第 33 届时报金犊奖获奖；具备千人校园品牌活动策划执行实绩与日语 N2（144 分）能力（已落地日本景品表示法与薬機法规则）。</li>
     </ul>
   </section>
@@ -91,25 +91,25 @@
 
     <div class="item">
       <div class="item-head">
-        <div class="item-title">copy-unslop · 英中日商业文案去 AI 味、事实核验与合规红线工具<small>GitHub 公开 · AGPL-3.0 / 商业双许可 · 含在线演示站</small></div>
+        <div class="item-title">copy-unslop · 英中日商业文案去 AI 味、事实核验与合规红线工具<small>GitHub 公开 · AGPL-3.0 / 商业双许可 · 在线演示</small></div>
         <div class="item-when">2026.12</div>
       </div>
       <div class="item-note">零运行时依赖、0-LLM 商业文案预检套件（<code>hongrenw111-debug.github.io/copy-unslop</code>）：CLI + SARIF 2.1.0 / Action + 纯前端 Playground + stdio MCP + 跨端 Skill。</div>
       <ul>
         <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离精确事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日案例全部由 <strong>0 分收口至 100 分</strong>（消除 <strong>110 项</strong>），36 样本基准 <strong>P/R/F1/Locale 100% · FPR 0% · p50 0.059ms</strong>。</li>
-        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译测试</strong>（97 文件 0 BOM 0 泄漏）、零依赖 ESM 变异测试 <strong>118/122（4 等价 / 100% 有效击杀）</strong>、<strong>10,000 次 Fuzz 0 崩 + 28/28 ReDoS ≤ 25.26ms</strong> 与 26 文件 3 宿主沙箱 Agensi 包（2026-12-05）。</li>
+        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译测试</strong>（97 文件 0 BOM 0 泄漏）、零依赖 ESM 变异测试 <strong>118/122（4 等价 / 100% 有效击杀）</strong>、<strong>10,000 次 Fuzz 0 崩 + 28/28 ReDoS ≤ 25.26ms</strong>；26 文件包已提交 Agensi 审核中（2026-12-05）。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div class="item-title">adbench-zh 中文营销 AIGC 评测基准与有效成本看板<small>独立开发 · 源码未公开 · PolyForm 非商业许可 · 含在线看板</small></div>
+        <div class="item-title">adbench-zh 中文营销 AIGC 评测基准与有效成本看板<small>GitHub 公开 · PolyForm 非商业许可 · CI 4/4 + 在线看板</small></div>
         <div class="item-when">2026.11–12</div>
       </div>
-      <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建评测集与看板：先校准评判尺子与位置偏见，再核算千篇一次可用成本。</div>
+      <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建开源评测集与看板（<code>hongrenw111-debug.github.io/adbench-zh</code> HTTP 200）：先校准尺子与位置偏见，再核算千篇有效成本。</div>
       <ul>
         <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>40.0%→86.7%</strong>、有效成本降 <strong>54.4%</strong>（¥24.88→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
-        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；<strong>110/110 单测、102/102（100%）变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 52 文件 0 泄漏</strong>（2026-12-05）。</li>
+        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；云端双系统 CI <strong>4/4 全绿</strong>，<strong>110/110 单测、102/102（100%）变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms</strong>（2026-12-05）。</li>
       </ul>
     </div>
 
@@ -170,9 +170,9 @@
       <div class="item">
         <div class="item-head">
           <div class="item-title">ego-win · Windows 浏览器宿主</div>
-          <div class="item-when">本地未公开 · 117 单测</div>
+          <div class="item-when">GitHub 公开 · CI 4/4</div>
         </div>
-        <p class="item-note">PolyForm 非商业许可；用 CDP 实现官方 harness 15 个原生绑定（83 万字节 SDK 零改动）；117 单测、16/16 真实浏览器组合套、上游 68/69 与 44 文件 0 BOM 卫生门禁全绿，沉淀 35 条 Windows 踩坑。</p>
+        <p class="item-note">PolyForm 非商业许可；用 CDP 实现 15 个原生绑定（83 万字节 SDK 零改动）；云端双系统 CI 4/4（117 单测 / 44 文件 0 泄漏）、组合套 16/16、上游 68/69（headless 剪贴板限制），沉淀 35 条 Windows 踩坑。</p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -191,9 +191,9 @@
       <div class="item">
         <div class="item-head">
           <div class="item-title">TLA+ Helper v1.1 · 形式化验证</div>
-          <div class="item-when">本地未公开 · 35 测试</div>
+          <div class="item-when">GitHub 公开 · CI 4/4</div>
         </div>
-        <p class="item-note">PolyForm 非商业许可；零依赖 TS/ESM + 8 工具 MCP + 164.8KB 零 CDN Playground；真机 TLC 2.19 35/35、15/15 规约、AST 变异 155/157（100% 有效）与 5,000 Fuzz（ReDoS ≤ 51.42ms）。</p>
+        <p class="item-note">PolyForm 非商业许可；零依赖 TS + 8 工具 MCP + 在线 164.8KB Playground（HTTP 200）+ Agensi 审核中；真机 TLC 35/35、15 规约、AST 变异 155/157（100% 有效）与 5,000 Fuzz。</p>
       </div>
     </div>
   </section>
@@ -209,7 +209,7 @@
   <section class="keep">
     <h2>作品集与公开证据</h2>
     <ul>
-      <li><strong>10 个核心案例档案 + 扩展工程实证</strong>：在线体验 <code>copy-unslop</code> 实时 Playground 与 <code>adbench-zh</code> 评测看板，附 <code>GeoShield</code> / <code>FlowForge</code> 公开仓库；另含 <code>ASCG</code>（108 测试 / 204/204 变异全杀）与 <code>mcp-context-lens</code>（22 测试 / 120/120 变异 / 261.6KB Playground）扩展实证，均标明日期与边界。</li>
+      <li><strong>9 座公开开源仓库（双系统 CI 全绿）+ 4 座在线交互演示/看板站</strong>：含 <code>copy-unslop</code>、<code>adbench-zh</code>、<code>TLA+ Helper</code>、<code>mcp-context-lens</code>（22 测试 / 120/120 变异 / 261.6KB 在线 Playground），及 <code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>（108 测试 / 204/204 变异 / CI 4/4）、<code>shuangxiugou</code>（39 测试 / CI 2/2）。</li>
       <li>作品集：<span class="link">hongrenw111-debug.github.io/career-portfolio</span> · GitHub：<span class="link">github.com/hongrenw111-debug</span></li>
     </ul>
   </section>
