@@ -51,6 +51,7 @@
 
   .foot-note { margin-top: 8px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.9pt; color: #6a727d; }
   .link { color: #145c46; font-weight: 600; }
+  .nowrap { white-space: nowrap; }
   .keep { page-break-inside: avoid; }
 </style>
 </head>
@@ -95,8 +96,8 @@
       </div>
       <div class="item-note">零运行时依赖、0-LLM 商业文案预检套件（<code>hongrenw111-debug.github.io/copy-unslop</code>）：CLI + SARIF 2.1.0 / Action + 纯前端 Playground + stdio MCP + 跨端 Skill。</div>
       <ul>
-        <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离精确事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日案例全部由 <strong>0 分收口至 100 分</strong>（共消除 <strong>110 项</strong>），自建 36 样本三语基准实测 <strong>P/R 100% · FPR 0% · p50 0.043ms</strong>。</li>
-        <li>经两轮独立对抗评审 <code>interrogate</code> 与外源实测累计闭环修复 <strong>24 项真实缺陷</strong>（含 16 条营销否定绕过、SARIF URI/偏移与代理对切裂、MCP/Action/XSS 加固）；本机 v2（提交 <code>7e27250</code> 待推）<strong>30/30 测试全绿</strong>（远端 v1 四组 CI 23 绿，47 文件隐私 0 泄漏），无头浏览器 Playground 10.3ms 实测且 390px 移动端零溢出（2026-12-05）。</li>
+        <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离精确事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日案例全部由 <strong>0 分收口至 100 分</strong>（消除 <strong>110 项</strong>），36 样本基准 <strong>P/R/F1/Locale 100% · FPR 0% · p50 0.059ms</strong>。</li>
+        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译测试</strong>（97 文件 0 BOM 0 泄漏）、零依赖 ESM 变异测试 <strong>118/122（4 等价 / 100% 有效击杀）</strong>、<strong>10,000 次 Fuzz 0 崩 + 28/28 ReDoS ≤ 25.26ms</strong> 与 26 文件 3 宿主沙箱 Agensi 包（2026-12-05）。</li>
       </ul>
     </div>
 
@@ -108,7 +109,7 @@
       <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建评测集与看板：先校准评判尺子与位置偏见，再核算千篇一次可用成本。</div>
       <ul>
         <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>40.0%→86.7%</strong>、有效成本降 <strong>54.4%</strong>（¥24.88→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
-        <li><strong>L1 v3 校准与 L2 互换</strong>：359 条离线复扫实现 6 组 Guarded 零误杀回归；40 对互换测得 Grok 4.7 翻转率 <strong>32.5%</strong>、Gemini 7.7%，修复互翻计入后整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；<strong>105 项单测与 50 文件隐私门禁全绿</strong>（2026-12-05）。</li>
+        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；<strong>110/110 单测、102/102（100%）变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 52 文件 0 泄漏</strong>（2026-12-05）。</li>
       </ul>
     </div>
 
@@ -119,8 +120,8 @@
       </div>
       <div class="item-note">面向 AI 搜索与联网选品的开源防洗脑引擎（Pro 版 Agensi $4.99 在架）：清洗网页隐藏注入与 AI 记忆投毒，审计跨站洗稿与自回复漏斗。</div>
       <ul>
-        <li>采用无环 Deep Module 架构与 AST 边界校验（OSS 33 文件 / Pro 53 文件），交付懒加载 CLI、<code>mcp&gt;=2.0</code> 与 FastAPI 审计台；实现 <code>inspect-link</code> 记忆投毒安检（<code>CRITICAL</code> 96 分）与逐跳全栈 SSRF 防护，经三轮对抗实现安全科普/Emoji/<code>@media</code> 误报归零与跨站洗稿聚簇降权（独立评测升至 <strong>#1/#2</strong>）。</li>
-        <li>本机 OSS <strong>41/41 离线测试全绿</strong>待推送（远端 CI 22 绿）；Pro v2.1 实测 <strong>66/66 全绿</strong>待上架更新（19/19 共享文件 SHA256 一致），新增主帖/作者自回复商业漏斗联合审计、中文住宅 IP 软广、官方入口 5 类负样本 0 误报护栏与离线 X 审计证据卡管线（2026-12-05）。</li>
+        <li>无环 Deep Module + AST 边界校验（OSS 34 / Pro 54 文件），交付 CLI、<code>mcp&gt;=2.0</code> 与 FastAPI 审计台；OSS 已推送 <code>main</code> <code>de4fbc2</code> 配双系统 CI，实测 <strong>46/46 测试全绿</strong> + <code>ruff</code> 0 错；经对抗实现科普/官方入口误报归零与跨站洗稿聚簇降权（独立评测升至 <strong>#1/#2</strong>）。</li>
+        <li>Pro v2.1（zip 待后台上传更新）独立 <code>uv</code> <strong>83/83 全绿</strong> + 19/19 共享文件 SHA-256 一致；6 模块 AST 变异 <strong>100.00% 有效击杀</strong>、<strong>5,000 Fuzz 0 失败</strong>（2,000 XML/SVG、4,250 XSS 断言）、CJK 矩阵提速 <strong>&gt;5,600x</strong> / 链接正则 <strong>&gt;1,800x</strong>，新增自回复漏斗与离线 X 证据卡管线（2026-12-05）。</li>
       </ul>
     </div>
   </section>
@@ -141,7 +142,7 @@
         <div class="item-when">2026.10–12</div>
       </div>
       <ul>
-        <li>热点嗅探 → 两道文案 → 3:4 卡片渲染 → 17 条 0-LLM <strong>纯函数合规闸门</strong> → 人工确认发布 → 平铺 DOM 数据回收；由平台真实拒稿原文反向补出站外导流与诱导互动两类规则，44 篇语料回归误杀 16→0，存量违规 <strong>13 → 0</strong>（改动 0.15%，真实发布样本 6 篇边界）；新增子句级否定锚定、哈希过期校验、离线 HTML Diff 与只读演示模式，<strong>201 项测试与 88 文件密钥检查全绿</strong>（2026-12-05）。</li>
+        <li>热点嗅探 → 两道文案 → 3:4 卡片渲染 → 17 条 0-LLM <strong>纯函数合规闸门</strong> → 人工确认发布 → 平铺 DOM 数据回收；由平台真实拒稿原文反向补出站外导流与诱导互动规则，44 篇语料误杀 16→0，存量违规 <strong>13 → 0</strong>（改动 0.15%，发布样本 6 篇边界）；新增子句级否定锚定、哈希过期校验、离线 HTML Diff 与只读演示模式，<strong>201 测试与 88 文件密钥检查全绿</strong><span class="nowrap">（2026-12-05）。</span></li>
       </ul>
     </div>
 
@@ -151,7 +152,7 @@
         <div class="item-when">2026.10–12</div>
       </div>
       <ul>
-        <li>LLM 行为层（JD 解构、证据映射、定制简历与 ≤50 字话术）与 Playwright 机械层通过 JSON 解耦；取材逐句回指主简历，对齐不足标记 <code>cannot-align</code> 放弃投递，补齐三平台适配层与 SQLite 控制台安全加固，<strong>183 项测试全绿</strong>（2026-12-05，真实投递前仍需真机校准三平台选择器）。</li>
+        <li>LLM 行为层（JD 解构、证据映射、定制简历与 ≤50 字话术）与 Playwright 机械层通过 JSON 解耦；取材逐句回指主简历，对齐不足标记 <code>cannot-align</code> 放弃投递，补齐三平台适配层与 SQLite 控制台安全加固，<strong>184 项测试全绿</strong>（2026-12-05，真实投递前仍需真机校准三平台选择器）。</li>
       </ul>
     </div>
 
@@ -178,7 +179,7 @@
           <div class="item-title">cs2-arb · 跨平台套利决策辅助</div>
           <div class="item-when">本地未公开 · 285 测试</div>
         </div>
-        <p class="item-note">仅决策辅助；整数定标 FeeModel + 7 天冷却前视隔离 + 零依赖 HTML 回测看板；285 项离线测试与 80 文件隐私检查全绿（2026-12-05），严守协议不做自动交易。</p>
+        <p class="item-note">仅决策辅助；整数定标 FeeModel + 7 天冷却前视隔离 + 零依赖 HTML 回测看板；285 项离线测试与 80 文件隐私检查全绿<span class="nowrap">（2026-12-05）</span>，严守协议不做自动交易。</p>
       </div>
       <div class="item">
         <div class="item-head">
@@ -189,10 +190,10 @@
       </div>
       <div class="item">
         <div class="item-head">
-          <div class="item-title">TLA+ Model Checking Helper v1.1</div>
-          <div class="item-when">本地未公开 · 29 测试</div>
+          <div class="item-title">TLA+ Helper v1.1 · 形式化验证</div>
+          <div class="item-when">本地未公开 · 35 测试</div>
         </div>
-        <p class="item-note">PolyForm 非商业许可；零运行时依赖 TS/ESM（14 源码 DAG），8 工具 MCP + 164KB 零 CDN 状态机 Playground；全量 TLC 29/29、15/15 真实 TLC 2.19 规约（Raft/2PC/租约/令牌桶）全绿（2026-12-05）。</p>
+        <p class="item-note">PolyForm 非商业许可；零依赖 TS/ESM + 8 工具 MCP + 164.8KB 零 CDN Playground；真机 TLC 2.19 35/35、15/15 规约、AST 变异 155/157（100% 有效）与 5,000 Fuzz（ReDoS ≤ 51.42ms）。</p>
       </div>
     </div>
   </section>
@@ -208,7 +209,7 @@
   <section class="keep">
     <h2>作品集与公开证据</h2>
     <ul>
-      <li><strong>10 个案例的可核对档案（含三座公开开源仓库与两座在线交互演示站）</strong>：在线可体验 <code>copy-unslop</code> 英中日交互红线演示站（<code>hongrenw111-debug.github.io/copy-unslop</code>）与 <code>adbench-zh</code> 评测看板，并附 <code>GeoShield</code> 与 <code>FlowForge</code> 公开仓库；所有测试与对抗检验数字均标明日期、脚本口径与已知局限。</li>
+      <li><strong>10 个核心案例档案 + 扩展工程实证</strong>：在线体验 <code>copy-unslop</code> 实时 Playground 与 <code>adbench-zh</code> 评测看板，附 <code>GeoShield</code> / <code>FlowForge</code> 公开仓库；另含 <code>ASCG</code>（108 测试 / 204/204 变异全杀）与 <code>mcp-context-lens</code>（22 测试 / 120/120 变异 / 261.6KB Playground）扩展实证，均标明日期与边界。</li>
       <li>作品集：<span class="link">hongrenw111-debug.github.io/career-portfolio</span> · GitHub：<span class="link">github.com/hongrenw111-debug</span></li>
     </ul>
   </section>

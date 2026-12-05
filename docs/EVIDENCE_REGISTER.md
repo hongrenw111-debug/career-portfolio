@@ -61,7 +61,7 @@
 
 ### 可公开事实
 
-- **A**：2026-12-05 实测 `npm test`，**183/183** 通过（较 2026-10-22 的 159/159 新增 24 项，覆盖 `cannot-align` 事实红线、三平台适配层与 SQLite 控制台加固；2026-09-14 同一命令为 107/107）。
+- **A**：2026-12-05 实测 `npm test`，**184/184** 通过（较 2026-10-22 的 159/159 新增 25 项，覆盖 `cannot-align` 事实红线、三平台适配层与 SQLite 控制台加固；2026-09-14 同一命令为 107/107）。
 - **A**：对齐校验器对编造时间线、编造数字与关键词堆砌三类违规逐条拦截，命中即标记 cannot-align 并放弃投递。
 - **B**：三平台（BOSS直聘 / 猎聘 / 智联）搜索、JD 抓取、定制简历 docx 渲染、JSONL 投递记录与去重均已实现并有测试覆盖。
 - **B**：`docs/adr/` 四份决策记录覆盖节奏护栏（ADR-0001）、自研而非 fork（ADR-0002）、行为层 / 机械层分层（ADR-0003）与简历事实源（ADR-0004）。
@@ -189,27 +189,29 @@
 - **A**：当前源码定义 8 个实景场景的四时段变体，并追加 2 张无时段插画场景，共 34 个可切换场景。
 - **A**：当前本地资产清单包含 74 条环境音；场景代码采用按需纹理加载，音频代码包含交叉淡化与语音闪避。
 - **A**：独立 Puppet Web 客户端存在本地面捕启停、平滑、镜像和头部姿态映射入口（驱动 298 根骨骼）。
+- **A**：2026-12-05 实测：4 项历史安全与并发问题已完成修复，**51/51** 离线自动化单元测试全部通过，`oxlint` 与 `vite build` 零错误。
 - **C**：2026-09-05 交接记录包含浏览器 0 error 与本地 TTS 响应验收。
 
 ### 当前漂移
 
-- 项目使用本地商业游戏资产，作品集可以说明架构与实现，但公开仓库和演示包必须换成可分发占位素材。
-- **已知未修项（2026-10-22 确认仍在）**：Provider URL 拼接、输出转义、密钥存储方式与音频并发。这些不在页面上逐条列出——列出等于主动披露安全缺陷；页面对外只标注「本地原型 · 有已知未修项」。修复完成前不开源。
+- 项目使用本地商业游戏资产，作品集可以说明架构与实现，但公开仓库和演示包**必须先将商业游戏素材替换为可分发占位素材**，替换完成前不公开分发。
+- 4 项历史安全与并发问题已于 2026-12-05 修复并通过 51/51 离线自动化单元测试及 `oxlint`/`vite build` 零错误验证；对外继续遵循不在页面或简历中逐条列举历史漏洞细节的原则。
 
 ### 禁止表述
 
 - 不写“商业发行”“正式上线”或未经复测的稳定帧率。
-- 不在页面或简历中逐条列举自身安全缺陷，避免把未修项包装成已识别风险。
+- 不在页面或简历中逐条列举历史安全与并发漏洞细节。
 - 不公开模型令牌、本地路径、私人聊天记录或不可再分发的原始素材。
 
 ## adbench-zh（中文营销 AIGC 评测基准与有效成本看板）
 
 ### 可公开事实
 
-- **A**：2026-12-05 实测 `pnpm check`：`tsc --noEmit` 与 `--noUnusedLocals --noUnusedParameters` 零错误，8 个测试文件 **105/105** 自动化测试全部通过（由 11-20 的 79 项扩充），30 条商业 Brief Schema 校验通过，50 文件隐私与无 BOM 检查 0 泄漏，PolyForm-Noncommercial-1.0.0 官方完整全文与双系统 CI 配置就绪。
+- **A**：2026-12-05 实测 `pnpm check`：`tsc --noEmit` 与 `--noUnusedLocals --noUnusedParameters` 零错误，8 个测试文件 **110/110** 自动化测试全部通过，30 条商业 Brief Schema 校验通过，**52 文件**隐私与 0 BOM 检查 0 泄漏，359/360 真实样本零回归；PolyForm-Noncommercial-1.0.0 官方完整全文与双系统 CI 配置就绪。
+- **A**：2026-12-05 变异与模糊对抗验证：变异测试 **102/102（100% 击杀率，0 存活）**；**5,000 次** Fuzz 0 崩溃 + **23/23 ReDoS 探针 ≤ 22.77ms** + **13/13 语义健全性探针**全部通过。
 - **A**：`mvp30-v1` 实测完成 6 个模型 × 2 套提示词共 359 / 360 次有效生成（无 `promptTokens === 0` 或 `completionTokens === 0` 异常），覆盖 4 个行业与 3 个渠道，含 12 条（40%）对抗陷阱样本。
 - **A**：基于 `2026-11-19` 公开 API 牌价表快照与 L1 v3 离线复扫（6 组 Guarded 零误杀回归）折算千篇有效成本：DeepSeek V4.1 Flash 使用 Guarded 提示词后一次通过率从 40.0% 升至 86.7%，千篇有效成本从 ¥24.88 降至 ¥11.35（-54.4%）；Qwen 3.8 Max 从 96.7% 升至 100.0%，有效成本反由 ¥16.32 升至 ¥24.95（+52.9%）。
-- **A**：L1 确定性硬检经三轮对抗完成 v1 → v2 → v3 校准（修复有状态 `/g` 正则、子串边界穿透、千分位逗号截断、中文数字/零点/万元/块/Mbps 与双位折扣、跨标点否定与正向词组绕过、乘法 `*`/GFM 表格/Python 双下划线误杀及旗帜/键帽/ZWJ Emoji 计数），在 359 条真实产出上保持 6 组 Guarded 零回归。
+- **A**：L1 确定性硬检经多轮对抗完成 v1 → v2 → v3 校准（修复有状态 `/g` 正则、子串边界穿透、千分位逗号截断、中文数字/零点/万元/块/Mbps 与双位折扣、跨标点否定与正向词组绕过、乘法 `*`/GFM 表格/Python 双下划线误杀及旗帜/键帽/ZWJ Emoji 计数），在 359 条真实产出上保持 6 组 Guarded 零回归。
 - **A**：L2 异构双裁判（Gemini 4 Neon + Grok 4.7，40 对左右互换）实测 Grok 4.7 位置翻转 13 / 40（32.5%）、Gemini 4 Neon 位置翻转 3 / 39（7.7%）；修复双翻转（2 对）不计一致后，39 对重叠整体一致率为 **66.7%（26/39，κ = 0.4884，2 对互翻）**，剔除翻转后余下 26 对共识样本交叉一致率 **100.0%（κ = 1.0）**。
 - **A**：L3 单人双盲标注实测完成 19 / 50 题（展示分布 `A=7, TIE=8, B=4`；归位主序 `A=6, TIE=8, B=5`），揭露人类判平 8 题 AI 双裁判均 0 判平的 Anti-Tie 偏见；在人类分出胜负的 11 题上 Gemini 4 Neon 一致率为 9 / 11（81.8%）。盲测服务已补齐乱序提交 403、禁止客户端 `?force=1` 绕过与异常 URL 400 防护。
 - **A**：纯静态交互看板已随最新 L1 v3 与诚实 L2 指标重新导出并集成进作品集分发目录，内置导出期运行时脱敏门禁（拦截路径、密钥、私网 IP 与内部路由前缀）并通过静态服务路径穿越测试。
@@ -218,7 +220,7 @@
 
 - 50 题双盲队列中的 10 题间隔重测尚未到达即于第 19 题停止，因此 Intra-Rater Self-Kappa 必须标为 `N/A`，不得自行补充估算值。
 - GLM 5.3 Flash 在 L2 抽样仅出场 14 次，L2 胜率排序属于 40 对抽样的阶段性实证，尚未扩充至百条以上样本全量复测。
-- 本地运行源码仓库已完成 PolyForm-Noncommercial-1.0.0 官方完整全文、双系统 CI 与 50 文件隐私门禁，尚未建首次 commit 或推送至公开 Git 远端。
+- 本地运行源码仓库已完成 PolyForm-Noncommercial-1.0.0 官方完整全文、双系统 CI 与 52 文件隐私门禁，尚未建首次 commit 或推送至公开 Git 远端。
 
 ### 禁止表述
 
@@ -232,16 +234,16 @@
 
 ### 可公开事实
 
-- **A**：GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/geo-shield`（PolyForm-Noncommercial-1.0.0 官方完整全文，商用需作者书面授权），远端 Ubuntu + Windows 双系统 CI（22/22 测试）全绿；商业版 GeoShield Pro 于 Agensi $4.99 在架。
-- **A**：2026-12-05 本机 OSS 工作区三轮对抗加固后实测（待提交并推送远端）：`ruff` 零错误、33 个文件 AST 模块边界校验通过、OSS `validate.py` **41/41** 离线测试全部通过（封堵 RFC 8215 NAT64 / `fec0::1` / 组播 / SearXNG DNS 元数据 SSRF、CommonMark 链接/弯引号/英文缩写伪引号与同行多命中注入绕过、`@layer`/`@import` 与 data-URI CSS 解析、零宽域名与双编码片段 URL 投毒、全量 Unicode `Cf`/`Cc`/`U+2800` 隐写、`@media`/渐变与常规 Emoji 误报归零、XML 属性注入、Web `javascript:` DOM XSS、懒加载 CLI）。
-- **A**：2026-12-05 本机 GeoShield Pro v2.1（待上架更新至 Agensi）实测 **66/66** 全绿 + `ruff` 0 错 + 53 文件 AST 边界 PASS + 19/19 共享文件 SHA256 与 OSS 一致；新增主帖/作者自回复商业漏斗联合审计、中文住宅 IP 软广检测、官方入口防误杀护栏（5 类负样本 0 误报）及 `geo_shield.x_ops` 离线 X 审计证据卡与多语事实草稿管线。
+- **A**：2026-12-05 GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/geo-shield`（PolyForm-Noncommercial-1.0.0 官方完整全文，商用需作者书面授权）已推送至 **`main` 提交 `de4fbc2`**（配置 Ubuntu + Windows 双系统 CI）：实测 **46/46** 离线测试全部通过 + `ruff` 零错误 + **34 个文件** AST 模块边界校验 PASS。
+- **A**：2026-12-05 GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 更新包已备齐待 Agensi 后台上传更新）：独立 `uv` 环境实测 **83/83** 全部通过 + **54 文件** AST 边界 PASS + 0 隐私命中 + **19/19** 共享文件与 OSS SHA-256 字节级一致；新增主帖/作者自回复商业漏斗联合审计、中文住宅 IP 软广检测、官方入口防误杀护栏（5 类负样本 0 误报）及 `geo_shield.x_ops` 离线 X 审计证据卡与多语事实草稿管线。
+- **A**：2026-12-05 变异、模糊与 ReDoS 压测验证：6 模块 Python AST 变异测试达成 **100.00% 有效击杀率（0 存活、0 伪等价）**；**5,000 次**对抗 Fuzz **0 失败**（含 2,000 份 XML/SVG 解析、4,250 项 XSS 断言）；`matrix.py` 重复 59 字 CJK 性能提速 **>5,600x**（`21.55s → 3.80ms`），`_MD_LINK_RE` 提速 **>1,800x**（`179.5ms → 0.10ms`）。
 - **A**：经 5 维真实对抗脚本（`scripts/interrogate_real.py`）实测并完成加固：3 篇温和隐蔽 GEO 软文得分从 `0/100 LOW` 提升至 `30–36/100 MEDIUM`；3 篇跨站 AI 改写洗稿软文由 `clusters_detected=0` 提升至成功聚类 `cluster-1`（`combined_risk` `12 → 62`）并将独立评测升至前二；安全科普引用注入示例误报从 `100`（误删 2 行）降至 `0`。
 - **A**：`retrieval` 逐跳验证 HTTP 重定向并使用全栈 IP 规范化拦截 `100.64.0.0/10`、NAT64、`fec0::/10` 等非公网地址；提供懒加载 CLI（`--json`）、官方 `mcp>=2.0` stdio 服务（4 工具）与 FastAPI 本地安全审计台。
 - **B**：支持可选 OpenAI 兼容 LLM 语义审计（60/40 加权融合，异常自动回退纯本地规则）。
 
 ### 当前漂移
 
-- 本机 OSS 工作区三轮对抗加固（41/41 测试、33 文件边界）已完成离线验证，目前处于本机未提交/未推送状态，尚未刷新 GitHub 远端 CI（远端当前为 22/22 绿）；Pro v2.1（66/66）已完成打包校验，待推送更新至 Agensi 商店。
+- OSS 加固提交（`de4fbc2`，46/46 测试、34 文件 AST 边界）已推送至 GitHub `main`；GeoShield Pro v2.1（83/83）更新 zip 已备齐，待通过 Agensi 后台上传覆盖线上旧版。
 - 纯本地规则模式下，极温和且无返利链接的隐蔽软文得分通常落在 `MEDIUM`（`30–36`），尚未直接触发 `HIGH`（`>= 60`）；需要配合可选 LLM 语义审计与反方差评检索纪律。
 - 真实大型网页正常导航/折叠菜单的 `display:none` 隐藏文本仍可能拉高 `injection_risk`；强制反爬或登录墙页面仍可能返回 `HTTP 403`。
 
@@ -255,36 +257,39 @@
 
 ### 可公开事实
 
-- **A**：GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 许可·支持商业双许可），远端 v1 四组 CI（23/23）全绿，GitHub Pages 在线演示站 `https://hongrenw111-debug.github.io/copy-unslop/` 实测返回 `HTTP 200`。
-- **A**：2026-12-05 本机 v2（本地提交 `7e27250`，待推送远端）实测 `npm run check` 全绿：`tsc --noEmit` 零错误、`scripts/check-boundaries.mjs` 12 个源码文件 DAG 与 47 个公开文件隐私扫描零违规、编译产物 `dist/` **30/30 测试**全部通过；自建 36 样本三语基准（`npm run bench`，18 正 + 18 边界负）实测 Precision 100% / Recall 100% / FPR 0% / Locale 100%，360 次采样单篇 `p50 = 0.043ms`。
-- **A**：零运行时第三方依赖，新增 SARIF 2.1.0 输出（`--sarif` / `--format sarif`）、Composite GitHub Action（`action.yml`）与纯前端零 CDN 浏览器 Playground（`playground.html`，隔离无 Node VM 对等测试通过，无头 Chromium 实测 10.3ms 渲染 30 处高亮、Diff 准确显示 `Resolved 34`、XSS 零触发）。
-- **A**：4 组英中日交互 Showcase 实测全部由不可发布状态收口至 `100 (A)`（阻断清零、新增回归 `0`）：EN SaaS 落地页（阻断 `9→0`，消除 34 项）、ZH 小红书护肤种草（阻断 `13→0`，消除 26 项）、JA 日本 EC 美容仪（阻断 `11→0`，消除 22 项）、EN Show HN 发布帖（阻断 `7→0`，消除 28 项）。
-- **A**：经两轮独立对抗评审（`interrogate`，12+8 项）与 4 项外源未见文件实测累计闭环修复 24 项缺陷（第二轮覆盖 16 条营销否定绕过、SARIF URI 路径泄漏与 RFC 3986 编码、frontmatter/缩进源码行列偏移、Emoji UTF-16 代理对切裂、同行指纹碰撞、Playground `Copy CLI` 单引号防注入、Diff `sourceKind` 继承与 Action 32MiB `maxBuffer` + 条件上传），全部锁入自动化回归测试。
+- **A**：2026-12-05 GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 + 商业双许可）已上线并推送 **`main` 提交 `f26f425`**：云端 CI `#47505255576` **4/4 全绿**（Ubuntu + Windows，Node 20/22），GitHub Pages `#47505255611` 部署成功（`/` 与 `/playground.html` 实测返回 `HTTP 200`）。
+- **A**：2026-12-05 实测 `npm run check` 全绿：`tsc --noEmit` 零错误、12 个源码文件严格 DAG 与 **97 个文件** 0 BOM 0 泄漏、编译产物 `dist/` **40/40 测试**全部通过；自建 36 样本 EN/ZH/JA 基准（`npm run bench`，18 正 + 18 边界负）实测 Precision / Recall / F1 / Locale **100%**、FPR **0%**、`p50 = 0.059ms`。
+- **A**：2026-12-05 变异、模糊与 ReDoS 验证：零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）达成 **118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀率（0 存活）**；**10,000 次**对抗 Fuzz **0 崩溃** + **28/28 ReDoS 探针 ≤ 25.26ms**（消除二次方热点，最高提速约 **1,425x**）；**26 文件** Agensi MCP 白名单包经 3 宿主沙箱验证通过。
+- **A**：零运行时第三方依赖，提供 SARIF 2.1.0 输出（`--sarif` / `--format sarif`）、Composite GitHub Action（`action.yml`）与纯前端零 CDN 浏览器 Playground（`playground.html`，与 Node 引擎同源，无头 Chromium 实测 XSS 零触发）；4 组英中日交互 Showcase 全部由不可发布状态收口至 `100 (A)`（阻断清零，共消除 110 项）。
 
 ### 当前漂移
 
-- 本机 v2（本地提交 `7e27250`，含 SARIF 2.1.0 / 实时浏览器 Playground / 36 样本基准 / 30 项测试）已提交并通过验证，但尚未 `git push` 至 GitHub 远端刷新 CI 与 Pages；线上演示站目前为 v1。
-- 尚未发布至 npm 官方仓库，`npx copy-unslop` 需待发包后可用；本地克隆或插件安装后直接通过 `node dist/src/cli.js` 或 MCP 运行。
+- 尚未发布至 npm 官方仓库，`npx copy-unslop` 需待发包后可用；当前可通过线上 GitHub Pages Playground、GitHub Action、本地克隆运行 `node dist/src/cli.js` 或 stdio MCP 接入。
 - 纯技术文档中个别英文动词（如实测 `geo-shield/README.md` 的 `elevate`）偶发触发 1 条 `warn`。
 
 ### 禁止表述
 
 - 不写“可替代法律审查”或“保证广告 100% 过审”。
-- 不把未推送至远端的 v2 浏览器 Playground 写成远端 Pages 已上线能力，亦不把未发布的 `npx` 写成当前已上架 npm 的能力。
+- 不把尚未发布的 `npx` 写成当前已上架 npm 的能力。
 - 不公开本机绝对路径、私有代理端口或私人凭据。
 
 ## 扩展工程实证记录（未纳入首屏 10 项目布局）
 
-以下三项已完成 2026-12-05 全量离线与门禁实测，为保持首屏 10 案例布局克制未强塞入首页卡片，按需用于 AI 应用工程 / 系统安全 / 全栈方向简历定制与面试现场演示：
+以下四项已完成 2026-12-05 全量离线、变异、模糊与门禁实测，为保持首屏 10 案例布局克制未强塞入首页卡片，按需用于 AI 应用工程 / 系统安全 / 全栈方向简历定制与面试现场演示：
 
 ### tla-model-checking-helper v1.1（本地未公开 · PolyForm-Noncommercial-1.0.0）
-- **A**：零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 stdio MCP + Agent Skill + 164KB 零 CDN 交互式状态机 Playground（无头 Chrome 桌面/移动 0 报错 0 溢出）。
-- **A**：2026-12-05 全量 TLC 环境下 `npm run check` **29/29** 通过（无 JDK 离线 CI 模式 23 pass / 6 skipped）；`npm run bench` 实测 **15/15 真实 TLC 2.19 规约**全绿（含 Raft 选主、2PC、Kleppmann 租约 Fencing Token、令牌桶 4 组分布式协议 Buggy/Safe 对照）；107 文件隐私检查 0 泄漏；36 文件 198.8 KB 仓库外独立沙箱验证 Agensi 社区悬赏上架包就绪；双系统 CI 与 PolyForm 官方完整全文就绪。
+- **A**：零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 stdio MCP + Agent Skill + **164.8 KB** 零 CDN Chrome 实测交互式状态机 Playground。
+- **A**：2026-12-05 真机 TLC 2.19 实测：**35/35** 测试全部通过 + **15/15 真实 TLC 规约** + 1 静态陷阱语料（含 Raft 选主、2PC、Kleppmann 租约 Fencing Token、令牌桶 4 组分布式协议 Buggy/Safe 对照）；12 模块 AST 变异测试 **155/157（2 证明等价 / 100.0% 有效击杀 / 0 存活）**；**5,000 次** Fuzz（**16/16 ReDoS 探针 ≤ 51.42ms**、**714 DOM+XSS 检查**）；**21 文件** 3 宿主沙箱验证 Agensi MCP 白名单包就绪；双系统 CI 与 PolyForm 官方完整全文就绪。
 - **边界**：轻量结构词法解析器处理高阶 `INSTANCE ... WITH` 以 SANY/TLC 为语义真源；确定性 NL→TLA+ 覆盖 7 类已验证模板，不宣称合成任意分布式算法；尚未创建公开远端或上架 Agensi。
 
 ### agent-supply-chain-guard（ASCG · 本地未公开 · PolyForm-Noncommercial-1.0.0）
-- **A**：2026-12-05 实测 `ruff` 0 错 + `mypy` 5 文件 0 错 + **94/94** 测试全绿 + 46 文件隐私/无 BOM 0 泄漏 + sdist/wheel 构建 PASS + 6 个真实本地仓库 543 文件扫描 0 Diagnostics；PolyForm 官方完整全文与双系统 CI 就绪。
+- **A**：2026-12-05 实测 `ruff` 0 错 + `mypy` 0 错 + **48 文件**隐私 0 泄漏 + sdist/wheel 构建 PASS + **108/108** 测试全绿 + **204/204（100.0% 击杀率，0 存活）** Python AST 变异测试 + **3,000 次** Fuzz + **30/30** 对抗探针（含 VSIX Local File Header 差分规则 `ASCG204` 与单趟 O(N) JS 词法器）；PolyForm 官方完整全文与双系统 CI 就绪。
 - **边界**：静态单文件跨函数污点追踪，非跨模块全局调用图；静态能力命中不等于恶意。
+
+### mcp-context-lens v1.0（本地未公开 · PolyForm-Noncommercial-1.0.0）
+- **A**：2026-12-05 实测：零运行时依赖 TS/ESM（**18 源码**严格 DAG、**82 文件** 0 BOM 0 泄漏），面向 MCP Context Tax 审计压缩与 Tool Manifest 漂移/注入防护，交付 CLI + **4 工具** stdio MCP + GitHub Action + **261.6 KB** 零 CDN Chrome 实测交互 Playground + **29 文件** Agensi MCP 白名单包。
+- **A**：**22/22** 测试全绿 + **120/120（100.0% 击杀率，0 存活）** AST 变异测试 + **5,000 次** Fuzz 0 崩溃 / 0 XSS / 0 泄漏；PolyForm 官方完整全文与双系统 CI 就绪。
+- **边界**：静态估算 Token 开销与确定性 Manifest 漂移/注入检测，不等同于特定模型厂商的私有 BPE 计费精确值；本地未公开。
 
 ### shuangxiugou（本地未公开 · PolyForm-Noncommercial-1.0.0）
 - **A**：2026-12-05 实测 **39/39** 测试全绿 + 4 工作区 `type-check` + 66 文件隐私/无 BOM 0 泄漏 + Chrome/Edge MV3 扩展构建 PASS + lockfile 0 Missing；PolyForm 官方完整全文与双系统 CI 就绪。

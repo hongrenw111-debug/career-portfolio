@@ -55,7 +55,7 @@ test("geo-shield case links public GitHub repository and records local boundary"
   const geo = data.projects.find((project) => project.slug === "geo-shield");
   assert.ok(geo);
   assert.equal(geo.demoUrl, "https://github.com/hongrenw111-debug/geo-shield");
-  assert.match(geo.proof.join(" "), /22/);
+  assert.match(geo.proof.join(" "), /46/);
   assert.match(geo.proof.join(" "), /MEDIUM|403/);
 });
 
@@ -63,7 +63,7 @@ test("copy-unslop case links live GitHub Pages demo and records honest boundarie
   const unslop = data.projects.find((project) => project.slug === "copy-unslop");
   assert.ok(unslop);
   assert.equal(unslop.demoUrl, "https://hongrenw111-debug.github.io/copy-unslop/");
-  assert.match(unslop.proof.join(" "), /30/);
+  assert.match(unslop.proof.join(" "), /40/);
   assert.match(unslop.proof.join(" "), /AGPL-3\.0/);
   assert.match(unslop.proof.join(" "), /不构成法律意见/);
 });
