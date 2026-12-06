@@ -8,7 +8,7 @@
 
 ## copy-unslop（开源英中日商业文案去 AI 味与三地广告法预检工具）
 
-- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` `/` 与 `/playground.html` HTTP 200），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、SARIF 2.1.0 / Composite GitHub Action、零依赖浏览器实时 Playground、stdio MCP 服务、跨端 Agent Skill 与 26 文件 3 宿主沙箱验证 Agensi MCP 白名单包（已正式提交 Agensi 审核中，免费）。
+- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` `/` 与 `/playground.html` HTTP 200），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、SARIF 2.1.0 / Composite GitHub Action、零依赖浏览器实时 Playground、stdio MCP 服务、跨端 Agent Skill 与 26 文件 3 宿主沙箱验证 Agensi MCP 白名单包（已通过安全审核正式上架 Agensi，免费 v1.0.0）。
 - 自建 36 样本三语标注基准（Precision/Recall/F1/Locale 100%、FPR 0%、`p50=0.059ms`），全量 **40/40** 编译产物测试全绿（12 源码 DAG + 97 文件 0 BOM 0 泄漏），完成零依赖 ESM 变异测试（8/8 NO-OP 门禁，**118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀 / 0 存活**）与 **10,000 次**对抗 Fuzz（0 崩溃 + **28/28 ReDoS 探针 ≤ 25.26ms**，消除二次方热点提速最高 ~1,425x）；如实标明不构成法律意见、不保证平台过审及尚未发 npm 包边界（2026-12-05）。
 
 ## adbench-zh（开源中文营销 AIGC 评测基准与有效成本看板）
@@ -71,7 +71,7 @@
 
 ## 扩展工程储备（AI 应用 / 系统工程岗按需选用 · 均已公开开源且云端双系统 CI 全绿）
 
-- **TLA+ Model Checking Helper v1.1**（GitHub 公开 `hongrenw111-debug/tla-model-checking-helper`，`main` `14fca8d`，PolyForm 非商业许可；云端 CI `#47508823880` **4/4 绿**；独立 GitHub Pages Playground HTTP 200；已正式提交 Agensi 审核中，免费 21 文件）：零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 MCP + Agent Skill + **164.8 KB** 零 CDN Chrome 实测状态机 Playground；真机 TLC 2.19 **35/35** 测试全绿、**15/15 真实 TLC 规约** + 1 静态陷阱语料、12 模块 AST 变异测试 **155/157（2 等价 / 100.0% 有效击杀 / 0 存活）**、**5,000 次** Fuzz（16/16 ReDoS ≤ 51.42ms、714 DOM+XSS 断言）（2026-12-05）。
+- **TLA+ Model Checking Helper v1.1**（GitHub 公开 `hongrenw111-debug/tla-model-checking-helper`，`main` `14fca8d`，PolyForm 非商业许可；云端 CI `#47508823880` **4/4 绿**；独立 GitHub Pages Playground HTTP 200；已通过安全审核正式上架 Agensi，免费 v1.1.0）：零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 MCP + Agent Skill + **164.8 KB** 零 CDN Chrome 实测状态机 Playground；真机 TLC 2.19 **35/35** 测试全绿、**15/15 真实 TLC 规约** + 1 静态陷阱语料、12 模块 AST 变异测试 **155/157（2 等价 / 100.0% 有效击杀 / 0 存活）**、**5,000 次** Fuzz（16/16 ReDoS ≤ 51.42ms、714 DOM+XSS 断言）（2026-12-05）。
 - **Agent Supply Chain Guard（ASCG）**（GitHub 公开 `hongrenw111-debug/agent-supply-chain-guard`，`main` `c571414`，PolyForm 非商业许可；云端 CI `#47509750506` **4/4 绿** + 安全自检 `#47509750483` **2/2 绿**）：静态离线扫描 Skill / MCP / `.vsix`，含 Python 跨函数双向污点、VSIX Local File Header 差分（`ASCG204`）、单趟 O(N) JS 词法器与 SARIF 2.1.0；`ruff` / `mypy` / **48 文件**隐私 0 泄漏 / 构建 PASS + **108/108** 测试 + **204/204（100.0% 击杀 / 0 存活）** Python AST 变异测试 + **3,000 次** Fuzz + **30/30** 对抗探针（2026-12-05）。
 - **mcp-context-lens v1.0**（GitHub 公开 `hongrenw111-debug/mcp-context-lens`，`main` `84f350d`，PolyForm 非商业许可；云端 CI `#47508804628` **4/4 绿**；独立 GitHub Pages Playground HTTP 200）：零运行时依赖 TS/ESM（18 源码严格 DAG、82 文件 0 BOM 0 泄漏），面向 MCP Context Tax 审计压缩与 Tool Manifest 漂移/注入防护，交付 CLI + 4 工具 stdio MCP + GitHub Action + **261.6 KB** 零 CDN Chrome 实测 Playground + 29 文件 Agensi MCP 白名单包；**22/22** 测试 + **120/120（100.0% / 0 存活）** AST 变异测试 + **5,000 次** Fuzz 0 崩溃 0 XSS 0 泄漏（2026-12-05）。
 - **shuangxiugou**（GitHub 公开 `hongrenw111-debug/shuangxiugou`，`main` `36d1ddc`，PolyForm 非商业许可；云端 CI `#47508910735` **2/2 绿**）：39/39 测试 + 4 工作区 type-check + 66 文件 0 BOM 0 泄漏 + Chrome/Edge MV3 扩展构建 PASS（2026-12-05）。

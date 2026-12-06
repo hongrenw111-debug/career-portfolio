@@ -23,7 +23,7 @@
 
 ## Milestone 3 — Public Release & AgentGate Refactor（进行中）
 
-- **已完成（2026-12-05）**：`adbench-zh`、`ego-win`、`tla-model-checking-helper`、`agent-supply-chain-guard`、`mcp-context-lens`、`shuangxiugou` 6 座 PolyForm-Noncommercial-1.0.0 仓库全部完成 GitHub 公开建仓且云端双系统 CI 全绿；3 座新 GitHub Pages 交互站（`adbench-zh`、`tla-model-checking-helper`、`mcp-context-lens`）实测返回 HTTP 200；`copy-unslop` 与 `tla-model-checking-helper` 已正式提交 Agensi 审核中。
+- **已完成（2026-12-05）**：`adbench-zh`、`ego-win`、`tla-model-checking-helper`、`agent-supply-chain-guard`、`mcp-context-lens`、`shuangxiugou` 6 座 PolyForm-Noncommercial-1.0.0 仓库全部完成 GitHub 公开建仓且云端双系统 CI 全绿；3 座新 GitHub Pages 交互站（`adbench-zh`、`tla-model-checking-helper`、`mcp-context-lens`）实测返回 HTTP 200；`copy-unslop` 与 `tla-model-checking-helper` 均已通过安全审核正式上架 Agensi（live + approved，连同 `GeoShield Pro` 共 3 款在架）。
 - **进行中**：从现有 Provider Guard 中提取无账号、无节点、无本地路径的通用状态机，整理为独立可公开 `AgentGate` 仓库（补齐 mock providers 故障演练与 OpenTelemetry traces）；为 `adbench-zh` 扩充商业 Brief 至百条级并补齐 50 题双盲标注有效 Self-Kappa；推进 `copy-unslop` npm 发包与 `GeoShield Pro` v2.1 Agensi 后台更新。
 
 ## Milestone 4 — Supporting Evidence（进行中）

@@ -113,10 +113,10 @@
       ],
       "proof": [
         "2026-12-05 已上线 github.com/hongrenw111-debug/copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425）：云端 CI #47505255576 4/4 全绿（Ubuntu + Windows，Node 20/22），GitHub Pages #47505255611 成功部署（/ 与 /playground.html 实测返回 HTTP 200）",
-        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过；26 文件 Agensi MCP 白名单包通过 3 宿主沙箱验证并已正式提交 Agensi 审核中（免费，agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker）",
+        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过；26 文件 Agensi MCP 白名单包通过 3 宿主沙箱验证并已通过安全审核正式上架 Agensi（免费 v1.0.0 live，agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker）",
         "自建 36 条 EN/ZH/JA 标注基准（18 正 + 18 边界负，npm run bench）：Precision / Recall / F1 / Locale 100%、FPR 0%、p50 = 0.059ms",
         "零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）实测 118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀（0 存活）；10,000 次对抗 Fuzz 0 崩溃 + 28/28 ReDoS 探针 ≤ 25.26ms（消除二次方正则热点，最高提速约 1,425x）",
-        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审；Agensi 上架审核中，尚未发布 npm 官方包（npx 暂未开放）"
+        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审；Agensi 免费版已过审上架，尚未发布 npm 官方包（npx 暂未开放）"
       ],
       "stack": [
         "TypeScript",
@@ -831,7 +831,7 @@
     "headline": "AI 运营 / AI 应用落地方向",
     "intro": "广告学背景 + AI 工程实操的复合型选手：既能策划内容与商业转化，也能亲手搭建三语商业文案质检开源工具（copy-unslop）、中文营销评测基准、小红书合规引擎与求职 Agent，并用严格的对抗测试与护栏保证它们可靠运行。",
     "bullets": [
-      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200，已正式提交 Agensi 审核中）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP / 26 文件 3 宿主沙箱 Agensi 包；40/40 编译测试、36 样本基准 P/R/F1/Locale 100% / FPR 0% / p50=0.059ms、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏。",
+      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200，已通过安全审核正式上架 Agensi）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP / 26 文件 3 宿主沙箱 Agensi 包；40/40 编译测试、36 样本基准 P/R/F1/Locale 100% / FPR 0% / p50=0.059ms、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏。",
       "公开开源 adbench-zh 中文营销 AIGC 评测基准（PolyForm-Noncommercial-1.0.0，github.com/hongrenw111-debug/adbench-zh main eb4e456，云端双系统 CI 4/4 全绿 + 独立 GitHub Pages 200）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料完成 L1 v1→v3 校准，再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（39 对诚实一致率 66.7%、共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 54.4%（¥24.88→¥11.35）而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（110/110 单测、102/102 变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义探针与 52 文件 0 泄漏 0 BOM 全绿）。",
       "开源 GeoShield（反 GEO 软文洗脑与抗提示注入套件，PolyForm 非商业许可·商用需授权；Pro Agensi $4.99 在架）：OSS 已推送 main de4fbc2 配双系统 CI，实测 46/46 测试 + ruff 0 错 + 34 文件 AST 边界 PASS；Pro v2.1（zip 待后台上传更新）独立 uv 83/83 + 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致 + 6 模块 Python AST 变异 100.00% 有效击杀 + 5,000 Fuzz 0 失败（2,000 XML/SVG、4,250 XSS 断言）+ CJK 矩阵 >5,600x / 链接正则 >1,800x 提速。",
       "开源 FlowForge（AI 导演调度工作台，MIT 开源）：设计尾帧接力模式（MAD=2.00 连贯运镜衔接），复用 Chrome 会话零 API Key 驱动 Google Flow，Ubuntu + Windows 双系统 CI 209 测试通过（2026-09-01）。",

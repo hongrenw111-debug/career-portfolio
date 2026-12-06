@@ -1,6 +1,6 @@
 # Evidence Register
 
-更新时间：2026-12-05
+更新时间：2026-12-06
 
 本文件定义作品集允许公开使用的事实、证据等级以及禁止扩大的表述。
 
@@ -257,18 +257,18 @@
 
 - **A**：2026-12-05 GitHub 公开开源仓库 `https://github.com/hongrenw111-debug/copy-unslop`（GNU AGPL-3.0 + 商业双许可）已上线并推送 **`main` 提交 `f26f425`**：云端 CI `#47505255576` **4/4 全绿**（Ubuntu + Windows，Node 20/22），GitHub Pages `#47505255611` 部署成功（`/` 与 `/playground.html` 实测返回 `HTTP 200`）。
 - **A**：2026-12-05 实测 `npm run check` 全绿：`tsc --noEmit` 零错误、12 个源码文件严格 DAG 与 **97 个文件** 0 BOM 0 泄漏、编译产物 `dist/` **40/40 测试**全部通过；自建 36 样本 EN/ZH/JA 基准（`npm run bench`，18 正 + 18 边界负）实测 Precision / Recall / F1 / Locale **100%**、FPR **0%**、`p50 = 0.059ms`。
-- **A**：2026-12-05 变异、模糊与 ReDoS 验证：零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）达成 **118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀率（0 存活）**；**10,000 次**对抗 Fuzz **0 崩溃** + **28/28 ReDoS 探针 ≤ 25.26ms**（消除二次方热点，最高提速约 **1,425x**）；**26 文件** Agensi MCP 白名单包经 3 宿主沙箱验证并已正式提交 Agensi 审核中（免费，`https://agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker`）。
+- **A**：2026-12-05 变异、模糊与 ReDoS 验证：零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）达成 **118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀率（0 存活）**；**10,000 次**对抗 Fuzz **0 崩溃** + **28/28 ReDoS 探针 ≤ 25.26ms**（消除二次方热点，最高提速约 **1,425x**）；**26 文件** Agensi MCP 白名单包经 3 宿主沙箱验证并已通过安全审核正式上架 Agensi（免费 v1.0.0 live，`https://agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker`）。
 - **A**：零运行时第三方依赖，提供 SARIF 2.1.0 输出（`--sarif` / `--format sarif`）、Composite GitHub Action（`action.yml`）与纯前端零 CDN 浏览器 Playground（`playground.html`，与 Node 引擎同源，无头 Chromium 实测 XSS 零触发）；4 组英中日交互 Showcase 全部由不可发布状态收口至 `100 (A)`（阻断清零，共消除 110 项）。
 
 ### 当前漂移
 
-- 尚未发布至 npm 官方仓库，`npx copy-unslop` 需待发包后可用；Agensi 免费技能已正式提交（0 告警）待平台审核生效；当前可通过线上 GitHub Pages Playground、GitHub Action、本地克隆运行 `node dist/src/cli.js` 或 stdio MCP 接入。
+- 尚未发布至 npm 官方仓库，`npx copy-unslop` 需待发包后可用；Agensi 免费技能（v1.0.0）已于 2026-12-05 18:30 通过安全审核正式上架（live + approved）；当前可通过线上 GitHub Pages Playground、GitHub Action、本地克隆运行 `node dist/src/cli.js` 或 stdio MCP 接入。
 - 纯技术文档中个别英文动词（如实测 `geo-shield/README.md` 的 `elevate`）偶发触发 1 条 `warn`。
 
 ### 禁止表述
 
 - 不写“可替代法律审查”或“保证广告 100% 过审”。
-- 不把尚未发布的 `npx` 写成当前已上架 npm 的能力，也不把审核中的 Agensi 提交写成已通过上架。
+- 不把尚未发布的 `npx` 写成当前已上架 npm 的能力，也不夸大上架初期的外部下载或商业使用量（2026-12-06 实测 3 款在架技能 uses=0）。
 - 不公开本机绝对路径、私有代理端口或私人凭据。
 
 ## 扩展工程实证记录（未纳入首屏 10 项目布局 · 均已公开开源且云端 CI 全绿）
@@ -277,8 +277,8 @@
 
 ### tla-model-checking-helper v1.1（GitHub 公开开源 · PolyForm-Noncommercial-1.0.0）
 - **A**：GitHub 公开仓库 `https://github.com/hongrenw111-debug/tla-model-checking-helper`（`main` `14fca8d`），云端 CI `#47508823880` **4/4 全绿**（Ubuntu + Windows，Node 20/22）；独立 GitHub Pages 交互 Playground `https://hongrenw111-debug.github.io/tla-model-checking-helper/` 实测返回 `HTTP 200`（`164,880 B`）；零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 stdio MCP + Agent Skill + **164.8 KB** 零 CDN Chrome 实测交互式状态机 Playground。
-- **A**：2026-12-05 真机 TLC 2.19 实测：**35/35** 测试全部通过 + **15/15 真实 TLC 规约** + 1 静态陷阱语料（含 Raft 选主、2PC、Kleppmann 租约 Fencing Token、令牌桶 4 组分布式协议 Buggy/Safe 对照）；12 模块 AST 变异测试 **155/157（2 证明等价 / 100.0% 有效击杀 / 0 存活）**；**5,000 次** Fuzz（**16/16 ReDoS 探针 ≤ 51.42ms**、**714 DOM+XSS 检查**）；**21 文件** 3 宿主沙箱验证 Agensi MCP 白名单包已正式提交 Agensi 审核中（免费，`https://agensi.io/skills/tla-model-checking-helper`）。
-- **边界**：轻量结构词法解析器处理高阶 `INSTANCE ... WITH` 以 SANY/TLC 为语义真源；确定性 NL→TLA+ 覆盖 7 类已验证模板，不宣称合成任意分布式算法；Agensi 提交尚在审核中。
+- **A**：2026-12-05 真机 TLC 2.19 实测：**35/35** 测试全部通过 + **15/15 真实 TLC 规约** + 1 静态陷阱语料（含 Raft 选主、2PC、Kleppmann 租约 Fencing Token、令牌桶 4 组分布式协议 Buggy/Safe 对照）；12 模块 AST 变异测试 **155/157（2 证明等价 / 100.0% 有效击杀 / 0 存活）**；**5,000 次** Fuzz（**16/16 ReDoS 探针 ≤ 51.42ms**、**714 DOM+XSS 检查**）；**21 文件** 3 宿主沙箱验证 Agensi MCP 白名单包已通过安全审核正式上架 Agensi（免费 v1.1.0 live，`https://agensi.io/skills/tla-model-checking-helper`）。
+- **边界**：轻量结构词法解析器处理高阶 `INSTANCE ... WITH` 以 SANY/TLC 为语义真源；确定性 NL→TLA+ 覆盖 7 类已验证模板，不宣称合成任意分布式算法；Agensi 免费版（v1.1.0）已正式上架（live + approved，初期 uses=0）。
 
 ### agent-supply-chain-guard（ASCG · GitHub 公开开源 · PolyForm-Noncommercial-1.0.0）
 - **A**：GitHub 公开仓库 `https://github.com/hongrenw111-debug/agent-supply-chain-guard`（`main` `c571414`），云端 CI `#47509750506` **4/4 全绿**（Ubuntu + Windows，Python 3.11/3.12）+ `agent-asset-security` `#47509750483` **2/2 全绿**；2026-12-05 实测 `ruff` 0 错 + `mypy` 0 错 + **48 文件**隐私 0 泄漏 + sdist/wheel 构建 PASS + **108/108** 测试全绿 + **204/204（100.0% 击杀率，0 存活）** Python AST 变异测试 + **3,000 次** Fuzz + **30/30** 对抗探针（含 VSIX Local File Header 差分规则 `ASCG204` 与单趟 O(N) JS 词法器）。
