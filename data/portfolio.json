@@ -38,12 +38,12 @@
       {
         "value": "40",
         "label": "copy-unslop 编译产物测试",
-        "note": "2026-12-05 云端 CI 4/4 绿 · 100% 变异有效击杀"
+        "note": "2026-12-05 云端 CI 4/4 绿 · Pages 200"
       },
       {
         "value": "110",
         "label": "adbench-zh 单测",
-        "note": "2026-12-05 云端 CI 4/4 绿 · 102/102 变异全杀"
+        "note": "2026-12-05 云端 CI 4/4 绿 · 52 文件 0 泄漏"
       },
       {
         "value": "201",
@@ -85,13 +85,13 @@
       "facts": [
         {
           "value": "36/36",
-          "label": "三语标注基准",
-          "note": "EN/ZH/JA 18 正 + 18 边界负例，P/R/F1/Locale 100% · FPR 0% · p50 0.059ms"
+          "label": "自建三语基准",
+          "note": "EN/ZH/JA 18 正 + 18 边界负例回归通过 · p50 0.059ms"
         },
         {
-          "value": "100%",
-          "label": "变异有效击杀",
-          "note": "118/122 原始 96.72% / 4 等价 / 0 存活（8/8 NO-OP 门禁）"
+          "value": "0 deps",
+          "label": "零运行时依赖",
+          "note": "12 源码严格 DAG · 97 文件 0 BOM 0 泄漏"
         },
         {
           "value": "40/40",
@@ -99,24 +99,23 @@
           "note": "2026-12-05 main f26f425 · Ubuntu+Windows Node 20/22 + Pages 200"
         },
         {
-          "value": "10,000",
-          "label": "对抗 Fuzz 0 崩溃",
-          "note": "28/28 ReDoS 探针 ≤ 25.26ms（热点提速最高 ~1,425x）"
+          "value": "≤25.3ms",
+          "label": "ReDoS 压测耗时",
+          "note": "28 条回溯探针压测通过，避免长文本正则卡死"
         }
       ],
       "responsibilities": [
         "设计零运行时依赖的 6 层无环架构、单一 Finding 领域模型与 12 源码文件 DAG 及 97 文件 0 BOM 隐私门禁",
         "构建 EN/ZH/JA 三语 AI 味词典、中美日三地合规规则表（同句否定与严格免责闸门）与币种隔离事实白名单核验器",
         "实现 XSS 消毒、BLOCK 优先高亮、单文件交互 HTML 红线、零依赖纯前端浏览器 Playground 与 SARIF 2.1.0 / Composite GitHub Action",
-        "交付零依赖 JSON-RPC 2.0 stdio MCP 服务（3 工具）、跨端 Agent Skill 与 26 文件 3 宿主沙箱验证 Agensi MCP 白名单包",
-        "建立 36 样本三语基准、零依赖 ESM 变异测试（118/122，4 等价，100% 有效击杀）与 10,000 次 Fuzz + 28/28 ReDoS 压测，锁入 40 项编译产物回归测试"
+        "交付零依赖 JSON-RPC 2.0 stdio MCP 服务（3 工具）、跨端 Agent Skill 与 Agensi MCP 免费技能包",
+        "建立 36 条自建三语基准样例、28 条 ReDoS 探针压测与 40 项编译产物回归测试"
       ],
       "proof": [
         "2026-12-05 已上线 github.com/hongrenw111-debug/copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425）：云端 CI #47505255576 4/4 全绿（Ubuntu + Windows，Node 20/22），GitHub Pages #47505255611 成功部署（/ 与 /playground.html 实测返回 HTTP 200）",
-        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过；26 文件 Agensi MCP 白名单包通过 3 宿主沙箱验证并已通过安全审核正式上架 Agensi（免费 v1.0.0 live，agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker）",
-        "自建 36 条 EN/ZH/JA 标注基准（18 正 + 18 边界负，npm run bench）：Precision / Recall / F1 / Locale 100%、FPR 0%、p50 = 0.059ms",
-        "零依赖 ESM 变异测试（8/8 NO-OP 健全门禁）实测 118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀（0 存活）；10,000 次对抗 Fuzz 0 崩溃 + 28/28 ReDoS 探针 ≤ 25.26ms（消除二次方正则热点，最高提速约 1,425x）",
-        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审；Agensi 免费版已过审上架，尚未发布 npm 官方包（npx 暂未开放）"
+        "npm run check 全绿：tsc 零错误、12 源码文件严格 DAG 与 97 文件 0 BOM 0 泄漏、编译产物 dist/ 40/40 测试全部通过；已上架 Agensi（免费 v1.0.0 live，agensi.io/skills/ai-copy-humanizer-tri-market-ad-law-checker）",
+        "自建 36 条 EN/ZH/JA 标注基准（18 正 + 18 边界负，npm run bench）回归通过，中位延迟 p50 = 0.059ms；28 条 ReDoS 探针均 ≤ 25.26ms",
+        "诚实边界：确定性规则不构成法律意见也不保证广告平台 100% 过审，固定词表难以覆盖无词法信号的隐蔽夸大；Agensi 免费版已上架，尚未发布 npm 官方包（npx 暂未开放）"
       ],
       "stack": [
         "TypeScript",
@@ -171,18 +170,18 @@
         {
           "value": "110/110",
           "label": "自动化测试",
-          "note": "2026-12-05 102/102 变异全杀 · 5,000 Fuzz 0 崩 · 52 文件 0 泄漏"
+          "note": "2026-12-05 云端 CI 4/4 全绿 · 52 文件 0 泄漏 · 30 Brief 校验通过"
         }
       ],
       "responsibilities": [
         "设计 30 条覆盖美妆护肤、3C 与 AI、游戏二次元、日系跨境及三渠道的结构化 Brief 与 40% 对抗陷阱",
-        "实现零 LLM 纯函数 L1 检测器并经 359 条真实产出完成 v1→v2→v3 误杀与绕过双校准（Guarded 零回归），通过 102/102 变异测试全杀与 5,000 次 Fuzz + 23/23 ReDoS + 13/13 语义探针验证",
+        "实现零 LLM 纯函数 L1 检测器并经 359 条真实产出完成 v1→v2→v3 误杀与绕过双校准（Guarded 零回归），补齐 ReDoS 压测与 110 项单测回归",
         "建立千篇有效可用成本折算口径，验证护栏提示词在低基线与高基线模型上的非均匀 ROI",
         "组织 Gemini 4 Neon + Grok 4.7 异构双裁判 40 对左右互换测试，定量暴露 Grok 32.5% 位置翻转并修复互翻计入一致的统计偏差",
         "执行单人双盲标注至 19 / 50 题发现 AI 裁判 Anti-Tie 偏见（0/8 判平），如实保留 N/A Self-Kappa 并加固盲测隔离与静态看板"
       ],
       "proof": [
-        "2026-12-05 公开开源于 github.com/hongrenw111-debug/adbench-zh（main eb4e456，PolyForm-Noncommercial-1.0.0）：云端 CI #47508845540 4/4 全绿（Ubuntu + Windows，Node 22/24），独立 GitHub Pages #47508845568（hongrenw111-debug.github.io/adbench-zh/）HTTP 200；pnpm check 8 文件 110/110 全过、30 Brief 校验通过、52 文件 0 泄漏 0 BOM、359/360 零回归；变异测试 102/102（100% 击杀，0 存活），5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义健全性探针全过",
+        "2026-12-05 公开开源于 github.com/hongrenw111-debug/adbench-zh（main eb4e456，PolyForm-Noncommercial-1.0.0）：云端 CI #47508845540 4/4 全绿（Ubuntu + Windows，Node 22/24），独立 GitHub Pages #47508845568（hongrenw111-debug.github.io/adbench-zh/）HTTP 200；pnpm check 8 文件 110/110 全过、30 Brief 校验通过、52 文件 0 泄漏 0 BOM、359/360 零回归",
         "mvp30-v1 全量采样 359 / 360 有效（L1 v3 复核，6 组 Guarded 零误杀回归）：DeepSeek V4.1 Flash 通过率 40.0%→86.7%（有效成本 ¥24.88→¥11.35，-54.4%）；Qwen 3.8 Max 由 96.7%→100.0% 反而涨价 +52.9%",
         "L2 位置互换实验：Grok 4.7 翻转率 32.5%（13/40），Gemini 4 Neon 7.7%（3/39）；修复双翻转不计一致后 39 对重叠总体一致率为 66.7%（26/39，κ = 0.4884，2 对互翻），剔除翻转后 26 对共识样本一致率 100.0%（κ = 1.0）",
         "L3 人工盲测实测完成 19 / 50 题（展示分布 A=7, TIE=8, B=4；主序归位 A=6, TIE=8, B=5；重测 0 / 10 故 Self-Kappa 标 N/A）：8 题人类判平 AI 全员 0 判平，11 题分胜负 Gemini 一致率 9 / 11（81.8%）",
@@ -224,19 +223,19 @@
       ],
       "facts": [
         {
-          "value": "46 / 83",
+          "value": "46 / 90",
           "label": "OSS / Pro v2.1 回归",
-          "note": "2026-12-05 OSS 46 绿已推 main de4fbc2 · Pro v2.1 独立 uv 83 绿"
+          "note": "OSS 46 绿已推 main de4fbc2 · Pro v2.1 独立 uv 90 绿（2026-12-06 实测）"
         },
         {
-          "value": "100.00%",
-          "label": "AST 变异有效击杀",
-          "note": "6 模块 Python AST 变异 0 存活 0 伪等价 + 5,000 Fuzz 0 失败"
+          "value": "34 / 54",
+          "label": "AST 模块边界守卫",
+          "note": "OSS 34 文件 / Pro 54 文件零跨层私有导入 · 19 共享文件 SHA-256 一致"
         },
         {
-          "value": ">5,600x",
-          "label": "ReDoS / CJK 热点消除",
-          "note": "matrix.py 21.55s→3.80ms · _MD_LINK_RE >1,800x（179.5ms→0.10ms）"
+          "value": "5 维实测",
+          "label": "对抗洗稿与误报校准",
+          "note": "改写洗稿聚类重排升至 #1/#2 · 安全科普误报 100→0"
         },
         {
           "value": "PolyForm",
@@ -247,13 +246,12 @@
       "responsibilities": [
         "设计零内部依赖叶模块（sanitize / geo_score / retrieval）与 AST 模块边界守卫脚本，杜绝跨层私有导入（OSS 34 文件 / Pro 54 文件校验）",
         "实现 HTML 隐藏类/同色字、Unicode Cf/Cc 隐写、跨行/Markdown 注入及嵌套重定向 AI 链接清洗",
-        "通过 6 模块 Python AST 变异测试（100.00% 有效击杀，0 存活）与 5,000 次 Fuzz（2,000 XML/SVG 解析、4,250 XSS 断言）封堵 SSRF、ReDoS（CJK 矩阵 >5,600x、Markdown 链接正则 >1,800x 提速）与误报",
+        "构建 5 维真实对抗脚本，封堵逐跳 SSRF、CJK 矩阵与 Markdown 链接正则回溯热点，将安全科普引用误报由 100 降至 0",
         "迭代 Pro v2.1 社交与离线 X 审计模块（geo_shield.x_ops）：实现主帖/作者自回复商业漏斗联合审计、中文住宅 IP 软广检测、官方入口防误杀护栏与离线 SVG/HTML 证据卡草稿管线"
       ],
       "proof": [
         "2026-12-05 OSS 公开仓库（github.com/hongrenw111-debug/geo-shield，PolyForm-Noncommercial-1.0.0）已推送 main 提交 de4fbc2 配 Ubuntu + Windows 双系统 CI：46/46 离线测试全绿 + ruff 0 错 + 34 文件 AST 边界 PASS",
-        "GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待 Agensi 后台上传更新）独立 uv 环境实测 83/83 全绿 + 54 文件 AST 边界 PASS + 0 隐私命中 + 19/19 共享文件 SHA-256 一致",
-        "6 模块 Python AST 变异测试 100.00% 有效击杀（0 存活、0 伪等价）；5,000 次对抗 Fuzz 0 失败（2,000 份 XML/SVG 解析、4,250 项 XSS 断言）；matrix.py 重复 59 字 CJK 提速 >5,600x（21.55s→3.80ms），_MD_LINK_RE 提速 >1,800x（179.5ms→0.10ms）",
+        "2026-12-06 GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待 Agensi 后台上传更新）独立 uv 环境实测 90/90 全绿 + 54 文件 AST 边界 PASS + 0 隐私命中 + 19/19 共享文件 SHA-256 一致",
         "5 维真实对抗与端到端验证：3 篇温和隐蔽软文由 0/100 LOW 提至 30–36/100 MEDIUM，3 篇跨站改写洗稿聚簇降权（独立评测升至 #1/#2），安全科普误报 100→0；同时如实记录纯本地 MEDIUM 边界、折叠菜单隐藏 DOM 噪声与 HTTP 403 登录墙限制"
       ],
       "stack": [
@@ -264,7 +262,7 @@
         "BeautifulSoup4",
         "httpx / Pydantic"
       ],
-      "next": "在 Agensi 后台上传更新 Pro v2.1（83/83）压缩包，持续补充导航噪声白名单与公开评测集。"
+      "next": "在 Agensi 后台上传更新 Pro v2.1（90/90）压缩包，持续补充导航噪声白名单与公开评测集。"
     },
     {
       "slug": "agentgate",
@@ -831,9 +829,9 @@
     "headline": "AI 运营 / AI 应用落地方向",
     "intro": "广告学背景 + AI 工程实操的复合型选手：既能策划内容与商业转化，也能亲手搭建三语商业文案质检开源工具（copy-unslop）、中文营销评测基准、小红书合规引擎与求职 Agent，并用严格的对抗测试与护栏保证它们可靠运行。",
     "bullets": [
-      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200，已通过安全审核正式上架 Agensi）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP / 26 文件 3 宿主沙箱 Agensi 包；40/40 编译测试、36 样本基准 P/R/F1/Locale 100% / FPR 0% / p50=0.059ms、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏。",
-      "公开开源 adbench-zh 中文营销 AIGC 评测基准（PolyForm-Noncommercial-1.0.0，github.com/hongrenw111-debug/adbench-zh main eb4e456，云端双系统 CI 4/4 全绿 + 独立 GitHub Pages 200）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料完成 L1 v1→v3 校准，再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（39 对诚实一致率 66.7%、共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 54.4%（¥24.88→¥11.35）而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（110/110 单测、102/102 变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义探针与 52 文件 0 泄漏 0 BOM 全绿）。",
-      "开源 GeoShield（反 GEO 软文洗脑与抗提示注入套件，PolyForm 非商业许可·商用需授权；Pro Agensi $4.99 在架）：OSS 已推送 main de4fbc2 配双系统 CI，实测 46/46 测试 + ruff 0 错 + 34 文件 AST 边界 PASS；Pro v2.1（zip 待后台上传更新）独立 uv 83/83 + 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致 + 6 模块 Python AST 变异 100.00% 有效击杀 + 5,000 Fuzz 0 失败（2,000 XML/SVG、4,250 XSS 断言）+ CJK 矩阵 >5,600x / 链接正则 >1,800x 提速。",
+      "公开开源 copy-unslop（GNU AGPL-3.0 + 商业双许可，main 提交 f26f425 已上线，云端 CI #47505255576 4/4 全绿、Pages / 与 /playground.html HTTP 200，已上架 Agensi 免费版）：零运行时依赖、0-LLM 在 50ms 内完成 EN/ZH/JA 商业文案 AI 味、币种隔离事实白名单与中美日三地广告法（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI / SARIF 2.1.0 / Action / 浏览器 Playground / stdio MCP；40/40 编译产物测试、36 条自建三语基准回归（p50=0.059ms）、ReDoS 探针 ≤ 25.26ms、97 文件 0 BOM 0 泄漏，明确标注不替代法律审查。",
+      "公开开源 adbench-zh 中文营销 AIGC 评测基准（PolyForm-Noncommercial-1.0.0，github.com/hongrenw111-debug/adbench-zh main eb4e456，云端双系统 CI 4/4 全绿 + 独立 GitHub Pages 200）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359 / 360 次实测，先经真实语料完成 L1 v1→v3 校准，再以双异构位置互换裁判捕捉 Grok 32.5% 翻转噪音（39 对诚实一致率 66.7%、共识 26 对 κ = 1.0），验证护栏提示词将 DeepSeek 千篇有效成本降低 54.4%（¥24.88→¥11.35）而推高 Qwen 成本 52.9%，并如实标注 19 / 50 题盲测 Anti-Tie 偏见与 N/A Self-Kappa（110/110 单测与 52 文件 0 泄漏 0 BOM 全绿）。",
+      "开源 GeoShield（反 GEO 软文洗脑与抗提示注入套件，PolyForm 非商业许可·商用需授权；Pro Agensi $4.99 在架）：OSS 已推送 main de4fbc2 配双系统 CI，实测 46/46 测试 + ruff 0 错 + 34 文件 AST 边界 PASS；Pro v2.1（zip 待后台上传更新）独立 uv 90/90（2026-12-06 实测）+ 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致，完成 5 维真实对抗验证与正则回溯热点消除。",
       "开源 FlowForge（AI 导演调度工作台，MIT 开源）：设计尾帧接力模式（MAD=2.00 连贯运镜衔接），复用 Chrome 会话零 API Key 驱动 Google Flow，Ubuntu + Windows 双系统 CI 209 测试通过（2026-09-01）。",
       "搭建双通道 Gemini Provider Guard（AgentGate 原型）：隔离后端与 8+8 无重叠节点池，按网络、配额、模型缺失与后端失联根因分类恢复，响应头或首个响应字节发出后禁止自动重放。",
       "构建小红书内容自动化引擎与 0-LLM 合规检测闸门：17 条规则反向校准平台真实拒绝日志，存量未通过违规 13→0 清零，新增子句级否定锚定、修复幂等、哈希过期校验、离线 HTML Diff（--html）与只读演示模式（serve --demo），打通无 table DOM 真实指标采集链路（当前 6 篇已发布样本），201 项测试与 88 文件密钥检查全绿。",

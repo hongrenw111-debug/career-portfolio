@@ -81,7 +81,7 @@
     <h2>核心优势</h2>
     <ul>
       <li><strong>三语商业文案质检与评测闭环</strong>：开源 <code>copy-unslop</code>（英/中/日 0-LLM 合规与事实核验，在线 Playground）与 <code>adbench-zh</code> 商业评测基准（359/360 实测采样、19/50 盲测校准、云端 CI 4/4），所有规则和成本 ROI 均由真实样本校准。</li>
-      <li><strong>开源 Agent 工程与对抗加固习惯</strong>：GitHub 公开 <strong>9 座开源仓库</strong>（<code>copy-unslop</code>、<code>adbench-zh</code>、<code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>TLA+ Helper</code>、<code>ASCG</code>、<code>mcp-context-lens</code>、<code>shuangxiugou</code>，云端双系统 CI 全绿，配 <strong>4 座在线交互站</strong>与 <strong>3 款 Agensi 在架技能</strong>），习惯以变异测试/Fuzz 暴露盲区并如实交代边界。</li>
+      <li><strong>开源 Agent 工程与可验证交付习惯</strong>：GitHub 公开 <strong>7 座核心开源仓库</strong>（<code>copy-unslop</code>、<code>adbench-zh</code>、<code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>、<code>shuangxiugou</code>，云端双系统 CI 全绿，配 <strong>2 座在线交互演示/看板站</strong>），坚持双系统 CI、离线回归测试并如实交代样本与规则边界。</li>
       <li><strong>广告专业背景与跨语言执行力</strong>：广告学本科 + 第 33 届时报金犊奖获奖；具备千人校园品牌活动策划执行实绩与日语 N2（144 分）能力（已落地日本景品表示法与薬機法规则）。</li>
     </ul>
   </section>
@@ -96,8 +96,8 @@
       </div>
       <div class="item-note">零运行时依赖、0-LLM 商业文案预检套件（<code>hongrenw111-debug.github.io/copy-unslop</code>）：CLI + SARIF 2.1.0 / Action + 纯前端 Playground + stdio MCP + 跨端 Skill。</div>
       <ul>
-        <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离精确事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日案例全部由 <strong>0 分收口至 100 分</strong>（消除 <strong>110 项</strong>），36 样本基准 <strong>P/R/F1/Locale 100% · FPR 0% · p50 0.059ms</strong>。</li>
-        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译测试</strong>（97 文件 0 BOM 0 泄漏）、零依赖 ESM 变异测试 <strong>118/122（4 等价 / 100% 有效击杀）</strong>、<strong>10,000 次 Fuzz 0 崩 + 28/28 ReDoS ≤ 25.26ms</strong>；26 文件包已过审正式上架 Agensi（免费，2026-12-06）。</li>
+        <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日对照案例消除 <strong>110 项</strong>问题，36 条自建三语基准完成回归校准（中位延迟 <strong>0.059ms</strong>）。</li>
+        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译产物测试</strong>全过（97 文件 0 BOM 0 泄漏）、ReDoS 探针 <strong>≤ 25.26ms</strong>；已上架 Agensi（免费），明确标注为确定性规则预检、不替代法律审查。</li>
       </ul>
     </div>
 
@@ -109,7 +109,7 @@
       <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建开源评测集与看板（<code>hongrenw111-debug.github.io/adbench-zh</code> HTTP 200）：先校准尺子与位置偏见，再核算千篇有效成本。</div>
       <ul>
         <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>40.0%→86.7%</strong>、有效成本降 <strong>54.4%</strong>（¥24.88→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
-        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；云端双系统 CI <strong>4/4 全绿</strong>，<strong>110/110 单测、102/102（100%）变异全杀、5,000 Fuzz 0 崩 + 23/23 ReDoS ≤ 22.77ms</strong>（2026-12-05）。</li>
+        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；云端双系统 CI <strong>4/4 全绿</strong>，<strong>110/110 单测</strong>与 52 文件 0 泄漏全绿（2026-12-05）。</li>
       </ul>
     </div>
 
@@ -121,7 +121,7 @@
       <div class="item-note">面向 AI 搜索与联网选品的开源防洗脑引擎（Pro 版 Agensi $4.99 在架）：清洗网页隐藏注入与 AI 记忆投毒，审计跨站洗稿与自回复漏斗。</div>
       <ul>
         <li>无环 Deep Module + AST 边界校验（OSS 34 / Pro 54 文件），交付 CLI、<code>mcp&gt;=2.0</code> 与 FastAPI 审计台；OSS 已推送 <code>main</code> <code>de4fbc2</code> 配双系统 CI，实测 <strong>46/46 测试全绿</strong> + <code>ruff</code> 0 错；经对抗实现科普/官方入口误报归零与跨站洗稿聚簇降权（独立评测升至 <strong>#1/#2</strong>）。</li>
-        <li>Pro v2.1（zip 待后台上传更新）独立 <code>uv</code> <strong>83/83 全绿</strong> + 19/19 共享文件 SHA-256 一致；6 模块 AST 变异 <strong>100.00% 有效击杀</strong>、<strong>5,000 Fuzz 0 失败</strong>（2,000 XML/SVG、4,250 XSS 断言）、CJK 矩阵提速 <strong>&gt;5,600x</strong> / 链接正则 <strong>&gt;1,800x</strong>，新增自回复漏斗与离线 X 证据卡管线（2026-12-05）。</li>
+        <li>Pro v2.1（zip 待后台上传更新）独立 <code>uv</code> <strong>90/90 全绿</strong>（2026-12-06 实测）+ 54 文件 AST 边界校验 + 19/19 共享文件 SHA-256 一致；消除 CJK 矩阵与 Markdown 链接正则回溯热点，新增主帖/自回复漏斗与离线 X 证据卡管线，如实标注纯本地 MEDIUM 与 HTTP 403 登录墙边界。</li>
       </ul>
     </div>
   </section>
@@ -190,10 +190,10 @@
       </div>
       <div class="item">
         <div class="item-head">
-          <div class="item-title">TLA+ Helper v1.1 · 形式化验证</div>
-          <div class="item-when">GitHub 公开 · CI 4/4</div>
+          <div class="item-title">ASCG · Agent 供应链静态扫描</div>
+          <div class="item-when">GitHub 公开 · CI 6/6</div>
         </div>
-        <p class="item-note">PolyForm 非商业许可；零依赖 TS + 8 工具 MCP + 在线 164.8KB Playground（HTTP 200）+ Agensi 免费上架；真机 TLC 35/35、15 规约、AST 变异 155/157（100% 有效）与 5,000 Fuzz。</p>
+        <p class="item-note">PolyForm 非商业许可；离线扫描 Skill / MCP / .vsix 风险，含 Python 跨函数双向污点、VSIX 差分与 SARIF 2.1.0；116 项测试全绿（2026-12-06），静态命中不等于恶意。</p>
       </div>
     </div>
   </section>
@@ -209,7 +209,7 @@
   <section class="keep">
     <h2>作品集与公开证据</h2>
     <ul>
-      <li><strong>9 座公开开源仓库（双系统 CI 全绿）+ 4 座在线交互演示/看板站</strong>：含 <code>copy-unslop</code>、<code>adbench-zh</code>、<code>TLA+ Helper</code>、<code>mcp-context-lens</code>（22 测试 / 120/120 变异 / 261.6KB 在线 Playground），及 <code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>（108 测试 / 204/204 变异 / CI 4/4）、<code>shuangxiugou</code>（39 测试 / CI 2/2）。</li>
+      <li><strong>7 座核心公开开源仓库（双系统 CI 全绿）+ 2 座在线交互演示/看板站</strong>：含 <code>copy-unslop</code>、<code>adbench-zh</code>，以及 <code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>（116 测试 / CI 6/6）、<code>shuangxiugou</code>（39 测试 / CI 2/2）。</li>
       <li>作品集：<span class="link">hongrenw111-debug.github.io/career-portfolio</span> · GitHub：<span class="link">github.com/hongrenw111-debug</span></li>
     </ul>
   </section>

@@ -19,11 +19,11 @@
 
 - 确定公开个人身份与 GitHub 主页，制作 2 页 A4 PDF 简历并加入下载入口。
 - 重构页面为暖矿石纸底（`#f4f2ec`）+ 深松绿（`#145c46`）出版物档案风，同步更新 Favicon 与 Open Graph 分享图。
-- 扩充并稳定为 10 个核心案例（其中 `copy-unslop`、`adbench-zh`、`GeoShield`、`FlowForge`、`ego-win` 5 座已公开开源并配齐双系统 CI，另附 `./adbench-zh/` 纯静态交互评测看板），打通 `npm run build`（`dist/`）、全仓隐私门禁与 GitHub Pages 部署流水线；在 `docs/EVIDENCE_REGISTER.md` 扩展工程实证节收录已公开开源的 `tla-model-checking-helper` v1.1、`agent-supply-chain-guard`、`mcp-context-lens` v1.0 与 `shuangxiugou`。
+- 扩充并稳定为 10 个核心案例（其中 `copy-unslop`、`adbench-zh`、`GeoShield`、`FlowForge`、`ego-win` 5 座已公开开源并配齐双系统 CI，另附 `./adbench-zh/` 纯静态交互评测看板），打通 `npm run build`（`dist/`）、全仓隐私门禁与 GitHub Pages 部署流水线；在 `docs/EVIDENCE_REGISTER.md` 扩展工程实证节收录已公开开源的 `agent-supply-chain-guard` 与 `shuangxiugou`。
 
 ## Milestone 3 — Public Release & AgentGate Refactor（进行中）
 
-- **已完成（2026-12-05）**：`adbench-zh`、`ego-win`、`tla-model-checking-helper`、`agent-supply-chain-guard`、`mcp-context-lens`、`shuangxiugou` 6 座 PolyForm-Noncommercial-1.0.0 仓库全部完成 GitHub 公开建仓且云端双系统 CI 全绿；3 座新 GitHub Pages 交互站（`adbench-zh`、`tla-model-checking-helper`、`mcp-context-lens`）实测返回 HTTP 200；`copy-unslop` 与 `tla-model-checking-helper` 均已通过安全审核正式上架 Agensi（live + approved，连同 `GeoShield Pro` 共 3 款在架）。
+- **已完成（2026-12-06 收口）**：`adbench-zh`、`ego-win`、`agent-supply-chain-guard`、`shuangxiugou` 4 座 PolyForm-Noncommercial-1.0.0 仓库均已完成 GitHub 公开建仓且云端双系统 CI 全绿；`copy-unslop` 与 `adbench-zh` 2 座在线交互演示/看板站实测返回 HTTP 200；其余实验性或偏离主线的仓库已于 2026-12-06 转回私有，不再纳入公开作品集展示。
 - **进行中**：从现有 Provider Guard 中提取无账号、无节点、无本地路径的通用状态机，整理为独立可公开 `AgentGate` 仓库（补齐 mock providers 故障演练与 OpenTelemetry traces）；为 `adbench-zh` 扩充商业 Brief 至百条级并补齐 50 题双盲标注有效 Self-Kappa；推进 `copy-unslop` npm 发包与 `GeoShield Pro` v2.1 Agensi 后台更新。
 
 ## Milestone 4 — Supporting Evidence（进行中）

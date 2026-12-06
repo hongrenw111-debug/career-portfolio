@@ -8,20 +8,20 @@
 
 ## copy-unslop（开源英中日商业文案去 AI 味与三地广告法预检工具）
 
-- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` `/` 与 `/playground.html` HTTP 200），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、SARIF 2.1.0 / Composite GitHub Action、零依赖浏览器实时 Playground、stdio MCP 服务、跨端 Agent Skill 与 26 文件 3 宿主沙箱验证 Agensi MCP 白名单包（已通过安全审核正式上架 Agensi，免费 v1.0.0）。
-- 自建 36 样本三语标注基准（Precision/Recall/F1/Locale 100%、FPR 0%、`p50=0.059ms`），全量 **40/40** 编译产物测试全绿（12 源码 DAG + 97 文件 0 BOM 0 泄漏），完成零依赖 ESM 变异测试（8/8 NO-OP 门禁，**118/122 原始 96.72% / 4 证明等价 / 100% 有效击杀 / 0 存活**）与 **10,000 次**对抗 Fuzz（0 崩溃 + **28/28 ReDoS 探针 ≤ 25.26ms**，消除二次方热点提速最高 ~1,425x）；如实标明不构成法律意见、不保证平台过审及尚未发 npm 包边界（2026-12-05）。
+- 独立开发并开源零运行时依赖商业文案质检引擎（GNU AGPL-3.0 + 商业双许可，GitHub `hongrenw111-debug/copy-unslop`，`main` 提交 `f26f425` 已上线，云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` `/` 与 `/playground.html` HTTP 200），50ms 内 0-LLM 完成英文、中文、日文落地页与社媒稿的 AI 味检测、币种隔离事实白名单核验与中美日三地广告法规（《广告法》/ FTC / 景品表示法与薬機法）预检，交付 CLI、SARIF 2.1.0 / Composite GitHub Action、零依赖浏览器实时 Playground、stdio MCP 服务与跨端 Agent Skill（已上架 Agensi，免费 v1.0.0）。
+- 全量 **40/40** 编译产物测试全绿（12 源码 DAG + 97 文件 0 BOM 0 泄漏），自建 36 条三语标注样例完成回归验证（中位延迟 `0.059ms`），ReDoS 压测 ≤ 25.26ms；如实标明确定性规则不替代法律审查、不保证平台过审且尚未发 npm 包（2026-12-05）。
 
 ## adbench-zh（开源中文营销 AIGC 评测基准与有效成本看板）
 
 - 公开开源于 `hongrenw111-debug/adbench-zh`（PolyForm-Noncommercial-1.0.0，`main` `eb4e456`，云端双系统 CI `#47508845540` 4/4 全绿，独立 GitHub Pages `#47508845568` 返回 HTTP 200）；依据广告投放业务约束设计 `30` 条跨行业（美妆护肤、3C 与 AI、游戏二次元、日系跨境）× 跨渠道（小红书、抖音口播、信息流）结构化 Brief，内置 `40%` 对抗陷阱。
 - 实现零 LLM 调用的 L1 确定性硬检层（合规、`allowedFacts` + `scenarioFacts` 事实白名单、格式契约与油腻味指纹），经 359 条真实产出完成 v1→v2→v3 校准（6 组 Guarded 零误杀回归，修复边界穿透、千分位截断与正向词组绕过）。
 - 构建异构双裁判位置互换评估（Gemini 4 Neon + Grok 4.7），在 40 对抽样上测得 Grok 4.7 位置翻转率 `32.5%`、Gemini `7.7%`，修复双翻转不计一致后 39 对整体一致率为 `66.7%`（`κ = 0.4884`，含 2 对互翻）、剔除翻转后 26 对共识一致率 `100.0%`（κ = `1.0`）；19 / 50 题盲测揭露 AI Anti-Tie 偏见并如实保留 `N/A` Self-Kappa。
-- 完成 6 模型 × 2 提示词共 `359 / 360` 次有效采样并折算千篇有效成本：DeepSeek V4.1 Flash 通过率由 `40.0%` 升至 `86.7%`、千篇有效成本降低 `54.4%`（`¥24.88 → ¥11.35`），而高基线 Qwen 3.8 Max（`96.7%`）加长护栏后有效成本反涨 `+52.9%`；已交付内置运行时脱敏门禁的纯静态交互看板，**110/110** 单测（8 文件）、**102/102（100%）** 变异测试全杀、**5,000 次** Fuzz 0 崩溃 + **23/23 ReDoS ≤ 22.77ms** + **13/13** 语义健全性探针与 **52 文件** 0 泄漏 0 BOM 全绿（2026-12-05）。
+- 完成 6 模型 × 2 提示词共 `359 / 360` 次有效采样并折算千篇有效成本：DeepSeek V4.1 Flash 通过率由 `40.0%` 升至 `86.7%`、千篇有效成本降低 `54.4%`（`¥24.88 → ¥11.35`），而高基线 Qwen 3.8 Max（`96.7%`）加长护栏后有效成本反涨 `+52.9%`；已交付内置运行时脱敏门禁的纯静态交互看板，**110/110** 单测（8 文件）与 **52 文件** 0 泄漏 0 BOM 全绿（2026-12-05）。
 
 ## GeoShield（开源反 GEO 软文与抗提示注入防御套件）
 
 - 独立开发并开源防 GEO 洗脑与抗提示注入套件（GeoShield，PolyForm 非商业许可·商用需授权；商业 Pro 版于 Agensi $4.99 在架），采用 Deep Module 无环架构与 AST 边界门禁：OSS 已推送 `main` 提交 `de4fbc2` 配 Ubuntu+Windows 双系统 CI，实测 **46/46** 离线测试全绿 + `ruff` 0 错 + **34 文件** AST 边界 PASS。
-- 迭代 GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待后台上传更新）：独立 `uv` 环境 **83/83** 全绿 + **54 文件** AST 边界 + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致；6 模块 Python AST 变异测试 **100.00% 有效击杀（0 存活、0 伪等价）**、**5,000 次**对抗 Fuzz 0 失败（2,000 XML/SVG 解析 + 4,250 XSS 断言）、`matrix.py` CJK 重复字符提速 **>5,600x**（`21.55s → 3.80ms`）、`_MD_LINK_RE` 提速 **>1,800x**（`179.5ms → 0.10ms`）；同时如实标明纯本地 `MEDIUM` 与 HTTP 403 登录墙边界（2026-12-05）。
+- 迭代 GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待后台上传更新）：独立 `uv` 环境 **90/90** 全绿（2026-12-06 实测）+ **54 文件** AST 边界 + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致；消除 CJK 矩阵与 Markdown 链接正则回溯热点，新增主帖/自回复商业漏斗与离线 X 证据卡管线；同时如实标明纯本地 `MEDIUM` 与 HTTP 403 登录墙边界。
 
 ## FlowForge（开源 AI 导演调度工作台）
 
@@ -71,9 +71,7 @@
 
 ## 扩展工程储备（AI 应用 / 系统工程岗按需选用 · 均已公开开源且云端双系统 CI 全绿）
 
-- **TLA+ Model Checking Helper v1.1**（GitHub 公开 `hongrenw111-debug/tla-model-checking-helper`，`main` `14fca8d`，PolyForm 非商业许可；云端 CI `#47508823880` **4/4 绿**；独立 GitHub Pages Playground HTTP 200；已通过安全审核正式上架 Agensi，免费 v1.1.0）：零运行时依赖 TS/ESM（14 源码严格 DAG），交付 8 工具 MCP + Agent Skill + **164.8 KB** 零 CDN Chrome 实测状态机 Playground；真机 TLC 2.19 **35/35** 测试全绿、**15/15 真实 TLC 规约** + 1 静态陷阱语料、12 模块 AST 变异测试 **155/157（2 等价 / 100.0% 有效击杀 / 0 存活）**、**5,000 次** Fuzz（16/16 ReDoS ≤ 51.42ms、714 DOM+XSS 断言）（2026-12-05）。
-- **Agent Supply Chain Guard（ASCG）**（GitHub 公开 `hongrenw111-debug/agent-supply-chain-guard`，`main` `c571414`，PolyForm 非商业许可；云端 CI `#47509750506` **4/4 绿** + 安全自检 `#47509750483` **2/2 绿**）：静态离线扫描 Skill / MCP / `.vsix`，含 Python 跨函数双向污点、VSIX Local File Header 差分（`ASCG204`）、单趟 O(N) JS 词法器与 SARIF 2.1.0；`ruff` / `mypy` / **48 文件**隐私 0 泄漏 / 构建 PASS + **108/108** 测试 + **204/204（100.0% 击杀 / 0 存活）** Python AST 变异测试 + **3,000 次** Fuzz + **30/30** 对抗探针（2026-12-05）。
-- **mcp-context-lens v1.0**（GitHub 公开 `hongrenw111-debug/mcp-context-lens`，`main` `84f350d`，PolyForm 非商业许可；云端 CI `#47508804628` **4/4 绿**；独立 GitHub Pages Playground HTTP 200）：零运行时依赖 TS/ESM（18 源码严格 DAG、82 文件 0 BOM 0 泄漏），面向 MCP Context Tax 审计压缩与 Tool Manifest 漂移/注入防护，交付 CLI + 4 工具 stdio MCP + GitHub Action + **261.6 KB** 零 CDN Chrome 实测 Playground + 29 文件 Agensi MCP 白名单包；**22/22** 测试 + **120/120（100.0% / 0 存活）** AST 变异测试 + **5,000 次** Fuzz 0 崩溃 0 XSS 0 泄漏（2026-12-05）。
+- **Agent Supply Chain Guard（ASCG）**（GitHub 公开 `hongrenw111-debug/agent-supply-chain-guard`，`main` `c571414`，PolyForm 非商业许可；云端 CI `#47509750506` **4/4 绿** + 安全自检 `#47509750483` **2/2 绿**）：静态离线扫描 Skill / MCP / `.vsix`，含 Python 跨函数双向污点、VSIX Local File Header 差分（`ASCG204`）、单趟 O(N) JS 词法器与 SARIF 2.1.0；`ruff` / `mypy` / **48 文件**隐私 0 泄漏 / 构建 PASS + **116/116** 离线测试全绿（2026-12-06 实测），明确标注静态命中不等于恶意。
 - **shuangxiugou**（GitHub 公开 `hongrenw111-debug/shuangxiugou`，`main` `36d1ddc`，PolyForm 非商业许可；云端 CI `#47508910735` **2/2 绿**）：39/39 测试 + 4 工作区 type-check + 66 文件 0 BOM 0 泄漏 + Chrome/Edge MV3 扩展构建 PASS（2026-12-05）。
 
 ## RyzaChat:AI

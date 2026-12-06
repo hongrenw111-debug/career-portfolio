@@ -12,11 +12,11 @@
 - 集成 `adbench-zh` 纯静态评测看板（`./adbench-zh/`），内置交互排行榜、帕累托象限、护栏 ROI 对比、尺子校准数据与 14 例真实 Bad Case 浏览器
 - 可切换网络、配额、模型与后端故障的 Failure Atlas（明确「响应头或首个响应字节发出后禁止重放」边界）
 - 十个案例的可访问详情对话框（AI 运营与开源质检向：`copy-unslop` / `adbench-zh` / `GeoShield` / 小红书内容引擎 / FlowForge / Job Apply Agent / AIGC 量产管线；工程向：Provider Guard / ego-win / cs2-arb）
-- 截至 `2026-12-05` 的实测验证快照（逐项标明测试日期与来源）
+- 截至 `2026-12-06` 的实测验证快照（逐项标明测试日期与来源）
 - Capability × Evidence 能力矩阵
 - 已验证 / 正在作品集化 / 公开边界证据账本
 - 可复制的面试摘要与个人简介
-- 首屏、结尾与页脚均可下载 PDF 简历（2 页，`2026-12-05` 版，与页面 10 个项目口径一致）
+- 首屏、结尾与页脚均可下载 PDF 简历（2 页，`2026-12-06` 版，与页面 10 个项目口径一致）
 - Open Graph 分享卡（1200×630）、深松绿「宏」字印章 Favicon 与 canonical 元数据
 - 零第三方运行依赖的静态服务器（兼容 `/adbench-zh/` 目录访问与路径穿越防御）
 - 内容完整性、敏感信息与可访问性自动检查
@@ -74,9 +74,9 @@ $htmlUri = ([System.Uri](Resolve-Path 'docs\resume-source.html').Path).AbsoluteU
 
 | 项目 | 当前依据 | 公开状态 |
 |---|---|---|
-| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、36 样本三语基准（P/R/F1/Locale 100%、FPR 0%、p50 0.059ms）、40 项编译产物测试、零依赖 ESM 变异测试 118/122（4 等价 / 100% 有效击杀 / 0 存活）、10,000 次 Fuzz 0 崩溃 + 28/28 ReDoS ≤ 25.26ms、97 文件 0 BOM 0 泄漏与 26 文件 3 宿主沙箱 Agensi 包（2026-12-05） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；`main` `f26f425` 云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` HTTP 200；已通过安全审核正式上架 Agensi（免费 v1.0.0 live，`ai-copy-humanizer-tri-market-ad-law-checker`）；尚未发 npm |
-| adbench-zh 评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v3 校准（零回归）、L2 40 对位置互换（修复互翻计入：66.7%→100% 共识）、19/50 盲测（Self-κ 标 N/A）、110/110 单测、102/102（100%）变异测试全杀、5,000 次 Fuzz 0 崩溃 + 23/23 ReDoS ≤ 22.77ms + 13/13 语义健全性探针与 52 文件 0 泄漏 0 BOM（2026-12-05） | 公开开源（PolyForm-Noncommercial-1.0.0，`hongrenw111-debug/adbench-zh`，`main` `eb4e456`）；云端 CI `#47508845540` 4/4 全绿（Ubuntu+Windows Node 22/24）；独立 GitHub Pages `#47508845568`（`hongrenw111-debug.github.io/adbench-zh/`）HTTP 200，并同步集成于 `./adbench-zh/` |
-| GeoShield 防洗脑套件 | Deep Module 无环架构、OSS 46/46 离线测试 + `ruff` 0 错 + 34 文件 AST 边界 PASS（已推 `main` `de4fbc2` 配双系统 CI）；Pro v2.1 独立 `uv` 83/83 + 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致 + 6 模块 AST 变异 100.00% 有效击杀 + 5,000 次 Fuzz 0 失败（2,000 XML/SVG、4,250 XSS 断言）+ CJK 矩阵 >5,600x / 链接正则 >1,800x 提速，zip 已备齐待后台上传更新（2026-12-05） | 公开开源（PolyForm 非商业许可，商用需授权，`hongrenw111-debug/geo-shield`）；Pro 版于 Agensi $4.99 在架 |
+| copy-unslop 三语商业文案质检 | 零运行时依赖、0-LLM 覆盖中美日法规与币种隔离事实白名单、36 条三语自建基准回归（p50 0.059ms）、40 项编译产物测试、ReDoS 探针 ≤ 25.26ms 与 97 文件 0 BOM 0 泄漏（2026-12-05） | 公开开源（GNU AGPL-3.0 + 商业双许可，`hongrenw111-debug/copy-unslop`）；`main` `f26f425` 云端 CI `#47505255576` 4/4 全绿、Pages `#47505255611` HTTP 200；已上架 Agensi（免费 v1.0.0 live）；确定性规则不替代法律审查，尚未发 npm |
+| adbench-zh 评测基准 | 30 条对抗 Brief、359/360 真实采样、L1 v3 校准（零回归）、L2 40 对位置互换（修复互翻计入：66.7%→100% 共识）、19/50 盲测（Self-κ 标 N/A）、110/110 单测与 52 文件 0 泄漏 0 BOM（2026-12-05） | 公开开源（PolyForm-Noncommercial-1.0.0，`hongrenw111-debug/adbench-zh`，`main` `eb4e456`）；云端 CI `#47508845540` 4/4 全绿（Ubuntu+Windows Node 22/24）；独立 GitHub Pages `#47508845568`（`hongrenw111-debug.github.io/adbench-zh/`）HTTP 200，并同步集成于 `./adbench-zh/` |
+| GeoShield 防洗脑套件 | Deep Module 无环架构、OSS 46/46 离线测试 + `ruff` 0 错 + 34 文件 AST 边界 PASS（已推 `main` `de4fbc2` 配双系统 CI）；Pro v2.1 独立 `uv` 90/90（2026-12-06 实测）+ 54 文件 AST 边界 + 19/19 共享文件 SHA-256 一致，zip 已备齐待后台上传更新 | 公开开源（PolyForm 非商业许可，商用需授权，`hongrenw111-debug/geo-shield`）；Pro 版于 Agensi $4.99 在架 |
 | 小红书内容引擎 | 当前源码、201 测试全绿（2026-12-05 实测，较 10-22 新增 26 项）、17 条 0-LLM 合规闸门、离线 HTML Diff（`--html`）、只读演示模式（`serve --demo`）与 88 文件密钥 0 泄漏 | 未开源；流水线就绪，半自动人工确认发布，采集样本 6 篇 |
 | FlowForge AI 导演 | GitHub 公开开源仓库、GitHub Actions CI 209 测试通过（最后成功运行 2026-09-01） | 公开开源（MIT）；仓库自 2026-09-01 后无提交 |
 | Job Apply Agent | 当前源码、4 份 ADR、2026-12-05 `npm test` 184/184 实测（较 10-22 的 159 新增 25 项，含三平台适配层与 SQLite 控制台加固） | 本地运行 · 未开源；三平台真机选择器校准中 |

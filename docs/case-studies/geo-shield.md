@@ -2,7 +2,7 @@
 
 ## 结论
 
-面向 AI 搜索与 Agent 联网选品的非商业开源防洗脑引擎与安全审计台（GitHub 公开仓库 `hongrenw111-debug/geo-shield`，`main` 提交 `de4fbc2` 已推送，PolyForm-Noncommercial-1.0.0 官方完整全文，商用需作者书面授权；商业 Pro 版于 Agensi $4.99 在架）：先以可逆清洗层剥离网页白字、`<style>` 隐藏类、零宽/Unicode Tag 隐写与跨行提示注入，并专设「用 AI 总结」跳转链接的记忆投毒安检；再以四维可解释本地打分 + 可选 OpenAI 兼容语义审计 + 跨站改写协同矩阵聚类重排。OSS 已推送 `main` `de4fbc2` 配 Ubuntu+Windows 双系统 CI（**46/46** 测试 + `ruff` 0 错 + **34 文件** AST 边界 PASS）；Pro v2.1 独立 `uv` 环境实测 **83/83** + **54 文件** AST 边界 + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致 + 6 模块 AST 变异 **100.00% 有效击杀** + **5,000 次** Fuzz 0 失败（v2.1 zip 已备齐待 Agensi 后台上传更新）。
+面向 AI 搜索与 Agent 联网选品的非商业开源防洗脑引擎与安全审计台（GitHub 公开仓库 `hongrenw111-debug/geo-shield`，`main` 提交 `de4fbc2` 已推送，PolyForm-Noncommercial-1.0.0 官方完整全文，商用需作者书面授权；商业 Pro 版于 Agensi $4.99 在架）：先以可逆清洗层剥离网页白字、`<style>` 隐藏类、零宽/Unicode Tag 隐写与跨行提示注入，并专设「用 AI 总结」跳转链接的记忆投毒安检；再以四维可解释本地打分 + 可选 OpenAI 兼容语义审计 + 跨站改写协同矩阵聚类重排。OSS 已推送 `main` `de4fbc2` 配 Ubuntu+Windows 双系统 CI（**46/46** 测试 + `ruff` 0 错 + **34 文件** AST 边界 PASS）；Pro v2.1 独立 `uv` 环境实测 **90/90**（2026-12-06）+ **54 文件** AST 边界 + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致（v2.1 zip 已备齐待 Agensi 后台上传更新）。
 
 ## Constraint
 
@@ -35,7 +35,7 @@ geo_score + verify：四维 GEO 打分（可选混合 LLM）+ 跨站协同矩阵
 
 ## Evidence
 
-- **工程、变异、模糊与 ReDoS 验证（2026-12-05 复核）**：OSS 已推送至 `main` 提交 `de4fbc2`（配置 Ubuntu + Windows 双系统 CI），实测 **46/46** 离线测试全绿 + `ruff` 0 错 + **34 文件** AST 边界校验 PASS；GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待后台上传更新）独立 `uv` 环境实测 **83/83** 全绿 + **54 文件** AST 边界 PASS + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致；6 模块 Python AST 变异测试达成 **100.00% 有效击杀率（0 存活、0 伪等价）**，**5,000 次**对抗 Fuzz **0 失败**（2,000 份 XML/SVG 解析、4,250 项 XSS 断言），`matrix.py` 重复 59 字 CJK 提速 **>5,600x**（`21.55s → 3.80ms`），`_MD_LINK_RE` 提速 **>1,800x**（`179.5ms → 0.10ms`）。
+- **工程、边界与回归验证（2026-12-06 复核）**：OSS 已推送至 `main` 提交 `de4fbc2`（配置 Ubuntu + Windows 双系统 CI），实测 **46/46** 离线测试全绿 + `ruff` 0 错 + **34 文件** AST 边界校验 PASS；GeoShield Pro v2.1（Agensi $4.99 在架，v2.1 zip 包已备齐待后台上传更新）独立 `uv` 环境实测 **90/90** 全绿 + **54 文件** AST 边界 PASS + 0 隐私命中 + **19/19** 共享文件 SHA-256 一致；并已修复 CJK 矩阵与 Markdown 链接正则的回溯热点。
 - **5 维真实对抗脚本前后对比（`scripts/interrogate_real.py` 实测）**：
   - 真实联网检索（英文密码管理器 + 中文空气净化器）：由初版 `0` 条提升至各返回 `5/5` 实测来源，命中结构化多机型对比与价格托词的榜首评测被识别 `geo_risk = 41` 并降权至 `#5`。
   - 3 篇 2026 温和隐蔽 GEO 软文：由改造前全部 `0 / 100 LOW` 提升至 `30–36 / 100 MEDIUM`（命中 `structured_geo_pitch` 与 `token_price_caveat`）。
