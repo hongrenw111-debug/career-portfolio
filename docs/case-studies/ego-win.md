@@ -2,7 +2,7 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0，2026-12-07 本地全量验证 **127/127** 单测全绿、前序主线双系统 CI 全绿、本轮修复提交待推送同步）：用 Chrome DevTools Protocol 在 Windows 补齐原版 macOS 应用缺失的 16 个 `globalThis.ego` 原生绑定，830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 锁定零改动；二轮红队加固覆盖无头光标抑制、CDP session detach、磁盘实时注册表、端口粒度冷启动锁与 `--help` 零启动守卫。
+公开开源于 `hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0，2026-12-07 云端双系统 CI `#47760542611` 全绿，**127/127** 单测）：用 Chrome DevTools Protocol 在 Windows 补齐原版 macOS 应用缺失的 16 个 `globalThis.ego` 原生绑定，830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 锁定零改动；二轮红队加固覆盖无头光标抑制、CDP session detach、磁盘实时注册表、端口粒度冷启动锁与 `--help` 零启动守卫。
 
 ## Constraint
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- 2026-12-07 本地全量验证全绿（`main` `c9eebc2`，前序主线双系统 CI 全绿、本轮提交待推送同步）：**127/127** 单测通过、45 文件卫生门禁 0 泄漏 0 BOM 且 `vendor/sdk/index.js` SHA-256 校验一致。
+- 2026-12-07 云端双系统 CI `#47760542611` 全绿（`main` `c9eebc2`）：**127/127** 单测通过、45 文件卫生门禁 0 泄漏 0 BOM 且 `vendor/sdk/index.js` SHA-256 校验一致。
 - 真实无头 Chromium 复验：**16/16** 组合套件全绿、Chrome 158+ 下载实测通过、**3/3** 并发双冷启动试验全过，跨进程 `handOff`、同窗兄弟标签页保留与 `--help` 零启动守卫均经实测通过。
 - 上游真实浏览器套件实测 **68/69** 通过（唯一开放限制为 headless 剪贴板粘贴）；已沉淀 35 条 Windows 实测踩坑文档。
 

@@ -2,7 +2,7 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/geo-shield`（OSS `main` `a011d2c` **62/62** pytest + 36 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 AST 边界 + 隐私 8/8=0 + **19/19** 共享核 SHA-256 一致，重打 `v2.1` zip `194,460 B` 待上传替换 Agensi 线上 `v2.0`）：采用无环 Deep Module 架构与 AST 模块边界守卫，提供可用 CLI、FastAPI 审计台与 `mcp>=2.0` stdio 服务（4 OSS / 7 Pro 工具）。2026-12-07 完成二轮误报消除与攻防加固（前序主线双系统 CI 全绿，本轮修复提交待推送同步）。
+公开开源于 `hongrenw111-debug/geo-shield`（OSS `main` `a011d2c` 云端双系统 CI `#47760543350` 全绿，**62/62** pytest + 36 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 AST 边界 + 隐私 8/8=0 + **19/19** 共享核 SHA-256 一致，重打 `v2.1` zip `194,460 B` 待上传替换 Agensi 线上 `v2.0`）：采用无环 Deep Module 架构与 AST 模块边界守卫，提供可用 CLI、FastAPI 审计台与 `mcp>=2.0` stdio 服务（4 OSS / 7 Pro 工具）。2026-12-07 完成二轮误报消除与攻防加固并同步云端双系统 CI 全绿。
 
 ## Constraint
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- 2026-12-07 本地全量验证全绿（OSS `main` `a011d2c`，前序主线双系统 CI 全绿、本轮提交待推送同步）：OSS **62/62** pytest + 36 文件 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 文件 AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核 SHA-256 一致 + `v2.1` zip（`194,460 B`）打包就绪。
+- 2026-12-07 云端双系统 CI `#47760543350` 全绿（OSS `main` `a011d2c`）：OSS **62/62** pytest + 36 文件 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 文件 AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核 SHA-256 一致 + `v2.1` zip（`194,460 B`）打包就绪。
 - 二轮黑盒实测：正常技术对比与提问 `INFO 0` 且正文完整保留；含 `main`/`container`/`email` 注释 0 误报；7 类 CSS 隐藏绕过与 JSON-LD 注入全拦截；单句伪缺点无法再把软广分打穿；`inspect-link` 区分良性记忆句与品牌排序投毒；Pro 端小红书长 SEO 空壳页稳定 fail-closed。
 
 ## 证据边界

@@ -90,7 +90,7 @@
                 <div class="dossier-title">
                   <h3>adbench-zh 中文营销评测基准</h3>
                 </div>
-                <p>302/359（84.1%）L1 整体通过与 13 例真实 Bad Case，快照与源码计算字节一致；二轮加固单位绑定算术与 Emoji 规避，看板顶部 #provenanceBanner 透明披露 v1 批次与 Claude/Qwen Token 归因。</p>
+                <p>302/359（84.1%）L1 整体通过与 13 例真实 Bad Case，快照与源码计算字节一致；二轮加固单位绑定算术与 Emoji 规避，看板顶部数据口径披露栏透明披露 v1 批次与 Claude/Qwen Token 归因。</p>
                 <div class="dossier-actions">
                   <a class="dossier-link" href="./adbench-zh/">打开交互评测看板</a>
                   <button class="dossier-btn" type="button" data-project-open="adbench-zh">查看完整案例</button>
@@ -116,28 +116,28 @@
           <div class="proof-strip" aria-label="运行验证快照">
             <div class="proof-strip-title">
               <strong>最近一次验证</strong>
-              <p data-snapshot-date>截至 2026-12-07，4 座公开开源仓库最新本地全量复验快照（前序主线双系统 CI 全绿，本轮二阶段修复提交待推送同步）</p>
+              <p data-snapshot-date>截至 2026-12-07，4 座公开开源仓库云端双系统 CI 与 GitHub Pages 全绿快照</p>
             </div>
             <dl data-snapshot-metrics>
               <div>
                 <dd>118</dd>
                 <dt>adbench-zh 单测</dt>
-                <span class="proof-note">main dd7d93f · 快照字节一致 · L1 误杀 -92.9%</span>
+                <span class="proof-note">main dd7d93f · CI #47760543017 · L1 误杀 -92.9%</span>
               </div>
               <div>
                 <dd>127</dd>
                 <dt>ego-win 单测</dt>
-                <span class="proof-note">main c9eebc2 · 16/16 真浏览器组合套</span>
+                <span class="proof-note">main c9eebc2 · CI #47760542611 · 16/16 真浏览器</span>
               </div>
               <div>
                 <dd>124</dd>
                 <dt>ASCG 单测</dt>
-                <span class="proof-note">main 85aa837 · mypy --strict 0 错</span>
+                <span class="proof-note">main 85aa837 · CI #47760542975 · mypy --strict 0 错</span>
               </div>
               <div>
                 <dd>62 / 101</dd>
                 <dt>GeoShield OSS / Pro 单测</dt>
-                <span class="proof-note">OSS a011d2c · 19/19 共享核 SHA-256 一致</span>
+                <span class="proof-note">OSS a011d2c · CI #47760543350 · 19/19 共享核一致</span>
               </div>
             </dl>
           </div>
@@ -159,7 +159,7 @@
             <div class="featured-case-body">
               <article class="featured-copy">
                 <h3>先校准评测尺子、透明披露批次与 Token 归因，再核算商业文案的千篇有效成本。</h3>
-                <p>基于 30 条跨行业跨渠道商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 盲测；二轮红队加固（dd7d93f）补齐单位绑定派生算术、Emoji 规避归一化、防空覆盖守卫与看板 #provenanceBanner 透明披露。</p>
+                <p>基于 30 条跨行业跨渠道商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 盲测；二轮红队加固（dd7d93f，云端 CI #47760543017 / Pages #47760542912 全绿）补齐单位绑定派生算术、Emoji 规避归一化、防空覆盖守卫与看板顶部数据口径披露栏。</p>
                 <div class="case-decisions">
                   <article>
                     <strong>真实问题</strong>
@@ -324,12 +324,12 @@
               <div class="atlas-outcome">
                 <strong>诚实边界</strong>
                 <span data-atlas-outcome>L1 定位为纯函数粗筛硬门禁，并透明披露 v1 历史快照与 Token 归因</span>
-                <p data-atlas-reason>v2-fair 公平提示词已合入主干（0 次运行），看板顶部 #provenanceBanner 明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。</p>
+                <p data-atlas-reason>v2-fair 公平提示词已合入主干（0 次运行），看板顶部数据口径披露栏明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。</p>
               </div>
             </div>
 
             <footer class="atlas-footer">
-              <span data-atlas-caption>案例出自 adbench-zh 开源仓库（main dd7d93f · 118/118 Vitest）</span>
+              <span data-atlas-caption>案例出自 adbench-zh 开源仓库（main dd7d93f · CI #47760543017 · 118/118 Vitest）</span>
               <button class="button button-secondary" type="button" data-atlas-open data-project-open="adbench-zh">查看 adbench-zh 完整案例</button>
             </footer>
           </section>
@@ -356,19 +356,19 @@
               <h3>已经验证</h3>
               <p>可以在面试中核查源码、复跑测试与对照二轮黑盒反例的 4 座开源仓库。</p>
               <ul>
-                <li>adbench-zh（main dd7d93f）：118/118 Vitest、tsc 0 错、52 文件 0 泄漏、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
-                <li>ego-win（main c9eebc2）：127/127 单测、16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动通过、SDK 零改动。</li>
-                <li>ASCG（main 85aa837）：124/124 pytest、ruff + mypy --strict 0 错、51 文件 0 泄漏、自扫 CRITICAL 退出 0。</li>
-                <li>GeoShield（OSS a011d2c / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核 SHA-256 一致。</li>
+                <li>adbench-zh（main dd7d93f · CI #47760543017 / Pages #47760542912）：118/118 Vitest、tsc 0 错、52 文件 0 泄漏、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
+                <li>ego-win（main c9eebc2 · CI #47760542611）：127/127 单测、16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动通过、SDK 零改动。</li>
+                <li>ASCG（main 85aa837 · CI #47760542975 &amp; agent-asset-security #47760542938）：124/124 pytest、ruff + mypy --strict 0 错、51 文件 0 泄漏、自扫 CRITICAL 退出 0。</li>
+                <li>GeoShield（OSS a011d2c · CI #47760543350 / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核 SHA-256 一致。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>正在持续完善</h3>
-              <p>本轮二阶段修复已通过本机全量复验，以下推送、上架与二期采样按计划推进。</p>
+              <p>4 座开源仓库二阶段修复已全部通过云端双系统 CI，以下版本上架与二期采样按计划推进。</p>
               <ul>
-                <li>4 座公开仓库本轮本地修复提交（dd7d93f / c9eebc2 / 85aa837 / a011d2c）待推送同步云端双系统 CI。</li>
                 <li>adbench-zh：在干净直连 API 上重跑 v2-fair 公平提示词，并补完剩余 31 题双盲标注测出 Self-κ。</li>
                 <li>GeoShield Pro：将已打包的 v2.1 zip（194,460 B）上传替换 Agensi 线上 v2.0。</li>
+                <li>ego-win / ASCG：持续补强多层嵌套 OOPIF 扁平化、JS/TS AST 与跨文件 import 摘要。</li>
               </ul>
             </article>
             <article class="ledger-column">

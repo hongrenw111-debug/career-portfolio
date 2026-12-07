@@ -91,8 +91,40 @@ test("adbench-zh case and embedded snapshot match dd7d93f metrics and honest bou
   assert.match(blob, /19\/50/);
   assert.match(blob, /N\/A/);
   assert.match(blob, /v2-fair/);
-  assert.match(blob, /#provenanceBanner/);
+  assert.match(blob, /看板顶部数据口径披露栏/);
   assert.match(blob, /github\.com\/hongrenw111-debug\/adbench-zh/);
+});
+
+test("all 4 open-source repos carry live 2026-12-07 cloud CI Run IDs with zero 待推送 or raw prose leftovers", () => {
+  const dataJson = JSON.stringify(data);
+  const targets = [
+    ["data/portfolio.json", dataJson],
+    ["index.html", html],
+    ["app.js", app],
+    ["docs/resume-source.html", resumeHtml]
+  ];
+  const ciRunIds = ["47760543017", "47760542611", "47760542975", "47760543350"];
+  const extraRunIds = ["47760542912", "47760542938"];
+
+  for (const [label, content] of targets) {
+    assert.ok(!content.includes("待推送"), `${label} must not contain stale 待推送`);
+    assert.ok(!content.includes("node_modules/package.json"), `${label} must not contain imprecise node_modules/package.json`);
+    assert.ok(!content.includes("HEAD 重生"), `${label} must not contain typo HEAD 重生`);
+    assert.ok(!content.includes("benign remember"), `${label} must not contain mixed-language benign remember`);
+    assert.ok(!content.includes("#provenanceBanner"), `${label} must use natural Chinese 看板顶部数据口径披露栏`);
+    for (const runId of ciRunIds) {
+      assert.ok(content.includes(runId), `${label} must include live cloud CI Run ID ${runId}`);
+    }
+  }
+  for (const [label, content] of [
+    ["data/portfolio.json", dataJson],
+    ["index.html", html],
+    ["docs/resume-source.html", resumeHtml]
+  ]) {
+    for (const runId of extraRunIds) {
+      assert.ok(content.includes(runId), `${label} must include live workflow Run ID ${runId}`);
+    }
+  }
 });
 
 test("ego-win, ASCG, GeoShield, and XHS cases carry 2026-12-07 Wave-1 SHAs, test counts, and honest boundaries", () => {

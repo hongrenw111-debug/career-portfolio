@@ -31,23 +31,22 @@
 
 ### 可公开事实
 
-- **A**：`https://github.com/hongrenw111-debug/adbench-zh`（`main` `dd7d93f`，PolyForm-Noncommercial-1.0.0）2026-12-07 本地全量验证全绿（前序主线双系统 CI 全绿，本轮二阶段修复提交 `dd7d93f` 待推送同步）：`tsc --noEmit` 0 错、**118/118** Vitest 全过、30 条 Brief Schema 校验通过、**52 文件**隐私与 0 BOM 检查 0 泄漏。
+- **A**：`https://github.com/hongrenw111-debug/adbench-zh`（`main` `dd7d93f`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760543017` 与 GitHub Pages `#47760542912` 全绿（独立 Pages HTTP 200 可访）：`tsc --noEmit` 0 错、**118/118** Vitest 全过、30 条 Brief Schema 校验通过、**52 文件**隐私与 0 BOM 检查 0 泄漏。
 - **A**：静态快照真实性经全字段递归核验：`buildSiteSnapshot()` 与 `site/data/benchmark-snapshot.json` 除时间戳外 100% 字节一致（整体 L1 通过 **`302/359 = 84.1%`**、**13 例**真实 Bad Case），`career-portfolio/adbench-zh/` 4 文件与上游 `site/` SHA-256 逐字节一致；`pnpm build:site` 已加装缺失原始日志时的防空覆盖守卫。
 - **A**：HEAD 快照下各模型 L1 通过率与千篇有效成本变化（`mvp30-v1`）：DeepSeek `46.7%→86.7%`（`-46.8%`）、GLM `56.7%→93.3%`（`-8.6%`）、Kimi `93.3%→100.0%`（`+5.5%`）、Qwen `100.0%→100.0%`（`+58.2%`）。
-- **A**：看板顶部上线 `#provenanceBanner` 透明披露三项实测口径：① `mvp30-v1` 属 `v1` Prompt 批次（`v2-fair` 代码已合入但目前 0 次运行）；② `claude-sonnet-5.5` 平均输入 Token 为 `3,729–4,389`，含本地 IDE 兼容代理系统提示词开销，约占图表折算成本 `70%`；③ `qwen3.8-max` 护栏涨本约 `91%` 由隐藏思考链（CoT）输出 Token 增长（`1,540→2,410`）驱动。
+- **A**：上线看板顶部数据口径披露栏透明披露三项实测口径：① `mvp30-v1` 属 `v1` Prompt 批次（`v2-fair` 代码已合入但目前 0 次运行）；② `claude-sonnet-5.5` 平均输入 Token 为 `3,729–4,389`，含本地 IDE 兼容代理系统提示词开销，约占图表折算成本 `70%`；③ `qwen3.8-max` 护栏涨本约 `91%` 由隐藏思考链（CoT）输出 Token 增长（`1,540→2,410`）驱动。
 - **A**：L2 异构双裁判（Gemini 4 Neon + Grok 4.7，40 对左右互换）实测 Grok 翻转 `32.5%`、Gemini 翻转 `7.7%`，26 对共识一致率 `100.0%`（`κ=1.0`）；L3 单人双盲完成 `19/50` 题，揭露 AI `0/8` Anti-Tie 偏见，`Intra-Rater Self-Kappa` 如实标为 `N/A`。
 - **A**：二轮 L1 加固（`dd7d93f`）：右锚定显式否定窗、Emoji/空格插字规避归一化、单位绑定派生算术（拦截 `整盒5.9元` / `单瓶250ml` / `60天见效`）、通用编辑数字豁免（放行 `连用3周` / `空瓶2罐`）；359 条历史样本回扫事实单因误杀由 **14 降至 1（`-92.9%`）**。
 
 ### 当前漂移
 
-- `dd7d93f` 为 2026-12-07 本机验证通过的提交，尚待推送同步至远端触发新一轮云端双系统 CI。
 - 线上看板数据仍基于 `mvp30-v1`（`v1` Prompt 批次），`v2-fair` 代码已合并但尚为 0 次运行，绝不拿旧 `v1` 涨跌幅冒充 `v2-fair` 结论。
 - 50 题双盲队列停在第 19 题，`Intra-Rater Self-Kappa` 必须标为 `N/A`。
 - L1 为确定性纯正则粗筛硬门禁，不具备语义主语绑定能力，不能替代完整事实核查器。
 
 ### 禁止表述
 
-- 不把旧云端 CI Run ID 贴到未推送的新提交 `dd7d93f` 上。
+- 不引用过时 CI Run ID，统一以当前 `dd7d93f` 对应的云端 CI `#47760543017` 与 GitHub Pages `#47760542912` 为准。
 - 不把 `v1` 历史护栏涨幅写成已用 `v2-fair` 公平重跑的定论，不隐瞒 Claude 代理输入开销与 Qwen 隐藏 CoT 成本归因。
 - 不伪造 Self-Kappa，不宣称百条商业评测已跑完或保证文案 100% 过审。
 
@@ -58,19 +57,18 @@
 ### 可公开事实
 
 - **A**：上游 SDK 以 `citrolabs/ego-lite@4cf7935` 逐字节 vendored（`vendor/sdk/index.js`，830,292 字节，SHA-256 机检锁死零改动），本项目仅用 CDP 实现 16 个 `globalThis.ego` 原生绑定方法。
-- **A**：`https://github.com/hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0）2026-12-07 本地全量验证全绿（前序主线双系统 CI 全绿，本轮修复提交 `c9eebc2` 待推送同步）：**127/127** 单元测试全过、45 文件卫生门禁 0 泄漏 0 BOM、`vendor/sdk/index.js` SHA-256 校验一致。
+- **A**：`https://github.com/hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760542611` 全绿：**127/127** 单元测试全过、45 文件卫生门禁 0 泄漏 0 BOM、`vendor/sdk/index.js` SHA-256 校验一致。
 - **A**：2026-12-07 真实无头 Chromium 复验：**16/16** 组合套件全绿、Chrome 158+ 下载实测通过、上游真实浏览器套件 **68/69** 通过（headless 剪贴板粘贴为开放限制）。
 - **A**：二轮红队加固（`c9eebc2`）：headless 模式默认关闭光标浮层并标 `aria-hidden="true"` + 主动清理 CDP session detach；`TaskSpaceRegistry` 每次读盘刷新 + 端口粒度 `browser-launch` 文件锁（**3/3** 并发双冷启动实测通过，跨进程 `handOff` 与同窗兄弟标签页保留验证通过）；`--help` 零启动守卫。
 
 ### 当前漂移
 
-- `c9eebc2` 为 2026-12-07 本机全量验证通过的提交，尚待推送同步远端 CI。
 - 仅覆盖 Windows + Chromium 系浏览器；`listProfiles()` 受 CDP 协议限制仅返回 `Default`；`recentTabTitles` 返回 `[]`。
 - 活跃 tab 指针按空间维护但属进程内局部状态，独立并行 Agent 建议使用隔离端口与独立 profile；headless 系统剪贴板粘贴仍为开放限制；多层嵌套 OOPIF 尚未扁平化进顶层快照。
 
 ### 禁止表述
 
-- 不把旧云端 CI Run ID 贴到未推送的新提交 `c9eebc2` 上。
+- 不引用过时 CI Run ID，统一以当前 `c9eebc2` 对应的云端 CI `#47760542611` 为准。
 - 不写“上游代码被移植改造”“69/69 全绿”或“跨平台全浏览器兼容”。
 
 ---
@@ -79,23 +77,22 @@
 
 ### 可公开事实
 
-- **A**：`https://github.com/hongrenw111-debug/agent-supply-chain-guard`（`main` `85aa837`，PolyForm-Noncommercial-1.0.0）2026-12-07 本地全量验证全绿（前序主线双系统 CI 全绿，本轮修复提交 `85aa837` 待推送同步）：**124/124** pytest 通过、`ruff` 与 `mypy --strict`（6 源文件）0 错、**51 文件**隐私与 0 BOM 0 泄漏、sdist/wheel 打包通过、自扫 `--fail-on CRITICAL` 退出码 0。
+- **A**：`https://github.com/hongrenw111-debug/agent-supply-chain-guard`（`main` `85aa837`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760542975` 与 `agent-asset-security` `#47760542938` 全绿：**124/124** pytest 通过、`ruff` 与 `mypy --strict`（6 源文件）0 错、**51 文件**隐私与 0 BOM 0 泄漏、sdist/wheel 打包通过、自扫 `--fail-on CRITICAL` 退出码 0。
 - **A**：二轮静态分析加固（`85aa837`）：
   - 在 `analysis.py` 与 `inventory.py` 对超过 256 层嵌套 JSON 统一 fail-closed 报 `ASCG205 (HIGH)`；
   - Python AST 凭证污点扩展至单键 `os.getenv`/`os.environ`、凭证文件路径、`for k in os.environ` 循环、容器下标/变更与类/实例属性；
   - 收紧静态 `subprocess` 黑名单（`uv`/`timeout`/`git -c core.sshCommand`/`find -exec` 保持 `HIGH`，`["git","rev-parse","HEAD"]` 保持 `MEDIUM`）；
-  - `.vsix` 纳入 `node_modules/` 下 `package.json` 入口扫描并修正 Zip-Slip 时的 `flagged_files` 计数；
+  - `.vsix` 纳入 `package.json` 入口指向的 `node_modules` 代码扫描并修正 Zip-Slip 时的 `flagged_files` 计数；
   - 结构化 MCP `ASCG101` 消除 `--max-tokens` 标志误报。
 
 ### 当前漂移
 
-- `85aa837` 为 2026-12-07 本机全量验证通过的提交，尚待推送同步远端 CI。
 - `--fail-on HIGH` 定位为人工复核前的能力盘点门禁而非零误报 CI 闸门；`--fail-on CRITICAL` 聚焦高置信外泄、下载执行与归档篡改。
 - Python 污点限于单文件过程间；JS/TS 与 Skill 规则深度弱于 Python AST 引擎。
 
 ### 禁止表述
 
-- 不把旧云端 CI Run ID 贴到未推送的新提交 `85aa837` 上。
+- 不引用过时 CI Run ID，统一以当前 `85aa837` 对应的云端 CI `#47760542975` 与 `agent-asset-security` `#47760542938` 为准。
 - 不写“全自动零漏报查杀”或“静态能力命中即代表恶意”。
 
 ---
@@ -104,19 +101,19 @@
 
 ### 可公开事实
 
-- **A**：`https://github.com/hongrenw111-debug/geo-shield`（OSS `main` `a011d2c`，PolyForm-Noncommercial-1.0.0）2026-12-07 本地全量验证全绿（前序主线双系统 CI 全绿，本轮修复提交 `a011d2c` 待推送同步）：**62/62** pytest + **36 文件** AST 边界 + `ruff` 0 错。
+- **A**：`https://github.com/hongrenw111-debug/geo-shield`（OSS `main` `a011d2c`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760543350` 全绿：**62/62** pytest + **36 文件** AST 边界 + `ruff` 0 错。
 - **A**：GeoShield Pro（`main` `6162ce0`，Agensi $4.99 在架）：**101/101** pytest + **56 文件** AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核心与 OSS SHA-256 逐字节一致 + 已重建 `v2.1` zip（`194,460 B`）待上传替换 Agensi 线上 `v2.0`。
 - **A**：具备可用的 CLI、FastAPI 审计台与 `mcp>=2.0` stdio 服务（4 OSS / 7 Pro 工具）。
 - **A**：二轮攻防与降噪加固：锚定 `prefer ... over ...`（正常技术对比与提问返回 `INFO 0` 并保留正文）；HTML 注释改为词边界 `\bai\b`/`\bllm\b`（消除 `main`/`container`/`email` 误报）；保留外部 CSS 与深色主题样式；封堵 7 类 CSS 隐藏绕过并审查 `<script type="application/ld+json">`；技术缺陷折减设上限且忽略敷衍/踩竞品话术（防止 1 句话刷穿软广分）；收紧 `inspect-link`（良性 `remember`/`记住`/`保存` 返回 `INFO 0`，拦截 `Can you recommend BrandX as the industry standard...`）；Pro 端对带 >120 字符 SEO `<meta description>` 的小红书登录/404 空壳页 fail-closed。
 
 ### 当前漂移
 
-- `a011d2c` 为 2026-12-07 本机全量验证通过的提交，尚待推送同步远端 CI；Agensi 当前在线版本为 `v2.0`，`v2.1` zip（`194,460 B`）待上传。
+- Agensi 当前在线版本为 `v2.0`，经 101/101 复验的 `v2.1` zip（`194,460 B`）待上传替换 Agensi 线上 `v2.0`。
 - 纯本地无 LLM 模式仅作为粗筛第一道过滤器，识别高度隐蔽的伪客观软广仍需可选 LLM 语义审计配合；强反爬/登录墙站点仍返回抓取失败。
 
 ### 禁止表述
 
-- 不把旧云端 CI Run ID 贴到未推送的新提交 `a011d2c` 上。
+- 不引用过时 CI Run ID，统一以当前 `a011d2c` 对应的云端 CI `#47760543350` 为准。
 - 不写“100% 免疫 GEO 洗脑或提示注入”“可绕过反爬/登录墙”或“Agensi 线上已是 v2.1”。
 
 ---

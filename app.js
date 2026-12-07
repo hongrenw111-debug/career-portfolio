@@ -41,8 +41,8 @@
       decision: "118/118 Vitest + 误杀 14→1",
       limit: "359 历史样本回扫 -92.9% · 快照字节一致",
       outcome: "L1 定位为纯函数粗筛硬门禁，并透明披露 v1 历史快照与 Token 归因",
-      reason: "v2-fair 公平提示词已合入主干（0 次运行），看板顶部 #provenanceBanner 明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。",
-      caption: "案例出自 adbench-zh 开源仓库（main dd7d93f · 118/118 Vitest）",
+      reason: "v2-fair 公平提示词已合入主干（0 次运行），看板顶部数据口径披露栏明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。",
+      caption: "案例出自 adbench-zh 开源仓库（main dd7d93f · CI #47760543017 · 118/118 Vitest）",
       projectSlug: "adbench-zh",
       openLabel: "查看 adbench-zh 完整案例"
     },
@@ -57,7 +57,7 @@
       limit: "16/16 真无头 Chromium · Chrome 158+ 下载全过",
       outcome: "830,292B 上游 SDK 逐字节零改动，明确多 Agent 隔离边界",
       reason: "跨进程 handOff 与同窗兄弟标签页保留已实测通过；同时如实标注：仅覆盖 Windows + Chromium、listProfiles() 返回 Default、recentTabTitles 为 []、headless 剪贴板粘贴为开放限制、多层嵌套 OOPIF 尚未扁平化，独立并行 Agent 建议使用隔离端口与 profile。",
-      caption: "案例出自 ego-win 开源仓库（main c9eebc2 · 127/127 单测）",
+      caption: "案例出自 ego-win 开源仓库（main c9eebc2 · CI #47760542611 · 127/127 单测）",
       projectSlug: "ego-win",
       openLabel: "查看 ego-win 完整案例"
     },
@@ -67,12 +67,12 @@
       classify: "inventory 缺 fail-closed + 污点入口覆盖不全",
       classifyNote: "subprocess 白名单过宽且 MCP 规则未结构化区分参数名",
       owner: "统一 ASCG205 + AST 凭证污点扩展 + 结构化 MCP",
-      ownerNote: "收紧 uv/timeout/git -c/find -exec 为 HIGH，覆盖 .vsix node_modules",
+      ownerNote: "收紧 uv/timeout/git -c/find -exec 为 HIGH，覆盖 .vsix package.json 入口指向的 node_modules 代码",
       decision: "124/124 pytest + mypy --strict 0 错",
       limit: "51 文件 0 泄漏 · 自扫 --fail-on CRITICAL 退出 0",
       outcome: "区分人工预筛能力盘点（HIGH）与高置信阻断（CRITICAL）",
       reason: "静态命中不等于恶意定性：--fail-on HIGH 面向人工复核前能力盘点而非零误报 CI 闸门，--fail-on CRITICAL 聚焦高置信外泄、下载执行与归档篡改；Python 污点限于单文件过程间，JS/TS 与 Skill 规则深度仍弱于 Python。",
-      caption: "案例出自 ASCG 开源仓库（main 85aa837 · 124/124 pytest）",
+      caption: "案例出自 ASCG 开源仓库（main 85aa837 · CI #47760542975 · 124/124 pytest）",
       projectSlug: "agent-supply-chain-guard",
       openLabel: "查看 ASCG 完整案例"
     },
@@ -86,8 +86,8 @@
       decision: "OSS 62/62 + Pro 101/101 全绿",
       limit: "36/56 AST 边界 · 19/19 共享核 SHA-256 一致",
       outcome: "纯本地模式定位为第一道粗筛过滤器，深度暗广配合可选 LLM 语义审计",
-      reason: "正常技术对比、benign remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 当前在线版本为 v2.0，经 101/101 复验的 v2.1 zip（194,460 B）已打包待上传同步。",
-      caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · 62/62 & Pro 101/101）",
+      reason: "正常技术对比、良性 remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 当前在线版本为 v2.0，经 101/101 复验的 v2.1 zip（194,460 B）已打包待上传替换 Agensi 线上 v2.0。",
+      caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · CI #47760543350 · 62/62 & Pro 101/101）",
       projectSlug: "geo-shield",
       openLabel: "查看 GeoShield 完整案例"
     }
@@ -267,7 +267,7 @@
       </article>
       <article class="ledger-column">
         <h3>正在持续完善</h3>
-        <p>本轮二阶段修复提交已通过本机全量复验，云端同步、版本上架与二期采样按计划推进。</p>
+        <p>4 座公开开源仓库 2026-12-07 二阶段修复均已通过云端双系统 CI，版本上架与二期采样按计划推进。</p>
         <ul>${data.projects.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.next)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
@@ -275,7 +275,7 @@
         <p>只展示经得起复核的实测证据，不保留凑数原型，不暴露账号、密钥或个人原始数据。</p>
         <ul>
           <li>2026-12-07 累计清退 7 项实验原型与本地耦合脚本，清退明细记于证据登记表，不再作为能力背书</li>
-          <li>本轮 4 座开源仓库修复提交已完成本地全量验证，前序主线双系统 CI 全绿、本轮提交待推送同步</li>
+          <li>4 座开源仓库二阶段修复均已通过云端双系统 CI 全绿（#47760543017 / #47760542912、#47760542611、#47760542975 / #47760542938、#47760543350）</li>
           <li>${active.length} 个本地未开源试点项目（XHS 内容引擎）明确标注 6 篇小样本与模拟 DOM 边界，不做增长宣称</li>
         </ul>
       </article>
