@@ -1,47 +1,33 @@
 # Portfolio Roadmap
 
-## Milestone 1 — Foundation（已完成）
+## Milestone 1 — Foundation & Compliance Calibration（已完成）
 
-- 建立独立作品集目录，不修改或复制现有敏感项目文件。
-- 完成主页、案例详情、能力矩阵、证据账本与简历摘要。
-- 建立内容验证、敏感信息扫描和 Node 测试。
-- 记录 Provider Guard 与 `cs2-arb` 项目的事实边界。
+- 建立独立作品集仓库、自动化验证门禁与敏感信息扫描。
+- 沉淀小红书合规闸门与平台真实拒稿反向校准证据。
 
-## Milestone 1.5 — 合规案例强化（2026-09-16 完成）
+## Milestone 2 — Red-Team Audit, Hardening & 6-Case Pruning（2026-12-07 完成）
 
-- 小红书内容引擎升级为「含 AIGC 合规检测」，案例重心从“全自动发布”转为**合规闸门**。
-- 补入最强证据：**用平台真实审核拒绝数据反向校准规则**
-  （2 篇在旧规则下通过却被平台拒绝 → 取证拒绝原文 → 补规则 → 可提前拦下）。
-- 同步更新 `data/portfolio.json`、`docs/case-studies/xhs-content-engine.md`、`docs/EVIDENCE_REGISTER.md`、`docs/RESUME_BULLETS.md`，保持口径一致。
-- 证据边界如实标注：列语义待真机复核、标题前缀撞车信号弱、未做规模化发布验证。
+- 对原有全部 12 项项目执行源码拆解与全新黑盒刁钻反例实测，**果断清退 6 项经不起反例检验或无代码实证的条目**（`copy-unslop`、`Job Apply Agent`、`FlowForge`、`AIGC 图像量产管线`、`cs2-arb`、`shuangxiugou`）。
+- 将 **ASCG**（`agent-supply-chain-guard`）正式提拔为核心项目，与 `adbench-zh`、`ego-win`、`GeoShield`、`小红书内容引擎`、`Provider Guard` 组成 6 项精简实证阵型。
+- 完成全部保留项目针对红队发现的实质性源码整改并经黑盒反例复验全绿：
+  - `adbench-zh`（`4d3ddd4`，CI `#47747500295` 绿）：`v2-fair` 去泄题 + L1 历史事实误杀 `-92.9%`（14→1），113/113 测；
+  - `ego-win`（`2704fbb`，CI `#47747512506` 绿）：按 `spaceId` 隔离活跃 tab，119/119 测 + 16/16 真无头浏览器组合套；
+  - `ASCG`（`5ff4f77`，CI `#47747517769` + `#47747517826` 绿）：确定性 JSON 深度护栏 + 全量 `os.environ` 外泄拦截 + `SKILL.md` 统计修正 + 静态 `subprocess` 降噪，119/119 测；
+  - `GeoShield`（OSS `0f4c2c1` CI `#47747506086` 绿 56/56 · Pro `3cb13bd` 94/94）：去自测过拟合 + WCAG 隐藏 DOM 分层 + 4 重绕过封堵 + AI 链接倒挂与 Pro 404 修复；
+  - `小红书内容引擎`（`79e2871`，225/225 测）：`declareAigc()` 局部容器绑定离线 Playwright 实测 0 误勾 + 合规/fixer/check/浏览器兜底修复；
+  - `Provider Guard`：收口为诚实本地容错状态机案例（31/31 单测，去除过期 8+8 快照与未落地画饼）。
 
-## Milestone 2 — Identity, Distribution & 10-Case Portfolio（2026-12 完成）
+## Milestone 3 — Data Depth & Packaging（进行中）
 
-- 确定公开个人身份与 GitHub 主页，制作 2 页 A4 PDF 简历并加入下载入口。
-- 重构页面为暖矿石纸底（`#f4f2ec`）+ 深松绿（`#145c46`）出版物档案风，同步更新 Favicon 与 Open Graph 分享图。
-- 扩充并稳定为 10 个核心案例（其中 `copy-unslop`、`adbench-zh`、`GeoShield`、`FlowForge`、`ego-win` 5 座已公开开源并配齐双系统 CI，另附 `./adbench-zh/` 纯静态交互评测看板），打通 `npm run build`（`dist/`）、全仓隐私门禁与 GitHub Pages 部署流水线；在 `docs/EVIDENCE_REGISTER.md` 扩展工程实证节收录已公开开源的 `agent-supply-chain-guard` 与 `shuangxiugou`。
-
-## Milestone 3 — Public Release & AgentGate Refactor（进行中）
-
-- **已完成（2026-12-06 收口）**：`adbench-zh`、`ego-win`、`agent-supply-chain-guard`、`shuangxiugou` 4 座 PolyForm-Noncommercial-1.0.0 仓库均已完成 GitHub 公开建仓且云端双系统 CI 全绿；`copy-unslop` 与 `adbench-zh` 2 座在线交互演示/看板站实测返回 HTTP 200；其余实验性或偏离主线的仓库已于 2026-12-06 转回私有，不再纳入公开作品集展示。
-- **进行中**：从现有 Provider Guard 中提取无账号、无节点、无本地路径的通用状态机，整理为独立可公开 `AgentGate` 仓库（补齐 mock providers 故障演练与 OpenTelemetry traces）；为 `adbench-zh` 扩充商业 Brief 至百条级并补齐 50 题双盲标注有效 Self-Kappa；推进 `copy-unslop` npm 发包与 `GeoShield Pro` v2.1 Agensi 后台更新。
-
-## Milestone 4 — Supporting Evidence（进行中）
-
-- Job Apply Agent：真机校准三平台选择器，补充定制前后对比样例与小批次运行记录（当前 184 项测试全绿）。
-- AIGC 图像量产工作流：整理脱敏后的生成前后对比样例与参数化提示词说明。
-- `cs2-arb`：补充离线行情快照回放演示与 ADR 风控探测工程笔记（当前 285 项离线测试全绿与单文件零依赖 HTML 看板已就绪）。
-- `ego-win`：已以洁净单提交 `0bfbd10` 公开开源于 `hongrenw111-debug/ego-win` 且双系统 CI 4/4 全绿；后续补齐有头模式剪贴板实测。
-- `RyzaChat:AI`：4 项历史安全与并发问题已于 2026-12-05 修复并通过 51/51 离线自动化单元测试及 `oxlint`/`vite build` 零错误验收；仍作为本地原型保留，若需公开演示与分发须先将商业游戏素材替换为可分发占位素材。
+- `adbench-zh`：完成剩余 31 题双盲标注测出有效 Self-Kappa，并基于 `v2-fair` 公平提示词扩充并重跑百条商业 Brief 采样。
+- `GeoShield Pro`：基于 94/94 共享内核重新打包并上传 v2.1 至 Agensi 后台。
+- `Provider Guard`：同步本机自动体检脚本配置基线。
 
 ## Definition of Done
 
 作品集只有同时满足以下条件才算可投递：
 
-- 招聘方在 10 秒内看懂岗位方向；
-- 每个项目都有 Constraint / Decision / Mechanism / Evidence，并显式标明开源/未开源与实测边界；
-- 页面与下载 PDF 口径一致，无敏感信息、本地路径或不可证明的夸大词；
-- 390px、768px 和 1440px 浏览器截图无布局错误；
-- 键盘可以访问全部入口；
-- 自动验证和测试通过（`npm run check` & `npm run build`）；
-- 至少一个主项目拥有公开代码，并配齐可交互静态看板与可复核证据账本。
+- 招聘方在 10 秒内看懂岗位方向，且页面中不存在任何一贴反例就穿帮的凑数玩具；
+- 每个保留项目都有 Constraint / Decision / Mechanism / Evidence，并显式标明开源/未开源与黑盒实测边界；
+- 页面与下载 PDF 简历口径 100% 一致，无敏感信息、本地路径或不可证明的夸大词；
+- 自动验证和测试通过（`npm run check` & `npm run build`），PDF 通过独立 `--user-data-dir` 渲染并核验 SHA-256 与页数。

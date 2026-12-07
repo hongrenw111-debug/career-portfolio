@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <title>王宏仁 · 简历 2026-12</title>
 <style>
-  @page { size: A4; margin: 9.5mm 12.5mm 9mm; }
+  @page { size: A4; margin: 10mm 13mm 9.5mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     color: #14171c; background: #fff;
     font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Source Han Sans SC", sans-serif;
-    font-size: 8.8pt; line-height: 1.48; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-size: 8.9pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   a { color: #14171c; text-decoration: none; }
   strong { font-weight: 700; }
@@ -21,35 +21,32 @@
   .meta { text-align: right; font-size: 8.2pt; line-height: 1.45; color: #3d434d; }
   .meta b { font-weight: 600; color: #14171c; }
 
-  .facts { margin: 5px 0 0; font-size: 8.1pt; color: #3d434d; }
-  .facts span { margin-right: 7.5px; white-space: nowrap; }
+  .facts { margin: 5.5px 0 0; font-size: 8.15pt; color: #3d434d; }
+  .facts span { margin-right: 8px; white-space: nowrap; }
 
-  section { margin-top: 8.5px; }
+  section { margin-top: 9.5px; }
   h2 {
-    margin: 0 0 4.5px; padding-bottom: 2.5px; border-bottom: 1px solid #d5d9e0;
-    font-size: 9.8pt; font-weight: 700; letter-spacing: .06em; color: #14171c;
+    margin: 0 0 5px; padding-bottom: 2.5px; border-bottom: 1px solid #d5d9e0;
+    font-size: 9.9pt; font-weight: 700; letter-spacing: .06em; color: #14171c;
   }
   h2::before { content: ""; display: inline-block; width: 3px; height: 9.5px; margin-right: 7px; vertical-align: -1px; background: #145c46; }
 
   ul { margin: 0; padding-left: 15px; }
-  li { margin: 0 0 1.8px; }
+  li { margin: 0 0 2.2px; }
   li::marker { color: #7b828d; }
   p { margin: 0; }
 
-  .item { margin-bottom: 6.5px; page-break-inside: avoid; }
+  .item { margin-bottom: 7.5px; page-break-inside: avoid; }
   .item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .item-title { font-size: 9.5pt; font-weight: 700; }
   .item-title small { margin-left: 7px; font-size: 8.1pt; font-weight: 500; color: #5a616b; }
   .item-when { flex: none; font-size: 8pt; color: #5a616b; }
-  .item-note { margin: 1px 0 2.5px; font-size: 8.2pt; color: #4a515b; }
+  .item-note { margin: 1.5px 0 3px; font-size: 8.25pt; color: #4a515b; }
 
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 3px; }
-  .two-col .item { margin-bottom: 5.5px; }
+  .kv { font-size: 8.55pt; margin-bottom: 2px; }
+  .kv b { display: inline-block; min-width: 64px; font-weight: 600; color: #3d434d; }
 
-  .kv { font-size: 8.45pt; margin-bottom: 1.5px; }
-  .kv b { display: inline-block; min-width: 62px; font-weight: 600; color: #3d434d; }
-
-  .foot-note { margin-top: 8px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.9pt; color: #6a727d; }
+  .foot-note { margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.9pt; color: #6a727d; }
   .link { color: #145c46; font-weight: 600; }
   .nowrap { white-space: nowrap; }
   .keep { page-break-inside: avoid; }
@@ -80,122 +77,94 @@
   <section>
     <h2>核心优势</h2>
     <ul>
-      <li><strong>三语商业文案质检与评测闭环</strong>：开源 <code>copy-unslop</code>（英/中/日 0-LLM 合规与事实核验，在线 Playground）与 <code>adbench-zh</code> 商业评测基准（359/360 实测采样、19/50 盲测校准、云端 CI 4/4），所有规则和成本 ROI 均由真实样本校准。</li>
-      <li><strong>开源 Agent 工程与可验证交付习惯</strong>：GitHub 公开 <strong>7 座核心开源仓库</strong>（<code>copy-unslop</code>、<code>adbench-zh</code>、<code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>、<code>shuangxiugou</code>，云端双系统 CI 全绿，配 <strong>2 座在线交互演示/看板站</strong>），坚持双系统 CI、离线回归测试并如实交代样本与规则边界。</li>
-      <li><strong>广告专业背景与跨语言执行力</strong>：广告学本科 + 第 33 届时报金犊奖获奖；具备千人校园品牌活动策划执行实绩与日语 N2（144 分）能力（已落地日本景品表示法与薬機法规则）。</li>
+      <li><strong>商业 AIGC 评测与内容风控实操</strong>：开源 <code>adbench-zh</code> 商业营销评测基准（359/360 真实采样、双异构位置互换裁判、L1 误杀校准 -92.9%）与 <code>GeoShield</code> 反 GEO/抗注入套件（WCAG 隐藏 DOM 分层清洗 + AI 排序投毒拦截），并在真实小红书账号上跑通“平台拒稿反推规则 → 局部 DOM 绑定 AIGC 声明 → 数据回采”闭环。</li>
+      <li><strong>经黑盒反例复验的 Agent 工程底座</strong>：公开 <strong>4 座双系统 CI 全绿开源仓库</strong>（<code>adbench-zh</code>、<code>ego-win</code>、<code>ASCG</code>、<code>GeoShield</code>）并剔除所有凑数原型；具备 Python AST 跨函数污点分析、ZIP 二进制头防篡改、CDP 浏览器运行时宿主与流式 LLM 不可重放状态机等真实工程能力。</li>
+      <li><strong>广告专业底色与跨语言执行力</strong>：广告学本科 + 第 33 届时报金犊奖获奖；具备 2000+ 人次校园品牌活动策划招商实绩与日语 N2（144 分）协作能力。</li>
     </ul>
   </section>
 
   <section>
-    <h2>核心项目经历</h2>
+    <h2>核心项目经历（AI 运营、评测与风控）</h2>
 
     <div class="item">
       <div class="item-head">
-        <div class="item-title">copy-unslop · 英中日商业文案去 AI 味、事实核验与合规红线工具<small>GitHub 公开 · AGPL-3.0 / 商业双许可 · 在线演示</small></div>
+        <div class="item-title">adbench-zh · 中文营销 AIGC 评测基准与有效成本看板<small>GitHub 公开 · PolyForm 非商业许可 · CI 绿 + 在线看板</small></div>
+        <div class="item-when">2026.11–12</div>
+      </div>
+      <div class="item-note">围绕《广告法》、产品事实与渠道契约构建开源评测集与静态看板（<code>hongrenw111-debug.github.io/adbench-zh</code>）：先校准尺子、消除对照泄题与位置偏见，再核算千篇有效成本。</div>
+      <ul>
+        <li>设计 <strong>30 条跨行业 × 跨渠道对抗商业 Brief</strong>，完成 6 模型 × 2 提示词 <strong>359/360 次真实采样</strong>（静态快照与源码计算 100% 字节一致）；L2 异构双裁判 40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%（39 对整体 66.7%、26 对共识 <strong>100.0% κ=1.0</strong>），19/50 盲测揭露 AI 0/8 Anti-Tie 偏见并如实标 <code>N/A</code> Self-κ。</li>
+        <li><strong>红队审计整改（<code>main 4d3ddd4</code>，CI <code>#47747500295</code> 绿）</strong>：升级 <code>v2-fair</code> 公平对照提示词（Baseline 补传 <code>forbiddenClaims</code>、Guarded 删除照抄 L1 黑名单，不混用旧 <code>v1</code> 快照）；加固否定窗反绕过并引入派生算术/常识软豁免，359 条历史样本单因事实误杀由 <strong>14 降至 1（-92.9%）</strong>，<strong>113/113 单测</strong>与 52 文件 0 泄漏全绿（2026-12-07）。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">GeoShield · 反 GEO 软文洗脑与抗提示注入防御套件<small>GitHub 公开 · PolyForm 非商业许可 · Pro Agensi $4.99 在架</small></div>
+        <div class="item-when">2026.11–12</div>
+      </div>
+      <div class="item-note">面向 AI 搜索与联网选品的开源防洗脑引擎：无环 Deep Module + AST 边界守卫（OSS 35 / Pro 55 文件），交付 CLI、<code>mcp&gt;=2.0</code> 与 FastAPI 审计台。</div>
+      <ul>
+        <li><strong>去过拟合与漏洞整改（OSS <code>main 0f4c2c1</code> CI <code>#47747506086</code> 绿）</strong>：清除逐字照抄自测脚本的软广短语，改用泛化暗广结构与真实技术缺陷抑制，全新自然中英文暗广评为 <strong>39–43/100（MEDIUM）</strong>，客观压测与踩坑复盘保持 <strong>0–4/100（LOW）</strong>。</li>
+        <li>引入 WCAG 对比度/继承背景计算与良性 UI 隐藏分层：折叠导航博客降为 <strong>inj=16（LOW）</strong> 不误杀，<code>opacity:0.05</code> / <code>#f4f4f4</code> / <code>scale(0.01)</code> / <code>img alt</code> 四重绕过各 <strong>82–100</strong> 且 0 穿透；修复 AI 链接误报倒挂（普通提问 0 vs 排序投毒 <strong>96 CRITICAL</strong>）与 Pro 小红书 404 假成功；OSS <strong>56/56</strong> / Pro <strong>94/94</strong> 全绿，19/19 共享文件 SHA-256 一致（2026-12-07）。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">小红书内容自动化引擎<small>含 AIGC 合规检测 · 独立开发 · 本地未开源</small></div>
+        <div class="item-when">2026.10–12</div>
+      </div>
+      <ul>
+        <li>热点嗅探 → 两道文案 → 3:4 卡片渲染 → 零 LLM <strong>纯函数合规闸门</strong> → 人工确认发布 → 平铺 DOM 数据回收周报；规则由 2 篇平台真实拒稿原文反向校准，严守平台规则放弃无人值守自动发布（真实发布样本 6 篇，不做增长外推）。</li>
+        <li><strong>工程加固（2026-12-07）</strong>：以 4 层局部容器绑定重写 <code>declareAigc()</code> 经离线 Playwright 陷阱页实测 0 误勾；消除“免得”误杀、封堵隐蔽引流（绿泡泡/V_X/小破站）与双重否定绕过；括号/引号感知修复器消除残句；新增 <code>--file/--text</code> 外部检测、真实模型名自检与本机 Chromium 零下载兜底，<strong>225/225 测试</strong>与 89 文件隐私检查全绿。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="keep" style="page-break-before: always;">
+    <h2>Agent 工程与底层可靠性底座</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">ego-win · ego lite 官方 harness 的 Windows 宿主<small>GitHub 公开 · PolyForm 非商业许可 · CI 绿</small></div>
+        <div class="item-when">2026.10–12</div>
+      </div>
+      <div class="item-note">只补接缝层、不重写 API：用 CDP 实现原版 macOS 应用在 Windows 缺失的 16 个 <code>globalThis.ego</code> 原生绑定，830,292 字节上游 SDK SHA-256 锁定一行未改。</div>
+      <ul>
+        <li>基于 Node 22 原生 WebSocket 实现正负请求 ID 与内部/SDK CDP 会话隔离；通过 <code>DOM.getDocument({pierce:true})</code> 重建被 AXTree 剪断的层级，打通 Shadow DOM、同进程 iframe、跨进程 OOPIF 与 React Portal 可见性判定，并实现 Windows NTFS 原子锁与 DPAPI 凭据库。</li>
+        <li><strong><code>main 2704fbb</code>（CI <code>#47747512506</code> 绿，2026-12-07）</strong>：修复跨 TaskSpace 活跃 tab 标量覆盖缺陷；实测 <strong>119/119 单测</strong>、真实无头 Chromium 组合套 <strong>16/16 全绿</strong>、上游真实套件 <strong>68/69</strong>（headless 剪贴板粘贴为已知限制），44 文件卫生门禁 0 泄漏并沉淀 35 条 Windows 踩坑文档。</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">ASCG · Agent 供应链静态安全与权限审计工具<small>GitHub 公开 · PolyForm 非商业许可 · CI + 安全自检双绿</small></div>
         <div class="item-when">2026.12</div>
       </div>
-      <div class="item-note">零运行时依赖、0-LLM 商业文案预检套件（<code>hongrenw111-debug.github.io/copy-unslop</code>）：CLI + SARIF 2.1.0 / Action + 纯前端 Playground + stdio MCP + 跨端 Skill。</div>
+      <div class="item-note">本地优先静态审计 Skill / MCP / <code>.vsix</code> 资产，交付 CLI、SARIF 2.1.0、HTML 报告、stdio MCP 与 GitHub Action。</div>
       <ul>
-        <li>整合 <strong>EN / ZH / JA</strong> 三语 AI 味检测、币种隔离事实白名单与中美日三地法规（《广告法》与小红书/抖音规则、美国 FTC、日本景品表示法与薬機法）；4 组英中日对照案例消除 <strong>110 项</strong>问题，36 条自建三语基准完成回归校准（中位延迟 <strong>0.059ms</strong>）。</li>
-        <li><code>main</code> 提交 <code>f26f425</code> 已上线：云端 CI <strong>4/4 全绿</strong>、Pages（<code>/</code> 与 <code>/playground.html</code>）HTTP 200；<strong>40/40 编译产物测试</strong>全过（97 文件 0 BOM 0 泄漏）、ReDoS 探针 <strong>≤ 25.26ms</strong>；已上架 Agensi（免费），明确标注为确定性规则预检、不替代法律审查。</li>
+        <li>基于 Python <code>ast.NodeVisitor</code> 实现常量折叠、动态反射别名解析（捕获 <code>getattr(os,'env'+'iron')</code>）、分支敏感污点与单文件不动点跨函数双向污点；纯内存比对 ZIP Local/Central Header 捕获解析差异篡改（<code>ASCG204</code>），前置确定性 256 层 JSON 嵌套深度守卫消除跨平台差异。</li>
+        <li><strong><code>main 5ff4f77</code>（CI <code>#47747517769</code> &amp; <code>#47747517826</code> 双绿，2026-12-07）</strong>：补齐全量 <code>os.environ</code> 导出外泄链（<code>ASCG010 CRITICAL</code>）、修复 <code>SKILL.md</code> 统计口径、对纯静态列表 <code>subprocess</code> 降噪至 MEDIUM 并保留 <code>shell=True</code> 为 HIGH；<strong>119/119 单测</strong> + <code>ruff</code> + <code>mypy --strict</code> 0 错 + 51 文件隐私 0 泄漏（明确标注静态命中不等于恶意）。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div class="item-title">adbench-zh 中文营销 AIGC 评测基准与有效成本看板<small>GitHub 公开 · PolyForm 非商业许可 · CI 4/4 + 在线看板</small></div>
-        <div class="item-when">2026.11–12</div>
+        <div class="item-title">Provider Guard · 本地 LLM 流式容错与不可重放状态机<small>本地在役 · 未开源 · 31/31 状态机单测</small></div>
+        <div class="item-when">2026.08–12</div>
       </div>
-      <div class="item-note">围绕《广告法》、事实白名单与渠道契约构建开源评测集与看板（<code>hongrenw111-debug.github.io/adbench-zh</code> HTTP 200）：先校准尺子与位置偏见，再核算千篇有效成本。</div>
       <ul>
-        <li>设计 <strong>30 条跨行业 × 跨渠道结构化商业 Brief</strong>（含 40% 对抗陷阱），完成 6 模型 × 2 提示词共 <strong>359 / 360 次有效采样</strong>；验证非均匀护栏 ROI：DeepSeek V4.1 Flash 通过率 <strong>40.0%→86.7%</strong>、有效成本降 <strong>54.4%</strong>（¥24.88→¥11.35），Qwen 3.8 Max 加长护栏后反涨 52.9%。</li>
-        <li><strong>L1 v3 校准与 L2 互换</strong>：359 样本零回归；40 对互换测得 Grok 4.7 翻转 <strong>32.5%</strong>、Gemini 7.7%，整体 <strong>66.7%（26/39）</strong>、共识 <strong>100.0%（κ = 1.0）</strong>；19/50 盲测标 <code>N/A</code> Self-κ；云端双系统 CI <strong>4/4 全绿</strong>，<strong>110/110 单测</strong>与 52 文件 0 泄漏全绿（2026-12-05）。</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title">GeoShield · 反 GEO 软文洗脑与抗提示注入防御套件<small>GitHub 公开 · PolyForm 非商业许可（商用需授权）</small></div>
-        <div class="item-when">2026.11–12</div>
-      </div>
-      <div class="item-note">面向 AI 搜索与联网选品的开源防洗脑引擎（Pro 版 Agensi $4.99 在架）：清洗网页隐藏注入与 AI 记忆投毒，审计跨站洗稿与自回复漏斗。</div>
-      <ul>
-        <li>无环 Deep Module + AST 边界校验（OSS 34 / Pro 54 文件），交付 CLI、<code>mcp&gt;=2.0</code> 与 FastAPI 审计台；OSS 已推送 <code>main</code> <code>de4fbc2</code> 配双系统 CI，实测 <strong>46/46 测试全绿</strong> + <code>ruff</code> 0 错；经对抗实现科普/官方入口误报归零与跨站洗稿聚簇降权（独立评测升至 <strong>#1/#2</strong>）。</li>
-        <li>Pro v2.1（zip 待后台上传更新）独立 <code>uv</code> <strong>90/90 全绿</strong>（2026-12-06 实测）+ 54 文件 AST 边界校验 + 19/19 共享文件 SHA-256 一致；消除 CJK 矩阵与 Markdown 链接正则回溯热点，新增主帖/自回复漏斗与离线 X 证据卡管线，如实标注纯本地 MEDIUM 与 HTTP 403 登录墙边界。</li>
+        <li>独立维护 2,331 行核心流式容错守卫（2026-12-07 实测 <strong>31/31 单测全绿</strong>，日志密钥扫描 0 命中）：设计 7 类故障根因分类器、按模型粒度 429 冷却、入口并发排队、客户端断开取消传播，并修复工具调用/思考块误判空流的真实事故；把响应头或首个响应字节发出划为绝对不可自动重放硬边界。</li>
       </ul>
     </div>
   </section>
 
   <section class="keep">
     <h2>核心技能与教育背景</h2>
-    <div class="kv"><b>运营与评测</b>商业 AIGC 基准设计与有效成本核算、英中日文案质检、反 GEO 信息甄别、发布合规规则（《广告法》/ FTC / 日本景表法）、数据回采</div>
-    <div class="kv"><b>技术栈</b>TypeScript / Node.js / Python / uv；Zero-Dep MCP / FastAPI / node:test / Vitest / pytest；Playwright 与 CDP 自动化；GitHub Actions &amp; Pages</div>
+    <div class="kv"><b>运营与评测</b>商业 AIGC 评测基准设计与有效成本核算、反 GEO 信息风控、发布合规规则校准（《广告法》/ 平台治理）、平铺 DOM 数据回采</div>
+    <div class="kv"><b>技术栈</b>TypeScript / Node.js 22+ / Python 3.12+ / uv；Python AST / Zero-Dep MCP / FastAPI / Vitest / pytest / <code>mypy --strict</code>；Playwright 与 CDP 协议；GitHub Actions &amp; Pages</div>
     <div class="kv"><b>语言与教育</b><strong>日语 N2（144 分）</strong>、英语 CET-4 ｜ 东北林业大学 · 广告学 · 本科（2022.09–2026.06），主修广告策划、消费者行为学、市场调查与数据分析</div>
-  </section>
-
-  <section class="keep" style="page-break-before: always;">
-    <h2>运营自动化与开源 Agent 工程</h2>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title">小红书内容自动化引擎<small>含 AIGC 合规检测 · 独立开发 · 本地未公开</small></div>
-        <div class="item-when">2026.10–12</div>
-      </div>
-      <ul>
-        <li>热点嗅探 → 两道文案 → 3:4 卡片渲染 → 17 条 0-LLM <strong>纯函数合规闸门</strong> → 人工确认发布 → 平铺 DOM 数据回收；由平台真实拒稿原文反向补出站外导流与诱导互动规则，44 篇语料误杀 16→0，存量违规 <strong>13 → 0</strong>（改动 0.15%，发布样本 6 篇边界）；新增子句级否定锚定、哈希过期校验、离线 HTML Diff 与只读演示模式，<strong>201 测试与 88 文件密钥检查全绿</strong><span class="nowrap">（2026-12-05）。</span></li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title">Job Apply Agent 求职触达系统<small>独立开发 · 本地运行（未公开）</small></div>
-        <div class="item-when">2026.10–12</div>
-      </div>
-      <ul>
-        <li>LLM 行为层（JD 解构、证据映射、定制简历与 ≤50 字话术）与 Playwright 机械层通过 JSON 解耦；取材逐句回指主简历，对齐不足标记 <code>cannot-align</code> 放弃投递，补齐三平台适配层与 SQLite 控制台安全加固，<strong>184 项测试全绿</strong>（2026-12-05，真实投递前仍需真机校准三平台选择器）。</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="item-head">
-        <div class="item-title">FlowForge · 开源 AI 导演调度工作台<small>GitHub 公开 · MIT 许可 · 209 CI 测试</small></div>
-        <div class="item-when">2026.09</div>
-      </div>
-      <ul>
-        <li>以「尾帧接力」抽取前镜末帧注入下一镜首帧（连贯度 MAD 2.00），复用 Chrome 会话零 API Key 驱动生成；加入 moov atom 完整性与 &lt;100KB 伪视频熔断，Ubuntu + Windows 双系统 CI <strong>209 项测试回归通过</strong>（2026-09-01）。</li>
-      </ul>
-    </div>
-
-    <div class="two-col">
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">ego-win · Windows 浏览器宿主</div>
-          <div class="item-when">GitHub 公开 · CI 4/4</div>
-        </div>
-        <p class="item-note">PolyForm 非商业许可；用 CDP 实现 15 个原生绑定（83 万字节 SDK 零改动）；云端双系统 CI 4/4（117 单测 / 44 文件 0 泄漏）、组合套 16/16、上游 68/69（headless 剪贴板限制），沉淀 35 条 Windows 踩坑。</p>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">cs2-arb · 跨平台套利决策辅助</div>
-          <div class="item-when">本地未公开 · 285 测试</div>
-        </div>
-        <p class="item-note">仅决策辅助；整数定标 FeeModel + 7 天冷却前视隔离 + 零依赖 HTML 回测看板；285 项离线测试与 80 文件隐私检查全绿<span class="nowrap">（2026-12-05）</span>，严守协议不做自动交易。</p>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">Provider Guard 模型可靠性网关</div>
-          <div class="item-when">本地运行 · 未开源</div>
-        </div>
-        <p class="item-note">双通道 8+8 节点池隔离，将网络、配额、模型缺失、后端失联分类恢复；发出响应头或首字节后划为不可重放边界，共享依赖设唯一恢复所有者。</p>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <div class="item-title">ASCG · Agent 供应链静态扫描</div>
-          <div class="item-when">GitHub 公开 · CI 6/6</div>
-        </div>
-        <p class="item-note">PolyForm 非商业许可；离线扫描 Skill / MCP / .vsix 风险，含 Python 跨函数双向污点、VSIX 差分与 SARIF 2.1.0；116 项测试全绿（2026-12-06），静态命中不等于恶意。</p>
-      </div>
-    </div>
   </section>
 
   <section class="keep">
@@ -207,15 +176,15 @@
   </section>
 
   <section class="keep">
-    <h2>作品集与公开证据</h2>
+    <h2>公开证据入口</h2>
     <ul>
-      <li><strong>7 座核心公开开源仓库（双系统 CI 全绿）+ 2 座在线交互演示/看板站</strong>：含 <code>copy-unslop</code>、<code>adbench-zh</code>，以及 <code>GeoShield</code>、<code>FlowForge</code>、<code>ego-win</code>、<code>ASCG</code>（116 测试 / CI 6/6）、<code>shuangxiugou</code>（39 测试 / CI 2/2）。</li>
+      <li><strong>4 座双系统 CI 全绿公开开源仓库</strong>：<code>adbench-zh</code>（113 测 + 在线看板）、<code>ego-win</code>（119 测 + 16/16 真浏览器）、<code>agent-supply-chain-guard</code>（119 测 + <code>mypy --strict</code>）、<code>geo-shield</code>（OSS 56 / Pro 94 测）。</li>
       <li>作品集：<span class="link">hongrenw111-debug.github.io/career-portfolio</span> · GitHub：<span class="link">github.com/hongrenw111-debug</span></li>
     </ul>
   </section>
 
   <div class="foot-note">
-    本简历与公开作品集口径一致：所有测试、采样与对抗检验数字均标注实测日期，样本规模与纯本地边界如实标注；更新于 2026-12-06。
+    本简历与公开作品集口径 100% 一致：2026-12-07 经全量黑盒反例审计清退 6 项一次性原型，仅保留 6 项实测可复核作品并如实标注样本与规则边界。
   </div>
 
 </body>

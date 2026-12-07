@@ -1,33 +1,26 @@
-# Case Study 01 — Provider Guard / AgentGate
+# Case Study 06 — Provider Guard：本地 LLM 流式容错与不可重放状态机
 
 ## 结论
 
-当前完成的是**本地运行的 Gemini 双账号可靠性层**；AgentGate 是从它抽取出的公开通用版本目标，不把两者混写成同一个已完成产品。
+个人长期在役的本地 LLM 调用可靠性守卫（2,331 行核心状态机 + 1,417 行测试，本地自用未开源）：2026-12-07 实测 `node --test` **31/31** 单元测试全绿、工作区与运行态脚本 SHA-256 一致、日志密钥扫描 0 命中。核心价值在于精细故障分类、共享依赖单一恢复所有者与响应头/首字节不可自动重放硬边界。
 
 ## Constraint
 
-一次失败可能来自网络出口、地区限制、上游 5xx、本地 Provider 后端、模型目录、配额或鉴权。通用 retry 无法判断是否应该切换节点，反而可能重复计费或掩盖根因。
+- 流式大模型请求（SSE / Tool Call / Thinking Stream）同时受网络出口、地区策略、上游 5xx、模型下线、配额耗尽与鉴权异常影响。
+- 通用 retry 无法区分根因：对 429 配额盲目重试会放大风控风险，对已下发响应字节的流式请求重放会污染下游输出，多个守护逻辑并发重启共享依赖会引发雪崩。
 
 ## Decision
 
-- 两个账号使用分离后端、listener、节点组、任务和无重叠节点池，但共享同一个出口代理进程。
-- 只有一个 Guard 拥有共享网络组件的恢复权。
-- Provider 后端关闭自己的重试，恢复由 Guard 统一控制。
-- 响应头或任意响应字节已经发送给下游后，禁止自动重放。
-
-## Mechanism
-
-```text
-Client request
-→ Failure classifier
-→ Provider lane
-→ Backend health / model catalog
-→ Egress probe
-→ Replayable recovery OR final classified error
-```
+- **7 类故障根因矩阵（`classifyFailure`）**：明确区分 `quota_exhausted`、`unsupported_location`、`auth_unavailable`、`model_not_found`、`node_unreachable`、`upstream_5xx` 与 `request_error`，配额耗尽立即短路不换出口。
+- **首字节/响应头不可重放硬边界**：一旦 `headersSent || destroyed`，立刻禁止任何自动重放；通过 `summarizeStreamPrefix` 正确识别纯工具调用或思考流，修复无文本增量时误判空流的真实线上事故。
+- **并发排队与单一恢复所有者**：入口设置并发门控（排队而非拒绝）、按模型粒度做 429 冷却，并为共享网络组件指定唯一恢复所有者。
 
 ## Evidence
 
-2026-08-30 的只读运行检查确认两个 Guard 健康、两个 8 节点池无重叠、任务运行、旧入口退出、目标模型存在且日志未命中本地 API key。
+- 2026-12-07 实测 `node --test provider-guard.test.mjs`：**31/31** 单元测试通过（5.26s），覆盖故障分类、冷却过滤、并发排队、客户端取消传播与模型级 429 冷却。
+- 2026-12-07 部署核验：工作区与运行态脚本 SHA-256 完全一致，在役通道 `/healthz` 返回 HTTP 200，只读日志扫描密钥命中为 0。
 
-检查后工作区又发生代码变化。因此当前不宣称“最新工作区已经部署”，新 cooldown 修复必须重新执行部署与回归。
+## 当前边界
+
+- 属个人本地基础设施组件，强耦合本机运行环境，不公开原仓源码，也不宣称线上生产 SLA。
+- 不再沿用已过期的 2026-08-30 双账号 8+8 节点池旧描述；本地自动体检脚本在最新单通道隔离架构下仍存在基线失配待同步；独立公开通用库尚未立项编码，仅作为架构容错与重放边界案例展示。
