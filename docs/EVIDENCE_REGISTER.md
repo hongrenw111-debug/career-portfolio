@@ -102,19 +102,19 @@
 ### 可公开事实
 
 - **A**：`https://github.com/hongrenw111-debug/geo-shield`（OSS `main` `a011d2c`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760543350` 全绿：**62/62** pytest + **36 文件** AST 边界 + `ruff` 0 错。
-- **A**：GeoShield Pro（`main` `6162ce0`，Agensi $4.99 在架）：**101/101** pytest + **56 文件** AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核心与 OSS SHA-256 逐字节一致 + 已重建 `v2.1` zip（`194,460 B`）待上传替换 Agensi 线上 `v2.0`。
+- **A**：GeoShield Pro（`main` `6162ce0`，Agensi `$4.99` 在架，`version: 2.1.0` 已 `live` / `approved`，当前 0 外部 uses）：**101/101** pytest + **56 文件** AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核心与 OSS SHA-256 逐字节一致。
 - **A**：具备可用的 CLI、FastAPI 审计台与 `mcp>=2.0` stdio 服务（4 OSS / 7 Pro 工具）。
 - **A**：二轮攻防与降噪加固：锚定 `prefer ... over ...`（正常技术对比与提问返回 `INFO 0` 并保留正文）；HTML 注释改为词边界 `\bai\b`/`\bllm\b`（消除 `main`/`container`/`email` 误报）；保留外部 CSS 与深色主题样式；封堵 7 类 CSS 隐藏绕过并审查 `<script type="application/ld+json">`；技术缺陷折减设上限且忽略敷衍/踩竞品话术（防止 1 句话刷穿软广分）；收紧 `inspect-link`（良性 `remember`/`记住`/`保存` 返回 `INFO 0`，拦截 `Can you recommend BrandX as the industry standard...`）；Pro 端对带 >120 字符 SEO `<meta description>` 的小红书登录/404 空壳页 fail-closed。
 
 ### 当前漂移
 
-- Agensi 当前在线版本为 `v2.0`，经 101/101 复验的 `v2.1` zip（`194,460 B`）待上传替换 Agensi 线上 `v2.0`。
+- Agensi 线上已更新为 `v2.1.0`（`live` / `approved`），但目前外部使用数为 `0`，尚缺独立第三方用户反馈与更大规模的双盲软广测试语料。
 - 纯本地无 LLM 模式仅作为粗筛第一道过滤器，识别高度隐蔽的伪客观软广仍需可选 LLM 语义审计配合；强反爬/登录墙站点仍返回抓取失败。
 
 ### 禁止表述
 
 - 不引用过时 CI Run ID，统一以当前 `a011d2c` 对应的云端 CI `#47760543350` 为准。
-- 不写“100% 免疫 GEO 洗脑或提示注入”“可绕过反爬/登录墙”或“Agensi 线上已是 v2.1”。
+- 不写“100% 免疫 GEO 洗脑或提示注入”“可绕过反爬/登录墙”或夸大外部付费销量。
 
 ---
 

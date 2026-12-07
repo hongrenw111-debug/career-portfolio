@@ -64,7 +64,7 @@
                 <span class="clause-keep">把生成式 AI，</span><span class="clause-keep">做成可复核的生产力</span>
               </h1>
               <p class="hero-lede">
-                面向 AI 运营与 AI 应用岗位：清退 7 项一次性原型与本地耦合脚本后，仅保留 5 项经两轮黑盒反例与全量回归复验的核心作品（含 4 座公开开源仓库），涵盖商业 AIGC 评测基准、浏览器自动化宿主、Agent 供应链静态安全、反 GEO 风控与小红书合规试点。
+                面向 AI 运营与 AI 应用岗位，精选 5 项可复核实证作品（含 4 座核心开源仓库），覆盖商业 AIGC 评测基准、浏览器自动化宿主、Agent 供应链静态安全、反 GEO 信息风控与小红书内容合规试点。
               </p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#featured-project">查看代表项目</a>
@@ -90,7 +90,7 @@
                 <div class="dossier-title">
                   <h3>adbench-zh 中文营销评测基准</h3>
                 </div>
-                <p>302/359（84.1%）L1 整体通过与 13 例真实 Bad Case，快照与源码计算字节一致；二轮加固单位绑定算术与 Emoji 规避，看板顶部数据口径披露栏透明披露 v1 批次与 Claude/Qwen Token 归因。</p>
+                <p>30 条对抗商业 Brief 完成 359/360 次真实采样，整体 L1 通过 84.1%（302/359），二轮加固后事实误杀降幅 92.9%（14→1），并附 13 例真实 Bad Case 与透明口径披露看板。</p>
                 <div class="dossier-actions">
                   <a class="dossier-link" href="./adbench-zh/">打开交互评测看板</a>
                   <button class="dossier-btn" type="button" data-project-open="adbench-zh">查看完整案例</button>
@@ -104,7 +104,7 @@
                 <div class="dossier-title">
                   <h3>ego-win Windows 浏览器宿主</h3>
                 </div>
-                <p>830,292B 上游 SDK 逐字节锁定一行未改，仅用 CDP 补齐 16 项原生绑定；二轮加固端口粒度启动锁（3/3 双冷启动）、磁盘实时注册表、无头光标关闭与 Chrome 158+ 下载兼容。</p>
+                <p>上游 83 万字节 SDK 逐字节锁定一行未改，仅用 CDP 在 Windows 补齐 16 项原生绑定，通过 16/16 真无头 Chromium 组合套、Chrome 158+ 下载与 3/3 双进程并发冷启动验证。</p>
                 <div class="dossier-actions">
                   <a class="dossier-link" href="https://github.com/hongrenw111-debug/ego-win" target="_blank" rel="noopener noreferrer">查看开源仓库</a>
                   <button class="dossier-btn" type="button" data-project-open="ego-win">查看完整案例</button>
@@ -116,28 +116,28 @@
           <div class="proof-strip" aria-label="运行验证快照">
             <div class="proof-strip-title">
               <strong>最近一次验证</strong>
-              <p data-snapshot-date>截至 2026-12-07，4 座公开开源仓库云端双系统 CI 与 GitHub Pages 全绿快照</p>
+              <p data-snapshot-date>截至 2026-12-07，4 座核心开源仓库云端双系统 CI 与在线看板实证快照</p>
             </div>
             <dl data-snapshot-metrics>
               <div>
                 <dd>118</dd>
                 <dt>adbench-zh 单测</dt>
-                <span class="proof-note">main dd7d93f · CI #47760543017 · L1 误杀 -92.9%</span>
+                <span class="proof-note">L1 事实误杀 -92.9% · 在线评测看板</span>
               </div>
               <div>
                 <dd>127</dd>
                 <dt>ego-win 单测</dt>
-                <span class="proof-note">main c9eebc2 · CI #47760542611 · 16/16 真浏览器</span>
+                <span class="proof-note">16/16 真无头 Chromium · 上游 SDK 零改动</span>
               </div>
               <div>
                 <dd>124</dd>
                 <dt>ASCG 单测</dt>
-                <span class="proof-note">main 85aa837 · CI #47760542975 · mypy --strict 0 错</span>
+                <span class="proof-note">Python AST 污点 · mypy 0 错</span>
               </div>
               <div>
                 <dd>62 / 101</dd>
                 <dt>GeoShield OSS / Pro 单测</dt>
-                <span class="proof-note">OSS a011d2c · CI #47760543350 · 19/19 共享核一致</span>
+                <span class="proof-note">19/19 共享核一致 · Pro v2.1.0 已上线</span>
               </div>
             </dl>
           </div>
@@ -159,7 +159,7 @@
             <div class="featured-case-body">
               <article class="featured-copy">
                 <h3>先校准评测尺子、透明披露批次与 Token 归因，再核算商业文案的千篇有效成本。</h3>
-                <p>基于 30 条跨行业跨渠道商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 盲测；二轮红队加固（dd7d93f，云端 CI #47760543017 / Pages #47760542912 全绿）补齐单位绑定派生算术、Emoji 规避归一化、防空覆盖守卫与看板顶部数据口径披露栏。</p>
+                <p>围绕 30 条对抗商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对异构双裁判位置互换与 19/50 题双盲评审，二轮加固后 L1 事实误杀降幅 92.9%（14→1），并在看板顶部数据口径披露栏透明交代历史批次与成本归因。</p>
                 <div class="case-decisions">
                   <article>
                     <strong>真实问题</strong>
@@ -200,7 +200,7 @@
       <section class="work-section section-shell" aria-labelledby="register-heading">
         <div class="register-head">
           <h3 id="register-heading">全部工程与运营项目档案</h3>
-          <p>经两轮红队黑盒复验后精简保留 5 个核心项目：除上方主推代表案例外，其余 4 项按 2×2 档案格列于下方，点击任意卡片查看完整证据与边界。</p>
+          <p>精选 5 个核心实证项目，除上方主推代表案例外，其余 4 项按 2×2 档案格列于下方，点击任意卡片查看源码、测试与边界说明。</p>
         </div>
         <div class="project-register" data-project-register aria-live="polite">
           <article class="project-row" data-project-row="ego-win">
@@ -339,7 +339,7 @@
       <section class="capability-section section-shell" aria-labelledby="capability-title">
         <header class="section-heading">
           <h2 id="capability-title"><span class="clause-keep">能力不写在标签里，</span><span class="clause-keep">而是落在项目里</span></h2>
-          <p>能力矩阵只标记在保留的 5 个项目中经源码与两轮黑盒复验支撑的项，不将已淘汰原型充作能力背书。</p>
+          <p>能力矩阵只标记当前 5 个项目中经源码与自动化回归支撑的能力项。</p>
         </header>
         <div class="capability-matrix" data-capability-matrix></div>
         <p class="matrix-hint">左右滑动表格查看完整 5 个核心项目对照映射。</p>
@@ -354,29 +354,29 @@
           <div class="evidence-ledger" data-evidence-ledger>
             <article class="ledger-column">
               <h3>已经验证</h3>
-              <p>可以在面试中核查源码、复跑测试与对照二轮黑盒反例的 4 座开源仓库。</p>
+              <p>可以在面试中核查源码、复跑测试与对照云端 CI 的 4 座核心开源仓库。</p>
               <ul>
-                <li>adbench-zh（main dd7d93f · CI #47760543017 / Pages #47760542912）：118/118 Vitest、tsc 0 错、52 文件 0 泄漏、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
+                <li>adbench-zh（main dd7d93f · CI #47760543017 / Pages #47760542912）：118/118 Vitest、tsc 0 错、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
                 <li>ego-win（main c9eebc2 · CI #47760542611）：127/127 单测、16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动通过、SDK 零改动。</li>
-                <li>ASCG（main 85aa837 · CI #47760542975 &amp; agent-asset-security #47760542938）：124/124 pytest、ruff + mypy --strict 0 错、51 文件 0 泄漏、自扫 CRITICAL 退出 0。</li>
-                <li>GeoShield（OSS a011d2c · CI #47760543350 / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核 SHA-256 一致。</li>
+                <li>ASCG（main 85aa837 · CI #47760542975 &amp; agent-asset-security #47760542938）：124/124 pytest、ruff + mypy --strict 0 错、自扫 CRITICAL 退出 0。</li>
+                <li>GeoShield（OSS a011d2c · CI #47760543350 / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核一致、Pro v2.1.0 已在 Agensi 上线。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>正在持续完善</h3>
-              <p>4 座开源仓库二阶段修复已全部通过云端双系统 CI，以下版本上架与二期采样按计划推进。</p>
+              <p>4 座核心开源仓库 2026-12-07 均通过云端双系统 CI，以下数据深度与评测语料按计划推进。</p>
               <ul>
                 <li>adbench-zh：在干净直连 API 上重跑 v2-fair 公平提示词，并补完剩余 31 题双盲标注测出 Self-κ。</li>
-                <li>GeoShield Pro：将已打包的 v2.1 zip（194,460 B）上传替换 Agensi 线上 v2.0。</li>
+                <li>GeoShield：Pro v2.1.0 已在 Agensi 审核上线，继续扩充外部独立双盲软广测试语料。</li>
                 <li>ego-win / ASCG：持续补强多层嵌套 OOPIF 扁平化、JS/TS AST 与跨文件 import 摘要。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>公开边界</h3>
-              <p>只展示经得起复核的实测证据，已清退 7 项不合格或耦合项目，不暴露账号、密钥或个人数据。</p>
+              <p>页面、在线看板与简历 PDF 保持统一口径，每项结论均注明可复核入口与限制条件。</p>
               <ul>
-                <li>2026-12-07 累计清退 7 项实验原型与本地耦合脚本，清退原因均记录于证据登记表，不再充作能力背书。</li>
-                <li>1 个本地未开源项目（XHS 内容引擎，235/235 单测）明确标注 6 篇早期试点样本边界，不做增长宣称。</li>
+                <li>1 个本地未开源试点项目（XHS 内容引擎，235/235 单测）如实标注 6 篇小样本与模拟 DOM 边界，不做增长宣称。</li>
+                <li>所有公开文件经自动化隐私门禁扫描，不暴露个人账号、密钥或本地环境信息。</li>
               </ul>
             </article>
           </div>
@@ -387,7 +387,7 @@
         <div class="closing-grid">
           <div>
             <h2 id="closing-title">代码、测试与已知边界均可直接复核</h2>
-            <p class="closing-lede">保留的 5 个项目（4 座公开开源仓库 + 1 个本地合规试点工具链）均完成两轮黑盒反例复验与收敛。面试时可直接查阅源码、测试日志、adbench-zh 实时快照数据，以及逐项写明的样本与规则边界。</p>
+            <p class="closing-lede">精选 5 个核心项目（4 座核心开源仓库与 1 个本地合规试点工具链）均完成黑盒反例回归验证。面试时可直接查阅源码、测试日志、adbench-zh 在线看板与各项边界说明。</p>
           </div>
           <div class="closing-panel">
             <div class="closing-actions">

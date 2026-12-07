@@ -86,7 +86,7 @@
       decision: "OSS 62/62 + Pro 101/101 全绿",
       limit: "36/56 AST 边界 · 19/19 共享核 SHA-256 一致",
       outcome: "纯本地模式定位为第一道粗筛过滤器，深度暗广配合可选 LLM 语义审计",
-      reason: "正常技术对比、良性 remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 当前在线版本为 v2.0，经 101/101 复验的 v2.1 zip（194,460 B）已打包待上传替换 Agensi 线上 v2.0。",
+      reason: "正常技术对比、良性 remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 线上已审核上线 v2.1.0（$4.99，当前尚无外部调用量）。",
       caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · CI #47760543350 · 62/62 & Pro 101/101）",
       projectSlug: "geo-shield",
       openLabel: "查看 GeoShield 完整案例"
@@ -262,21 +262,21 @@
     elements.evidenceLedger.innerHTML = `
       <article class="ledger-column">
         <h3>已经验证</h3>
-        <p>可在面试中核查源码、复跑全量测试与对照二轮黑盒反例的 ${verified.length} 座公开开源仓库。</p>
+        <p>可在面试中核查源码、复跑全量测试与对照云端 CI 的 ${verified.length} 座核心开源仓库。</p>
         <ul>${verified.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.status)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
         <h3>正在持续完善</h3>
-        <p>4 座公开开源仓库 2026-12-07 二阶段修复均已通过云端双系统 CI，版本上架与二期采样按计划推进。</p>
+        <p>4 座核心开源仓库 2026-12-07 均通过云端双系统 CI，以下数据深度与语料按计划推进。</p>
         <ul>${data.projects.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.next)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
         <h3>公开边界</h3>
-        <p>只展示经得起复核的实测证据，不保留凑数原型，不暴露账号、密钥或个人原始数据。</p>
+        <p>页面、在线看板与简历 PDF 保持统一口径，不暴露账号、密钥或个人原始数据。</p>
         <ul>
-          <li>2026-12-07 累计清退 7 项实验原型与本地耦合脚本，清退明细记于证据登记表，不再作为能力背书</li>
-          <li>4 座开源仓库二阶段修复均已通过云端双系统 CI 全绿（#47760543017 / #47760542912、#47760542611、#47760542975 / #47760542938、#47760543350）</li>
-          <li>${active.length} 个本地未开源试点项目（XHS 内容引擎）明确标注 6 篇小样本与模拟 DOM 边界，不做增长宣称</li>
+          <li>4 座核心开源仓库均附 2026-12-07 云端双系统 CI 记录（#47760543017 / #47760542912、#47760542611、#47760542975 / #47760542938、#47760543350）</li>
+          <li>${active.length} 个本地未开源试点项目（XHS 内容引擎）如实标注 6 篇小样本与模拟 DOM 边界，不做增长宣称</li>
+          <li>完整逐项验证口径与历史审计记录归档于仓库内证据登记表（docs/EVIDENCE_REGISTER.md）</li>
         </ul>
       </article>
     `;

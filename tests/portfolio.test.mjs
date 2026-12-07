@@ -52,7 +52,7 @@ test("page has semantic navigation, accessible dialogs, and 4-repo Adversarial B
   assert.match(html, /代码、测试与已知边界均可直接复核/);
 });
 
-test("zero stale strings or retired Provider Guard references in public UI and resume HTML", () => {
+test("zero stale strings, self-sabotaging pruning pitch, or retired Provider Guard references in public UI and resume HTML", () => {
   for (const [label, content] of [
     ["index.html", html],
     ["app.js", app],
@@ -63,6 +63,10 @@ test("zero stale strings or retired Provider Guard references in public UI and r
     assert.ok(!content.includes("欢迎直接扔一段刁钻样本现场测"), `${label} must not contain arrogant closing heading`);
     assert.ok(!content.includes("Provider Guard"), `${label} must not reference retired Provider Guard`);
     assert.ok(!content.includes("agentgate"), `${label} must not reference retired agentgate`);
+    assert.ok(!content.includes("清退 7 项"), `${label} must not lead public copy with self-sabotaging 清退 7 项 pitch`);
+    assert.ok(!content.includes("淘汰 7 项"), `${label} must not lead public copy with self-sabotaging 淘汰 7 项 pitch`);
+    assert.ok(!content.includes("Agensi 线上 v2.0"), `${label} must reflect live Agensi Pro v2.1.0 instead of stale v2.0`);
+    assert.ok(!content.includes("待上传替换"), `${label} must not contain stale 待上传替换 after Agensi v2.1.0 launch`);
   }
 });
 
@@ -71,11 +75,14 @@ test("motion is optional and small screens have a dedicated layout", () => {
   assert.match(css, /@media \(max-width: 760px\)/);
 });
 
-test("hero proof strip reports the 4 verifiable open-source repo test counts", () => {
+test("hero proof strip reports the 4 verifiable open-source repo test counts without raw CI log noise", () => {
   assert.deepEqual(
     data.snapshot.metrics.map((item) => item.value),
     ["118", "127", "124", "62 / 101"]
   );
+  for (const metric of data.snapshot.metrics) {
+    assert.ok(!metric.note.includes("CI #"), `hero proof strip note for ${metric.label} should keep raw CI Run IDs in audit layer`);
+  }
 });
 
 test("adbench-zh case and embedded snapshot match dd7d93f metrics and honest boundaries", () => {
@@ -151,7 +158,7 @@ test("ego-win, ASCG, GeoShield, and XHS cases carry 2026-12-07 Wave-1 SHAs, test
   assert.match(JSON.stringify(geo), /6162ce0/);
   assert.match(JSON.stringify(geo), /62\/62/);
   assert.match(JSON.stringify(geo), /101\/101/);
-  assert.match(JSON.stringify(geo), /194,460/);
+  assert.match(JSON.stringify(geo), /v2\.1\.0/);
 
   assert.equal(xhs.demoUrl, "");
   assert.match(JSON.stringify(xhs), /3f44883/);
