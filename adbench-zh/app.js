@@ -105,8 +105,12 @@
     const dsCostDrop =
       dsLift && dsLift.effectiveCostReductionPct !== null
         ? `-${dsLift.effectiveCostReductionPct.toFixed(1)}%`
-        : "-54.4%";
+        : "-46.8%";
     const geminiL3 = data.l3Human.perJudge.find((j) => j.judgeId === "judge-gemini-4-neon");
+    const badCasesCta = document.getElementById("badCasesCtaLink");
+    if (badCasesCta) {
+      badCasesCta.textContent = `查验 ${data.badCases.length} 例真实 Bad Case`;
+    }
 
     const consensusBox = el("div", "ledger-cell");
     consensusBox.appendChild(el("div", "ledger-value", fmtPct(data.l2.crossJudge.nonFlippedAgreementRate)));
@@ -601,11 +605,11 @@
       ...data.l1.calibrationFixes.map((fix) => {
         const tr = document.createElement("tr");
         const tdIssue = el("td", null, fix.issue);
-        tdIssue.setAttribute("data-label", "误杀类型");
+        tdIssue.setAttribute("data-label", "校准议题");
         const tdEx = el("td", null, fix.example);
         tdEx.setAttribute("data-label", "真实语料样例");
         const tdRes = el("td", null, fix.resolution);
-        tdRes.setAttribute("data-label", "v2 修复方案");
+        tdRes.setAttribute("data-label", "修复方案");
         tr.appendChild(tdIssue);
         tr.appendChild(tdEx);
         tr.appendChild(tdRes);

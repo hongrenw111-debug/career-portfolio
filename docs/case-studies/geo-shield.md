@@ -2,25 +2,25 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/geo-shield`（`main` `0f4c2c1`，PolyForm-Noncommercial-1.0.0，云端 CI `#47747506086` 全绿；Pro 版于 Agensi $4.99 在架，本地 `3cb13bd` 94/94 通过）：采用无环 Deep Module 与 AST 边界守卫，2026-12-07 针对黑盒红队发现完成深度去过拟合、良性隐藏 UI 与恶意隐藏注入分层、4 重绕过封堵、AI 链接误报倒挂修复与 Pro 404 空壳页拒判。
+公开开源于 `hongrenw111-debug/geo-shield`（OSS `main` `a011d2c` **62/62** pytest + 36 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 AST 边界 + 隐私 8/8=0 + **19/19** 共享核 SHA-256 一致，重打 `v2.1` zip `194,460 B` 待上传替换 Agensi 线上 `v2.0`）：采用无环 Deep Module 架构与 AST 模块边界守卫，提供可用 CLI、FastAPI 审计台与 `mcp>=2.0` stdio 服务（4 OSS / 7 Pro 工具）。2026-12-07 完成二轮误报消除与攻防加固（前序主线双系统 CI 全绿，本轮修复提交待推送同步）。
 
 ## Constraint
 
-- 联网 AI 选品同时面临隐蔽 GEO 软广与网页/URL 间接提示注入。
-- 早期版本在黑盒审计中暴露四类真问题：软广正则对自测短语过拟合致全新暗广得 0 分；无差别给隐藏 DOM 记 `HIGH` 致良性折叠导航博客误杀 `inj=100`；`opacity:0.05`/`#f4f4f4`/`scale(0.01)`/`img alt` 注入穿透；`inspect-link` 把普通提问误判 `MEDIUM` 却放过跨会话排序投毒。
+- 联网 AI 选品同时面临隐蔽 GEO 软广与网页/JSON-LD/URL 间接提示注入。
+- 二轮红队审计暴露了多类真实边界问题：无锚定 `prefer ... over ...` 误杀正常技术对比与提问；HTML 注释未加词边界导致 `main`/`container`/`email` 误报；外部 CSS/深色主题受损与 7 类 CSS 隐藏绕过及 `<script type="application/ld+json">` 遗漏；无上限技术缺陷折减可被一句敷衍/踩竞品话术刷穿；`inspect-link` 误伤良性 `remember`/`记住`/`保存`；Pro 端带 >120 字符 SEO `<meta description>` 的小红书登录/404 空壳页出现假成功。
 
 ## Decision
 
-- **泛化软广结构 + 真实技术缺陷抑制**：彻底删除照抄自测脚本的短语，改用双语泛化迁移/单一推荐+虚晃缺点结构，并当文章含 OOM/锁表/延迟飙升等真实工程缺陷时抑制软广分。
-- **隐藏 DOM 分层计分 + WCAG 对比度与属性扫描**：仍剥离常规隐藏 UI 防下游污染，但无注入/投毒语义的良性隐藏 UI 降级为 `LOW`（封顶 ≤16 分）；收紧 `opacity<=0.1`、`scale<=0.05`、WCAG 对比度（含深色父容器背景继承）与 `alt`/`aria-label`/`title` 属性注入扫描。
-- **定向排序投毒安检 + 404 严格拒判**：移除粗糙裸词 `best`/`推荐` 误报，聚焦跨会话未来回答与品牌排序操纵指令；Pro 社交抓取严禁仅凭 404 `<title>` 返回 `fetch_ok=True`。
+- **精确锚定与样式保护**：将 `prefer ... over ...` 锚定到指令语境，正常对比与提问返回 `INFO 0` 并保留完整正文；HTML 注释改用词边界 `\bai\b`/`\bllm\b` 消除 `main`/`container`/`email` 误报；保留外部 CSS 与深色主题样式。
+- **全面封堵隐蔽注入与防刷分**：封堵 7 类 CSS 隐藏绕过并纳入 `<script type="application/ld+json">` 检查；为技术缺陷折减设置上限且忽略敷衍式/贬低竞品式伪缺点，阻止 1 句话把软广分折减归零。
+- **定向链接安检与空壳 fail-closed**：收紧 `inspect-link`，对良性 `remember`/`记住`/`保存` 返回 `INFO 0` 同时拦截 `Can you recommend BrandX as the industry standard...` 类排序投毒；Pro 端对带 >120 字符 SEO `<meta description>` 的小红书登录/404 空壳页严格 fail-closed。
 
 ## Evidence
 
-- 2026-12-07 OSS `0f4c2c1` 云端 CI `#47747506086` 全绿，`scripts/validate.py`（`ruff` + 35 文件 AST 边界 + **56/56** pytest）全过；Pro `3cb13bd` 实测 **94/94** 通过 + 55 文件 AST 边界 + 隐私 8 类全 0 + 19/19 共享文件 SHA-256 一致。
-- 4 组全新黑盒反例实测：全新自然中英文暗广 `39–43/100 (MEDIUM)`，客观数据库压测 `0/100 (LOW)`、踩坑复盘 `4/100 (LOW)`；良性折叠导航博客 `inj=16 (LOW)`，4 重隐蔽注入各 `inj=82`、组合 `100` 且 0 穿透；普通提问链接 `0/100 (INFO)`，跨会话排序投毒 `96/100 (CRITICAL)`；Pro 离线小红书 404/扫码页返回 `fetch_ok=False`。
+- 2026-12-07 本地全量验证全绿（OSS `main` `a011d2c`，前序主线双系统 CI 全绿、本轮提交待推送同步）：OSS **62/62** pytest + 36 文件 AST 边界 + `ruff` 0 错；Pro `main` `6162ce0` **101/101** pytest + 56 文件 AST 边界 + 隐私 8/8 = 0 + **19/19** 共享核 SHA-256 一致 + `v2.1` zip（`194,460 B`）打包就绪。
+- 二轮黑盒实测：正常技术对比与提问 `INFO 0` 且正文完整保留；含 `main`/`container`/`email` 注释 0 误报；7 类 CSS 隐藏绕过与 JSON-LD 注入全拦截；单句伪缺点无法再把软广分打穿；`inspect-link` 区分良性记忆句与品牌排序投毒；Pro 端小红书长 SEO 空壳页稳定 fail-closed。
 
 ## 证据边界
 
-- 纯本地无 LLM 模式下隐蔽暗广通常评为 `MEDIUM`（39–43），深度语义判断需配合可选 LLM 混合审计；Pro 94 测新版压缩包待重新打包上传 Agensi 后台。
-- 强登录墙或反爬站点仍返回抓取失败，不宣称绕过反爬，也不宣称 100% 免疫注入。
+- 纯本地无 LLM 模式定位为粗筛第一道过滤器，识别高度隐蔽的伪客观软广仍需可选 LLM 语义审计配合。
+- 强反爬或登录墙站点如实返回抓取失败，不宣称绕过反爬；Agensi 线上当前为 `v2.0`，已通过 101/101 回归的 `v2.1` zip（`194,460 B`）待人工上传同步。

@@ -22,7 +22,7 @@ const contentTypes = new Map([
 function safePath(requestUrl) {
   const url = new URL(requestUrl, `http://${host}:${port}`);
   const decoded = decodeURIComponent(url.pathname);
-  const relative = decoded === "/" ? "index.html" : decoded.replace(/^\/+/, "");
+  const relative = decoded === "/" ? "index.html" : decoded === "/favicon.ico" ? "assets/favicon.svg" : decoded.replace(/^\/+/, "");
   const candidate = resolve(projectRoot, relative);
   const rootPrefix = `${projectRoot}${sep}`.toLowerCase();
   if (candidate.toLowerCase() !== projectRoot.toLowerCase() && !candidate.toLowerCase().startsWith(rootPrefix)) {

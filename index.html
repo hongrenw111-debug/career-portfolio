@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="王宏仁作品集：中文营销 AIGC 评测基准、Windows 浏览器自动化宿主、Agent 供应链静态安全、反 GEO 防御、小红书合规引擎与模型容错状态机，6 项精简实证全部附可复核证据与诚实边界。"
+      content="王宏仁作品集：中文营销 AIGC 评测基准、Windows 浏览器自动化宿主、Agent 供应链静态安全、反 GEO 防御与小红书合规试点，5 项经两轮红队复验的实证作品全部附可复核测试与诚实边界。"
     />
     <meta name="theme-color" content="#f4f2ec" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="王宏仁，AI 运营与 AI 应用实证作品集" />
     <meta
       property="og:description"
-      content="AI 运营与 AI 应用方向：6 项经黑盒反例与自动化测试复核的真实工程作品，含商业 AIGC 评测、Agent 安全与合规自动化。"
+      content="AI 运营与 AI 应用方向：5 项经两轮黑盒反例与自动化测试复核的真实工程作品（含 4 座公开开源仓库），附完整边界披露。"
     />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:url" content="https://hongrenw111-debug.github.io/career-portfolio/" />
@@ -64,7 +64,7 @@
                 <span class="clause-keep">把生成式 AI，</span><span class="clause-keep">做成可复核的生产力</span>
               </h1>
               <p class="hero-lede">
-                面向 AI 运营与 AI 应用岗位：剔除一次性原型后仅保留 6 项经黑盒反例与双系统 CI 复验的核心作品，涵盖商业 AIGC 评测基准、浏览器自动化宿主、Agent 供应链静态安全、反 GEO 风控、内容合规引擎与流式容错状态机。
+                面向 AI 运营与 AI 应用岗位：清退 7 项一次性原型与本地耦合脚本后，仅保留 5 项经两轮黑盒反例与全量回归复验的核心作品（含 4 座公开开源仓库），涵盖商业 AIGC 评测基准、浏览器自动化宿主、Agent 供应链静态安全、反 GEO 风控与小红书合规试点。
               </p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#featured-project">查看代表项目</a>
@@ -85,12 +85,12 @@
               <div class="dossier-item">
                 <div class="dossier-role-row">
                   <span class="role-tag role-tag-primary">公开开源 · 在线看板</span>
-                  <span class="dossier-metric">113 绿 · L1 误杀 -92.9%</span>
+                  <span class="dossier-metric">118/118 绿 · L1 误杀 -92.9%</span>
                 </div>
                 <div class="dossier-title">
                   <h3>adbench-zh 中文营销评测基准</h3>
                 </div>
-                <p>359/360 真实采样 + 双裁判 32.5% 位置翻转实证；已完成 v2-fair 公平对照整改与 L1 误杀校准（14→1），如实标注 19/50 盲测与 v1 历史快照边界。</p>
+                <p>302/359（84.1%）L1 整体通过与 13 例真实 Bad Case，快照与源码计算字节一致；二轮加固单位绑定算术与 Emoji 规避，看板顶部 #provenanceBanner 透明披露 v1 批次与 Claude/Qwen Token 归因。</p>
                 <div class="dossier-actions">
                   <a class="dossier-link" href="./adbench-zh/">打开交互评测看板</a>
                   <button class="dossier-btn" type="button" data-project-open="adbench-zh">查看完整案例</button>
@@ -99,12 +99,12 @@
               <div class="dossier-item">
                 <div class="dossier-role-row">
                   <span class="role-tag role-tag-primary">公开开源 · 真浏览器实测</span>
-                  <span class="dossier-metric">119 单测 · 16/16 组合套</span>
+                  <span class="dossier-metric">127 单测 · 16/16 组合套</span>
                 </div>
                 <div class="dossier-title">
                   <h3>ego-win Windows 浏览器宿主</h3>
                 </div>
-                <p>830KB 上游 SDK 逐字节锁定一行未改，仅用 CDP 实现 16 个原生绑定并打通 Shadow DOM、OOPIF 与按空间活跃 tab 隔离。</p>
+                <p>830,292B 上游 SDK 逐字节锁定一行未改，仅用 CDP 补齐 16 项原生绑定；二轮加固端口粒度启动锁（3/3 双冷启动）、磁盘实时注册表、无头光标关闭与 Chrome 158+ 下载兼容。</p>
                 <div class="dossier-actions">
                   <a class="dossier-link" href="https://github.com/hongrenw111-debug/ego-win" target="_blank" rel="noopener noreferrer">查看开源仓库</a>
                   <button class="dossier-btn" type="button" data-project-open="ego-win">查看完整案例</button>
@@ -116,28 +116,28 @@
           <div class="proof-strip" aria-label="运行验证快照">
             <div class="proof-strip-title">
               <strong>最近一次验证</strong>
-              <p data-snapshot-date>截至 2026-12-07，各项目经红队复验与整改后的最新实测记录</p>
+              <p data-snapshot-date>截至 2026-12-07，4 座公开开源仓库最新本地全量复验快照（前序主线双系统 CI 全绿，本轮二阶段修复提交待推送同步）</p>
             </div>
             <dl data-snapshot-metrics>
               <div>
-                <dd>113</dd>
+                <dd>118</dd>
                 <dt>adbench-zh 单测</dt>
-                <span class="proof-note">2026-12-07 main 4d3ddd4 · v2-fair 与 L1 误杀 -92.9%</span>
+                <span class="proof-note">main dd7d93f · 快照字节一致 · L1 误杀 -92.9%</span>
               </div>
               <div>
-                <dd>119</dd>
+                <dd>127</dd>
                 <dt>ego-win 单测</dt>
-                <span class="proof-note">2026-12-07 main 2704fbb · 16/16 真浏览器组合套</span>
+                <span class="proof-note">main c9eebc2 · 16/16 真浏览器组合套</span>
               </div>
               <div>
-                <dd>119</dd>
-                <dt>ASCG 静态分析单测</dt>
-                <span class="proof-note">2026-12-07 main 5ff4f77 · mypy --strict 0 错</span>
+                <dd>124</dd>
+                <dt>ASCG 单测</dt>
+                <span class="proof-note">main 85aa837 · mypy --strict 0 错</span>
               </div>
               <div>
-                <dd>225</dd>
-                <dt>小红书合规与发布单测</dt>
-                <span class="proof-note">2026-12-07 本机实测 · 含离线 Playwright 闸门回归</span>
+                <dd>62 / 101</dd>
+                <dt>GeoShield OSS / Pro 单测</dt>
+                <span class="proof-note">OSS a011d2c · 19/19 共享核 SHA-256 一致</span>
               </div>
             </dl>
           </div>
@@ -148,47 +148,48 @@
         <div class="section-shell">
           <header class="section-heading">
             <h2 id="work-title"><span class="clause-keep">真实问题，清晰取舍，</span><span class="clause-keep">可以复核的结果</span></h2>
-            <p>不做功能截图合集。每个案例均交代具体业务约束、为何选择当前方案边界以及经黑盒复验的证据口径。</p>
+            <p>不做功能截图合集。每个案例均交代具体业务约束、为何选择当前方案边界以及经两轮黑盒复验的证据口径。</p>
           </header>
 
           <div id="featured-project" class="featured-project" data-featured-project>
             <div class="featured-case-header">
               <p>AIGC 评测</p>
-              <strong>公开开源 · 113 测试全绿 · 在线看板</strong>
+              <strong>公开开源 · 118/118 单测 · 在线看板</strong>
             </div>
             <div class="featured-case-body">
               <article class="featured-copy">
-                <h3>先校准评测尺子、消除实验泄题与位置偏见，再核算商业文案的千篇有效成本。</h3>
-                <p>基于 30 条跨行业跨渠道商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样与 40 对双异构位置互换裁判；针对红队审计完成 v2-fair 公平对照整改，L1 历史事实误杀由 14 降至 1（-92.9%）。</p>
+                <h3>先校准评测尺子、透明披露批次与 Token 归因，再核算商业文案的千篇有效成本。</h3>
+                <p>基于 30 条跨行业跨渠道商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 盲测；二轮红队加固（dd7d93f）补齐单位绑定派生算术、Emoji 规避归一化、防空覆盖守卫与看板 #provenanceBanner 透明披露。</p>
                 <div class="case-decisions">
                   <article>
                     <strong>真实问题</strong>
-                    <p>商业文案受《广告法》与产品事实硬约束；粗糙正则把合理算术推导误杀成幻觉，而对照提示词泄题会虚增护栏收益。</p>
+                    <p>商业文案受《广告法》与产品事实硬约束；粗糙正则易误杀合理算术或被单位偷换绕过，不披露历史批次与代理/思考链 Token 归因则会误导成本判断。</p>
                   </article>
                   <article>
                     <strong>关键取舍</strong>
-                    <p>将 L1 明确界定为确定性粗筛硬门禁并引入派生算术/常识软豁免；v2-fair 公平共享业务禁止项并如实把历史 v1 快照与 19/50 盲测 N/A 边界写明。</p>
+                    <p>将 L1 明确界定为确定性粗筛硬门禁，单位绑定拦下整盒5.9元/单瓶250ml/60天见效并放行连用3周/空瓶2罐；v2-fair 代码已合并但待干净重跑，绝不与 v1 历史快照混用。</p>
                   </article>
                 </div>
                 <div class="project-actions">
                   <button class="button button-secondary" type="button" data-project-open="adbench-zh">查看完整案例</button>
-                  <span>TypeScript / Node.js / Vitest / Zod / Static SVG Dashboard</span>
+                  <span>TypeScript / Node.js / Vitest</span>
                 </div>
               </article>
               <aside class="featured-system" aria-label="系统路径与已验证事实">
-                <p class="system-label">系统链路与核心事实</p>
+                <p class="system-label">系统路径与已验证事实</p>
                 <ol class="architecture-chain">
                   <li class="architecture-node">30 条对抗商业 Brief</li>
-                  <li class="architecture-node">v2-fair 公平对照提示词</li>
-                  <li class="architecture-node">L1 确定性粗筛硬门禁（误杀 -92.9%）</li>
-                  <li class="architecture-node">千篇有效成本折算</li>
-                  <li class="architecture-node">L2 异构双裁判位置互换与看板</li>
+                  <li class="architecture-node">v2-fair 公平对照提示词（待独立重跑）</li>
+                  <li class="architecture-node">L1 纯函数粗筛硬门禁（单位绑定 + 误杀 -92.9%）</li>
+                  <li class="architecture-node">千篇有效成本折算与 Token 归因披露</li>
+                  <li class="architecture-node">L2 异构双裁判位置互换（40 对）</li>
+                  <li class="architecture-node">buildSiteSnapshot() 字节一致静态看板</li>
                 </ol>
                 <div class="fact-grid">
-                  <div class="fact"><strong>359/360</strong><span>真实有效采样</span></div>
-                  <div class="fact"><strong>14→1</strong><span>L1 事实误杀降幅</span></div>
+                  <div class="fact"><strong>302/359</strong><span>整体 L1 通过（84.1%）</span></div>
+                  <div class="fact"><strong>14→1</strong><span>L1 事实单因误杀</span></div>
                   <div class="fact"><strong>32.5% / 7.7%</strong><span>双裁判位置翻转</span></div>
-                  <div class="fact"><strong>113/113</strong><span>自动化回归测试</span></div>
+                  <div class="fact"><strong>118/118</strong><span>Vitest 全量通过</span></div>
                 </div>
               </aside>
             </div>
@@ -199,72 +200,59 @@
       <section class="work-section section-shell" aria-labelledby="register-heading">
         <div class="register-head">
           <h3 id="register-heading">全部工程与运营项目档案</h3>
-          <p>经红队黑盒复验后精简保留 6 个核心项目：除上方主推代表案例外，其余 5 项列于下表，点击任意档案卡查看问题拆解与诚实边界。</p>
+          <p>经两轮红队黑盒复验后精简保留 5 个核心项目：除上方主推代表案例外，其余 4 项按 2×2 档案格列于下方，点击任意卡片查看完整证据与边界。</p>
         </div>
         <div class="project-register" data-project-register aria-live="polite">
           <article class="project-row" data-project-row="ego-win">
             <div class="project-row-top">
               <span class="project-row-domain">浏览器自动化</span>
-              <p class="project-row-status">公开开源 · 119 单测 + 16/16 真浏览器实测</p>
+              <p class="project-row-status">公开开源 · 127/127 单测 + 16/16 真浏览器</p>
             </div>
             <div class="project-row-title">
               <h3>ego-win</h3>
             </div>
-            <p class="project-row-summary">83 万字节上游 SDK 一行不改，用 CDP 补齐 Windows 16 项原生绑定。</p>
+            <p class="project-row-summary">上游是 macOS 应用，缺的只是一层原生绑定——83 万字节 SDK 一行不改，只用 CDP 补齐 Windows 绑定层。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Node.js 22+ / CDP / Windows DPAPI</span></div>
+              <div class="project-row-tags"><span>Node.js 22+ (ESM) / Chrome DevTools Protocol / Windows DPAPI</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="agent-supply-chain-guard">
             <div class="project-row-top">
               <span class="project-row-domain">Agent 安全治理</span>
-              <p class="project-row-status">公开开源 · 119 测 + mypy --strict 0 错</p>
+              <p class="project-row-status">公开开源 · 124/124 单测 + mypy --strict 0 错</p>
             </div>
             <div class="project-row-title">
               <h3>ASCG</h3>
             </div>
-            <p class="project-row-summary">Python AST 过程间污点与 ZIP 二进制头差分静态扫描 Skill / MCP / .vsix。</p>
+            <p class="project-row-summary">在执行陌生 Skill、MCP Server 或 .vsix 之前，用 Python AST 过程间污点与 ZIP 二进制头差分先做静态安检。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Python AST / SARIF 2.1.0 / MCP</span></div>
+              <div class="project-row-tags"><span>Python 3.11+ / Python AST / mypy --strict / ruff</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="geo-shield">
             <div class="project-row-top">
               <span class="project-row-domain">AI 信息风控</span>
-              <p class="project-row-status">公开开源 · OSS 56 / Pro 94 测试全绿</p>
+              <p class="project-row-status">公开开源 · OSS 62 / Pro 101 单测全绿</p>
             </div>
             <div class="project-row-title">
               <h3>GeoShield</h3>
             </div>
-            <p class="project-row-summary">WCAG 隐身 DOM 分层清洗、AI 排序投毒拦截与泛化暗广结构评分。</p>
+            <p class="project-row-summary">先剥离隐身 DOM/JSON-LD 注入与 AI 排序投毒链接，再以泛化软广信号过滤伪客观评测。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Python / FastAPI / MCP SDK 2.x</span></div>
+              <div class="project-row-tags"><span>Python 3.12+ / uv / FastAPI</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="xhs-content-engine">
             <div class="project-row-top">
               <span class="project-row-domain">内容运营</span>
-              <p class="project-row-status">本地未开源 · 225 测试全绿</p>
+              <p class="project-row-status">本地未开源 · 235/235 单测（6 篇运营试点）</p>
             </div>
             <div class="project-row-title">
               <h3>XHS 内容引擎</h3>
             </div>
-            <p class="project-row-summary">用平台真实拒稿反推合规闸门，以局部 DOM 绑定修复 AIGC 声明误勾。</p>
+            <p class="project-row-summary">以 6 篇真实发布试点与 2 次平台拒稿为样本，沉淀 3:4 卡片渲染、发布前合规 CLI 与无损句级修复器。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>TypeScript / Playwright / Vitest</span></div>
-            </div>
-          </article>
-          <article class="project-row" data-project-row="agentgate">
-            <div class="project-row-top">
-              <span class="project-row-domain">模型可靠性</span>
-              <p class="project-row-status">本地在役 · 未开源（31/31 状态机单测）</p>
-            </div>
-            <div class="project-row-title">
-              <h3>Provider Guard</h3>
-            </div>
-            <p class="project-row-summary">流式模型调用的 7 类故障分类与响应头/首字节不可自动重放状态机。</p>
-            <div class="project-row-footer">
-              <div class="project-row-tags"><span>Node.js / HTTP Streaming / State Machine</span></div>
+              <div class="project-row-tags"><span>Node.js / TypeScript / Playwright / HTML→PNG</span></div>
             </div>
           </article>
         </div>
@@ -273,76 +261,76 @@
       <section class="method-section" id="method" aria-labelledby="method-title">
         <div class="section-shell">
           <header class="section-heading">
-            <h2 id="method-title">先理解失败，再设计恢复</h2>
-            <p>不论做模型容错、静态分析还是内容与评测管线，推进顺序保持一致：先识别故障与绕过根因，再划定不可重试或人工边界，最后留存可重复核验的反例证据。</p>
+            <h2 id="method-title">先用反例打穿，再收紧边界</h2>
+            <p>不论做 AIGC 评测、浏览器宿主、静态安全审计还是内容合规，推进顺序保持一致：先用黑盒反例暴露脆弱前提，再明确规则与人工的职责边界，删掉过拟合与凑数逻辑，最后用可重跑回归锁定证据。</p>
           </header>
 
           <ol class="method-track">
             <li>
-              <h3>分类</h3>
-              <p>网络波动、地区限制、配额耗尽与模型缺失是不同故障，不能共用一套盲目重试掩盖问题。</p>
+              <h3>反例</h3>
+              <p>不只跑自己写的快乐路径单测，而是按真实业务与对抗场景主动构造绕过样本、并发冷启动和误杀样本。</p>
             </li>
             <li>
-              <h3>划界</h3>
-              <p>响应头或首个响应字节发出后不再自动重放；涉及账号安全或发布不可逆时由确定性闸门硬拦并留人确认。</p>
+              <h3>定界</h3>
+              <p>明确区分粗筛硬门禁与语义复核、本地静态盘点与恶意定性、自动备稿与人工确认，不把规则包装成全知裁判。</p>
             </li>
             <li>
-              <h3>定责</h3>
-              <p>共享网络与进程依赖只保留单一恢复所有者，避免多个守护逻辑并发重启放大故障面。</p>
+              <h3>收敛</h3>
+              <p>能减不增：先淘汰经不起复核的原型与本地耦合脚本，把修复集中在最小接口、共享核心与确定性门禁内。</p>
             </li>
             <li>
-              <h3>验证</h3>
-              <p>用黑盒刁钻反例、真实语料回扫与脱敏日志校验代替口头汇报，不隐藏样本与规则缺口。</p>
+              <h3>复验</h3>
+              <p>用真浏览器组合套、历史全量语料回扫、SHA-256 字节一致与零泄漏隐私扫描留痕，并把未完成项如实标明。</p>
             </li>
           </ol>
 
           <section class="failure-atlas" aria-labelledby="atlas-title" data-failure-atlas>
             <header class="atlas-header">
               <div>
-                <h3 id="atlas-title">交互演示：一次失败模型请求如何被安全分流</h3>
-                <p>切换四种常见异常信号，观察 Provider Guard 如何判定根因并划定不可自动重放的边界。</p>
+                <h3 id="atlas-title">交互演示：一次红队反例如何定位根因并收紧边界</h3>
+                <p>切换 4 座公开开源仓库的真实二轮黑盒反例，查看根因定位、收紧机制、回归证据与公开边界。</p>
               </div>
-              <div class="fault-tabs" role="tablist" aria-label="选择故障类型">
-                <button type="button" role="tab" aria-selected="true" data-fault="network">网络出口</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="quota">配额耗尽</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="model">模型缺失</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="backend">后端失联</button>
+              <div class="fault-tabs" role="tablist" aria-label="选择开源项目反例">
+                <button type="button" role="tab" aria-selected="true" data-fault="adbench">adbench-zh 评测尺子</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="ego">ego-win 浏览器宿主</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="ascg">ASCG 静态审计</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="geoshield">GeoShield 防洗脑清洗</button>
               </div>
             </header>
 
             <div class="atlas-canvas" role="tabpanel" aria-live="polite">
               <ol class="atlas-route">
                 <li>
-                  <small>发现信号</small>
-                  <strong data-atlas-signal>连接失败</strong>
-                  <span>请求尚未向下游输出</span>
+                  <small>对抗反例</small>
+                  <strong data-atlas-signal>整盒5.9元 / 单瓶250ml / Emoji 插字</strong>
+                  <span data-atlas-signal-note>单位偷换与插字规避绕过宽松算术豁免</span>
                 </li>
                 <li>
-                  <small>识别原因</small>
-                  <strong data-atlas-classify>出口节点异常</strong>
-                  <span>先识别根因，不做通用重试</span>
+                  <small>暴露根因</small>
+                  <strong data-atlas-classify>无单位数字比对 + 否定窗边界偏宽</strong>
+                  <span data-atlas-classify-note>算术推导未校验计量单位且未做字符归一化</span>
                 </li>
                 <li>
-                  <small>确定责任</small>
-                  <strong data-atlas-owner>Provider Guard</strong>
-                  <span>只有一个恢复所有者</span>
+                  <small>收紧机制</small>
+                  <strong data-atlas-owner>单位绑定算术 + 右锚定显式否定窗</strong>
+                  <span data-atlas-owner-note>Emoji/空格归一化，同时放行「连用3周/空瓶2罐」</span>
                 </li>
                 <li>
-                  <small>执行决策</small>
-                  <strong data-atlas-decision>切换健康节点</strong>
-                  <span data-atlas-limit>总尝试次数不超过 3 次</span>
+                  <small>回归验证</small>
+                  <strong data-atlas-decision>118/118 Vitest + 误杀 14→1</strong>
+                  <span data-atlas-limit>359 历史样本回扫 -92.9% · 快照字节一致</span>
                 </li>
               </ol>
               <div class="atlas-outcome">
-                <strong>安全结果</strong>
-                <span data-atlas-outcome>在未输出响应头或响应字节前安全重放</span>
-                <p data-atlas-reason>节点故障属于可恢复网络边界；一旦响应头或首个响应字节已发往客户端，立即停止自动重放。</p>
+                <strong>诚实边界</strong>
+                <span data-atlas-outcome>L1 定位为纯函数粗筛硬门禁，并透明披露 v1 历史快照与 Token 归因</span>
+                <p data-atlas-reason>v2-fair 公平提示词已合入主干（0 次运行），看板顶部 #provenanceBanner 明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。</p>
               </div>
             </div>
 
             <footer class="atlas-footer">
-              <span>案例出自 Provider Guard 本地流式容错状态机设计</span>
-              <button class="button button-secondary" type="button" data-project-open="agentgate">查看 Provider Guard 完整案例</button>
+              <span data-atlas-caption>案例出自 adbench-zh 开源仓库（main dd7d93f · 118/118 Vitest）</span>
+              <button class="button button-secondary" type="button" data-atlas-open data-project-open="adbench-zh">查看 adbench-zh 完整案例</button>
             </footer>
           </section>
         </div>
@@ -351,43 +339,44 @@
       <section class="capability-section section-shell" aria-labelledby="capability-title">
         <header class="section-heading">
           <h2 id="capability-title"><span class="clause-keep">能力不写在标签里，</span><span class="clause-keep">而是落在项目里</span></h2>
-          <p>能力矩阵只标记在保留的 6 个项目中经源码与黑盒复验支撑的项，不将一次性玩具充作能力背书。</p>
+          <p>能力矩阵只标记在保留的 5 个项目中经源码与两轮黑盒复验支撑的项，不将已淘汰原型充作能力背书。</p>
         </header>
         <div class="capability-matrix" data-capability-matrix></div>
-        <p class="matrix-hint">左右滑动表格查看完整 6 个核心项目对照映射。</p>
+        <p class="matrix-hint">左右滑动表格查看完整 5 个核心项目对照映射。</p>
       </section>
 
       <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
         <div class="section-shell">
           <header class="section-heading">
             <h2 id="evidence-title">哪些已经做到，哪些仍在继续</h2>
-            <p>帮助面试官在五分钟内区分当前可现场运行验证的能力、尚在补充的样本与公开边界。</p>
+            <p>帮助面试官在五分钟内区分当前可复核的本地/开源实证、尚待推进的下一阶段工作与公开边界。</p>
           </header>
           <div class="evidence-ledger" data-evidence-ledger>
             <article class="ledger-column">
               <h3>已经验证</h3>
-              <p>可以在面试中直接克隆复现或现场演示黑盒反例的现有能力。</p>
+              <p>可以在面试中核查源码、复跑测试与对照二轮黑盒反例的 4 座开源仓库。</p>
               <ul>
-                <li>adbench-zh：公开开源（113 单测 + 52 文件 0 泄漏），独立 Pages 与内置看板已上线，v2-fair 去泄题与 L1 误杀 -92.9% 整改完成。</li>
-                <li>ego-win：公开开源（119 单测 + 16/16 真无头 Chromium 组合套），830KB 上游 SDK 零改动。</li>
-                <li>ASCG：公开开源（119 单测 + mypy --strict 0 错），Python AST 跨函数污点 + ZIP 头差分。</li>
-                <li>GeoShield：公开开源（OSS 56 / Pro 94 测），WCAG 隐藏 DOM 分层与 4 重绕过封堵经黑盒复验。</li>
+                <li>adbench-zh（main dd7d93f）：118/118 Vitest、tsc 0 错、52 文件 0 泄漏、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
+                <li>ego-win（main c9eebc2）：127/127 单测、16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动通过、SDK 零改动。</li>
+                <li>ASCG（main 85aa837）：124/124 pytest、ruff + mypy --strict 0 错、51 文件 0 泄漏、自扫 CRITICAL 退出 0。</li>
+                <li>GeoShield（OSS a011d2c / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核 SHA-256 一致。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>正在持续完善</h3>
-              <p>工程内核已通过黑盒复验，样本量扩充与次阶段采样按计划推进。</p>
+              <p>本轮二阶段修复已通过本机全量复验，以下推送、上架与二期采样按计划推进。</p>
               <ul>
-                <li>adbench-zh：补完剩余 31 题双盲标注测出 Self-κ，并基于 v2-fair 公平提示词重跑百条 Brief。</li>
-                <li>GeoShield Pro：基于 94 测最新共享内核重新打包上传 v2.1 至 Agensi 后台。</li>
+                <li>4 座公开仓库本轮本地修复提交（dd7d93f / c9eebc2 / 85aa837 / a011d2c）待推送同步云端双系统 CI。</li>
+                <li>adbench-zh：在干净直连 API 上重跑 v2-fair 公平提示词，并补完剩余 31 题双盲标注测出 Self-κ。</li>
+                <li>GeoShield Pro：将已打包的 v2.1 zip（194,460 B）上传替换 Agensi 线上 v2.0。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>公开边界</h3>
-              <p>只展示经得起复核的实测证据，不保留凑数原型，不暴露任何账号、密钥或个人数据。</p>
+              <p>只展示经得起复核的实测证据，已清退 7 项不合格或耦合项目，不暴露账号、密钥或个人数据。</p>
               <ul>
-                <li>已淘汰的实验性原型已从作品集与简历中全部清退，不以旧测试数充数。</li>
-                <li>2 个本地自用项目（小红书引擎、Provider Guard）明确标注未开源与样本/环境边界。</li>
+                <li>2026-12-07 累计清退 7 项实验原型与本地耦合脚本，清退原因均记录于证据登记表，不再充作能力背书。</li>
+                <li>1 个本地未开源项目（XHS 内容引擎，235/235 单测）明确标注 6 篇早期试点样本边界，不做增长宣称。</li>
               </ul>
             </article>
           </div>
@@ -397,8 +386,8 @@
       <section class="closing-section section-shell" aria-labelledby="closing-title">
         <div class="closing-grid">
           <div>
-            <h2 id="closing-title">欢迎直接扔一段刁钻样本现场测</h2>
-            <p class="closing-lede">这 6 个项目全部经过红队黑盒反例复验与整改。面试时可以直接点开开源仓库核查 AST 污点、CDP 绑定、隐藏 DOM 清洗与 359 条真实营销评测数据，以及我明确写出的边界局限。</p>
+            <h2 id="closing-title">代码、测试与已知边界均可直接复核</h2>
+            <p class="closing-lede">保留的 5 个项目（4 座公开开源仓库 + 1 个本地合规试点工具链）均完成两轮黑盒反例复验与收敛。面试时可直接查阅源码、测试日志、adbench-zh 实时快照数据，以及逐项写明的样本与规则边界。</p>
           </div>
           <div class="closing-panel">
             <div class="closing-actions">

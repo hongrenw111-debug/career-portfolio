@@ -9,12 +9,22 @@ const data = JSON.parse(await readFile(resolve(root, "data/portfolio.json"), "ut
 const html = await readFile(resolve(root, "index.html"), "utf8");
 const css = await readFile(resolve(root, "styles.css"), "utf8");
 const app = await readFile(resolve(root, "app.js"), "utf8");
+const resumeHtml = await readFile(resolve(root, "docs/resume-source.html"), "utf8");
+const adbenchSnapshot = JSON.parse(await readFile(resolve(root, "adbench-zh/data/benchmark-snapshot.json"), "utf8"));
 
-test("portfolio keeps 6 curated projects, a single featured project, and unique slugs", () => {
-  assert.equal(data.projects.length, 6);
+test("portfolio keeps 5 curated projects, a single featured project, unique slugs, and excludes all 7 retired slugs", () => {
+  assert.equal(data.projects.length, 5);
   assert.equal(data.projects.filter((project) => project.featured).length, 1);
   assert.equal(new Set(data.projects.map((project) => project.slug)).size, data.projects.length);
-  const retired = new Set(["copy-unslop", "job-apply-agent", "flowforge", "aigc-pipeline", "cs2-arb", "shuangxiugou"]);
+  const retired = new Set([
+    "copy-unslop",
+    "job-apply-agent",
+    "flowforge",
+    "aigc-pipeline",
+    "cs2-arb",
+    "shuangxiugou",
+    "agentgate"
+  ]);
   for (const project of data.projects) {
     assert.ok(!retired.has(project.slug), `${project.slug} must stay retired from portfolio`);
   }
@@ -29,12 +39,31 @@ test("every project separates current proof from future work", () => {
   }
 });
 
-test("page has semantic navigation and accessible dialogs", () => {
+test("page has semantic navigation, accessible dialogs, and 4-repo Adversarial Boundary Atlas", () => {
   assert.match(html, /<main id="main-content">/);
   assert.match(html, /<nav[^>]+aria-label="主导航"/);
   assert.match(html, /<dialog class="project-dialog"/);
   assert.match(html, /aria-label="关闭项目详情"/);
   assert.match(html, /role="status" aria-live="polite"/);
+  for (const tab of ["adbench", "ego", "ascg", "geoshield"]) {
+    assert.match(html, new RegExp(`data-fault="${tab}"`));
+  }
+  assert.match(html, /data-atlas-open/);
+  assert.match(html, /代码、测试与已知边界均可直接复核/);
+});
+
+test("zero stale strings or retired Provider Guard references in public UI and resume HTML", () => {
+  for (const [label, content] of [
+    ["index.html", html],
+    ["app.js", app],
+    ["data/portfolio.json", JSON.stringify(data)],
+    ["docs/resume-source.html", resumeHtml]
+  ]) {
+    assert.ok(!content.includes("正在作品集化"), `${label} must not contain stale 正在作品集化`);
+    assert.ok(!content.includes("欢迎直接扔一段刁钻样本现场测"), `${label} must not contain arrogant closing heading`);
+    assert.ok(!content.includes("Provider Guard"), `${label} must not reference retired Provider Guard`);
+    assert.ok(!content.includes("agentgate"), `${label} must not reference retired agentgate`);
+  }
 });
 
 test("motion is optional and small screens have a dedicated layout", () => {
@@ -42,33 +71,62 @@ test("motion is optional and small screens have a dedicated layout", () => {
   assert.match(css, /@media \(max-width: 760px\)/);
 });
 
-test("adbench-zh case includes live dashboard link and honest v1/v2-fair & 19/50 boundaries", () => {
+test("hero proof strip reports the 4 verifiable open-source repo test counts", () => {
+  assert.deepEqual(
+    data.snapshot.metrics.map((item) => item.value),
+    ["118", "127", "124", "62 / 101"]
+  );
+});
+
+test("adbench-zh case and embedded snapshot match dd7d93f metrics and honest boundaries", () => {
   const adbench = data.projects.find((project) => project.slug === "adbench-zh");
   assert.ok(adbench);
   assert.equal(adbench.demoUrl, "./adbench-zh/");
-  assert.match(adbench.proof.join(" "), /19\s*\/\s*50/);
-  assert.match(adbench.proof.join(" "), /N\/A/);
-  assert.match(adbench.proof.join(" "), /v2-fair/);
-  assert.match(adbench.proof.join(" "), /github\.com\/hongrenw111-debug\/adbench-zh/);
+  assert.equal(adbenchSnapshot.meta.validGenerations, 359);
+  assert.equal(adbenchSnapshot.badCases.length, 13);
+  const blob = JSON.stringify(adbench);
+  assert.match(blob, /dd7d93f/);
+  assert.match(blob, /118\/118/);
+  assert.match(blob, /302\/359/);
+  assert.match(blob, /19\/50/);
+  assert.match(blob, /N\/A/);
+  assert.match(blob, /v2-fair/);
+  assert.match(blob, /#provenanceBanner/);
+  assert.match(blob, /github\.com\/hongrenw111-debug\/adbench-zh/);
 });
 
-test("geo-shield case links public GitHub repository and records local boundary", () => {
-  const geo = data.projects.find((project) => project.slug === "geo-shield");
-  assert.ok(geo);
-  assert.equal(geo.demoUrl, "https://github.com/hongrenw111-debug/geo-shield");
-  assert.match(geo.proof.join(" "), /56/);
-  assert.match(geo.proof.join(" "), /MEDIUM/);
-});
-
-test("ego-win and ASCG cases link public GitHub repositories and record honest boundaries", () => {
+test("ego-win, ASCG, GeoShield, and XHS cases carry 2026-12-07 Wave-1 SHAs, test counts, and honest boundaries", () => {
   const ego = data.projects.find((project) => project.slug === "ego-win");
   const ascg = data.projects.find((project) => project.slug === "agent-supply-chain-guard");
-  assert.ok(ego);
-  assert.ok(ascg);
+  const geo = data.projects.find((project) => project.slug === "geo-shield");
+  const xhs = data.projects.find((project) => project.slug === "xhs-content-engine");
+  assert.ok(ego && ascg && geo && xhs);
+
   assert.equal(ego.demoUrl, "https://github.com/hongrenw111-debug/ego-win");
+  assert.match(JSON.stringify(ego), /c9eebc2/);
+  assert.match(JSON.stringify(ego), /127\/127/);
+  assert.match(JSON.stringify(ego), /68\/69/);
+  assert.match(JSON.stringify(ego), /Chrome 158\+/);
+
   assert.equal(ascg.demoUrl, "https://github.com/hongrenw111-debug/agent-supply-chain-guard");
-  assert.match(ego.proof.join(" "), /68\/69/);
-  assert.match(ascg.proof.join(" "), /119\/119/);
+  assert.match(JSON.stringify(ascg), /85aa837/);
+  assert.match(JSON.stringify(ascg), /124\/124/);
+  assert.match(JSON.stringify(ascg), /ASCG205/);
+  assert.match(JSON.stringify(ascg), /--max-tokens/);
+
+  assert.equal(geo.demoUrl, "https://github.com/hongrenw111-debug/geo-shield");
+  assert.match(JSON.stringify(geo), /a011d2c/);
+  assert.match(JSON.stringify(geo), /6162ce0/);
+  assert.match(JSON.stringify(geo), /62\/62/);
+  assert.match(JSON.stringify(geo), /101\/101/);
+  assert.match(JSON.stringify(geo), /194,460/);
+
+  assert.equal(xhs.demoUrl, "");
+  assert.match(JSON.stringify(xhs), /3f44883/);
+  assert.match(JSON.stringify(xhs), /235\/235/);
+  assert.match(JSON.stringify(xhs), /2160×2880/);
+  assert.match(JSON.stringify(xhs), /6 篇/);
+  assert.match(JSON.stringify(xhs), /warn/);
 });
 
 test("dynamic text is escaped before template rendering", () => {

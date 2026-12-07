@@ -9,7 +9,8 @@ const viewportWidth = Number.parseInt(process.env.VIEWPORT_WIDTH ?? "390", 10);
 const viewportHeight = Number.parseInt(process.env.VIEWPORT_HEIGHT ?? "844", 10);
 const scrollY = Number.parseInt(process.env.SCROLL_Y ?? "0", 10);
 const openDialog = process.env.OPEN_DIALOG ?? "";
-const projectSlug = process.env.PROJECT_SLUG ?? "agentgate";
+const projectSlug = process.env.PROJECT_SLUG ?? "adbench-zh";
+const screenshotOut = process.env.SCREENSHOT_OUT ?? "";
 
 const targets = await fetch(`http://127.0.0.1:${debugPort}/json`).then((response) => response.json());
 const target = targets.find((entry) => entry.type === "page" && entry.url.startsWith(targetUrl));
@@ -125,6 +126,7 @@ const layout = await evaluate(`(() => {
     scrollHeight: document.documentElement.scrollHeight,
     h1: document.querySelector('h1')?.innerText,
     projectRows: document.querySelectorAll('[data-project-row]').length,
+    ledgerHeadings: [...document.querySelectorAll('[data-evidence-ledger] h3')].map((el) => el.textContent?.trim()),
     revealStates: [...document.querySelectorAll('.reveal')].slice(0, 8).map((element) => ({
       className: element.className,
       opacity: getComputedStyle(element).opacity,
@@ -144,10 +146,26 @@ const interaction = await evaluate(`(async () => {
   await new Promise((resolve) => setTimeout(resolve, 50));
   const resumeOpen = document.querySelector('[data-resume-dialog]')?.open === true;
   document.querySelector('[data-resume-close]')?.click();
-  document.querySelector('[data-fault="quota"]')?.click();
-  const faultAtlasChanged = document.querySelector('[data-atlas-decision]')?.textContent?.includes('停止重试') === true;
-  document.querySelector('[data-fault="network"]')?.click();
-  return { projectOpen, resumeOpen, faultAtlasChanged };
+
+  const atlasChecks = [];
+  for (const [tab, expectedSlug, expectedDecision] of [
+    ['ego', 'ego-win', '127/127'],
+    ['ascg', 'agent-supply-chain-guard', '124/124'],
+    ['geoshield', 'geo-shield', 'OSS 62/62'],
+    ['adbench', 'adbench-zh', '118/118']
+  ]) {
+    document.querySelector(\`[data-fault="\${tab}"]\`)?.click();
+    const openSlug = document.querySelector('[data-atlas-open]')?.dataset?.projectOpen;
+    const decision = document.querySelector('[data-atlas-decision]')?.textContent ?? '';
+    atlasChecks.push({ tab, ok: openSlug === expectedSlug && decision.includes(expectedDecision), openSlug, decision });
+  }
+  const faultAtlasChanged = atlasChecks.every((entry) => entry.ok);
+  const ledgerClean = layoutLedgerCheck();
+  function layoutLedgerCheck() {
+    const text = document.querySelector('[data-evidence-ledger]')?.textContent ?? '';
+    return text.includes('正在持续完善') && !text.includes('正在作品集化');
+  }
+  return { projectOpen, resumeOpen, faultAtlasChanged, atlasChecks, ledgerClean };
 })()`);
 
 if (openDialog === "project") {
@@ -171,7 +189,7 @@ const screenshot = await call("Page.captureScreenshot", {
 });
 const dialogSuffix = openDialog ? `-${openDialog}` : "";
 const screenshotName = `${viewportWidth < 760 ? "mobile" : "desktop"}-audit-${scrollY}${dialogSuffix}.png`;
-const screenshotPath = resolve(root, screenshotName);
+const screenshotPath = screenshotOut ? resolve(root, screenshotOut) : resolve(root, screenshotName);
 await writeFile(screenshotPath, Buffer.from(screenshot.data, "base64"));
 
 const report = {
@@ -188,6 +206,6 @@ const report = {
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 socket.close();
 
-if (layout.scrollWidth > layout.viewport || layout.offenders.length > 0 || !interaction.projectOpen || !interaction.resumeOpen || !interaction.faultAtlasChanged || runtimeErrors.length > 0 || networkFailures.length > 0) {
+if (layout.scrollWidth > layout.viewport || layout.offenders.length > 0 || !interaction.projectOpen || !interaction.resumeOpen || !interaction.faultAtlasChanged || !interaction.ledgerClean || runtimeErrors.length > 0 || networkFailures.length > 0) {
   process.exitCode = 1;
 }

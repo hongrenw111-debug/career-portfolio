@@ -30,42 +30,66 @@
 
   const htmlList = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
 
-  const faultDefinitions = {
-    network: {
-      signal: "连接失败",
-      classify: "出口节点异常",
-      owner: "Provider Guard",
-      decision: "切换健康节点",
-      limit: "总尝试次数不超过 3 次",
-      outcome: "在未输出响应头或响应字节前安全重放",
-      reason: "节点故障属于可恢复网络边界；一旦响应头或首个响应字节已发往客户端，立即停止自动重放。"
+  const atlasDefinitions = {
+    adbench: {
+      signal: "整盒5.9元 / 单瓶250ml / Emoji 插字",
+      signalNote: "单位偷换与插字规避绕过宽松算术豁免",
+      classify: "无单位数字比对 + 否定窗边界偏宽",
+      classifyNote: "算术推导未校验计量单位且未做字符归一化",
+      owner: "单位绑定算术 + 右锚定显式否定窗",
+      ownerNote: "Emoji/空格归一化，同时放行「连用3周/空瓶2罐」",
+      decision: "118/118 Vitest + 误杀 14→1",
+      limit: "359 历史样本回扫 -92.9% · 快照字节一致",
+      outcome: "L1 定位为纯函数粗筛硬门禁，并透明披露 v1 历史快照与 Token 归因",
+      reason: "v2-fair 公平提示词已合入主干（0 次运行），看板顶部 #provenanceBanner 明确披露 mvp30-v1 历史批次、Claude 约 70% 本地代理输入开销及 Qwen 约 91% 隐藏 CoT 输出涨本；L3 19/50 盲测 Self-κ 如实标 N/A。",
+      caption: "案例出自 adbench-zh 开源仓库（main dd7d93f · 118/118 Vitest）",
+      projectSlug: "adbench-zh",
+      openLabel: "查看 adbench-zh 完整案例"
     },
-    quota: {
-      signal: "429 / RESOURCE_EXHAUSTED",
-      classify: "账号或项目配额耗尽",
-      owner: "调用方策略",
-      decision: "停止重试并进入冷却",
-      limit: "不换节点，不重启本地后端",
-      outcome: "明确返回配额失败",
-      reason: "配额不是网络故障。继续换节点只会制造无效流量，并掩盖真正的恢复条件。"
+    ego: {
+      signal: "双进程并发冷启动 + 跨进程 handOff",
+      signalNote: "无头光标遮罩污染快照、内存注册表陈旧与冷启动竞态",
+      classify: "进程内缓存失步 + 缺少端口粒度启动锁",
+      classifyNote: "多进程共用调试端口时注册表和浏览器拉起互相踩踏",
+      owner: "端口启动锁 + 磁盘实时注册表 + 无头关浮层",
+      ownerNote: "补齐 aria-hidden、CDP session detach 与 --help 零启动守卫",
+      decision: "127/127 单测 + 3/3 双冷启动通过",
+      limit: "16/16 真无头 Chromium · Chrome 158+ 下载全过",
+      outcome: "830,292B 上游 SDK 逐字节零改动，明确多 Agent 隔离边界",
+      reason: "跨进程 handOff 与同窗兄弟标签页保留已实测通过；同时如实标注：仅覆盖 Windows + Chromium、listProfiles() 返回 Default、recentTabTitles 为 []、headless 剪贴板粘贴为开放限制、多层嵌套 OOPIF 尚未扁平化，独立并行 Agent 建议使用隔离端口与 profile。",
+      caption: "案例出自 ego-win 开源仓库（main c9eebc2 · 127/127 单测）",
+      projectSlug: "ego-win",
+      openLabel: "查看 ego-win 完整案例"
     },
-    model: {
-      signal: "MODEL_NOT_FOUND",
-      classify: "能力目录或配置不匹配",
-      owner: "Provider Adapter",
-      decision: "核对模型目录后返回",
-      limit: "禁止用通用 retry 掩盖配置错误",
-      outcome: "把不支持说清楚",
-      reason: "先检查当前账号可见模型，再决定刷新目录或直接失败，不把配置问题伪装成网络问题。"
+    ascg: {
+      signal: "256 层深嵌套 JSON / 单键 getenv / --max-tokens",
+      signalNote: "深层嵌套解析差异、多形态凭证外传与静态 CLI 参数误报",
+      classify: "inventory 缺 fail-closed + 污点入口覆盖不全",
+      classifyNote: "subprocess 白名单过宽且 MCP 规则未结构化区分参数名",
+      owner: "统一 ASCG205 + AST 凭证污点扩展 + 结构化 MCP",
+      ownerNote: "收紧 uv/timeout/git -c/find -exec 为 HIGH，覆盖 .vsix node_modules",
+      decision: "124/124 pytest + mypy --strict 0 错",
+      limit: "51 文件 0 泄漏 · 自扫 --fail-on CRITICAL 退出 0",
+      outcome: "区分人工预筛能力盘点（HIGH）与高置信阻断（CRITICAL）",
+      reason: "静态命中不等于恶意定性：--fail-on HIGH 面向人工复核前能力盘点而非零误报 CI 闸门，--fail-on CRITICAL 聚焦高置信外泄、下载执行与归档篡改；Python 污点限于单文件过程间，JS/TS 与 Skill 规则深度仍弱于 Python。",
+      caption: "案例出自 ASCG 开源仓库（main 85aa837 · 124/124 pytest）",
+      projectSlug: "agent-supply-chain-guard",
+      openLabel: "查看 ASCG 完整案例"
     },
-    backend: {
-      signal: "健康端点失联",
-      classify: "Provider 后端不可用",
-      owner: "唯一 Guard",
-      decision: "事务化恢复后端",
-      limit: "共享依赖只有一个恢复所有者",
-      outcome: "先恢复服务，再接收新请求",
-      reason: "两个通道共享依赖时，只有一个 Guard 可以执行恢复，避免双重重启放大故障。"
+    geoshield: {
+      signal: "正常技术对比 / main 注释 / 7 类 CSS 隐藏 + JSON-LD",
+      signalNote: "正常 prefer 对比与含 main/email 注释误杀，且单句伪缺点可把软广分刷归零",
+      classify: "无锚定短语 + 无词边界注释 + 无上限缺陷折减",
+      classifyNote: "CSS 隐藏面未覆盖外部样式/深色主题与 JSON-LD，SEO 长 404 触发假成功",
+      owner: "锚定指令 + \\bai\\b/\\bllm\\b + 有界缺陷折减 + 7 类 CSS 封堵",
+      ownerNote: "保护正常对比与深色主题，Pro 对 >120 字 SEO 登录/404 空壳 fail-closed",
+      decision: "OSS 62/62 + Pro 101/101 全绿",
+      limit: "36/56 AST 边界 · 19/19 共享核 SHA-256 一致",
+      outcome: "纯本地模式定位为第一道粗筛过滤器，深度暗广配合可选 LLM 语义审计",
+      reason: "正常技术对比、benign remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 当前在线版本为 v2.0，经 101/101 复验的 v2.1 zip（194,460 B）已打包待上传同步。",
+      caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · 62/62 & Pro 101/101）",
+      projectSlug: "geo-shield",
+      openLabel: "查看 GeoShield 完整案例"
     }
   };
 
@@ -238,21 +262,21 @@
     elements.evidenceLedger.innerHTML = `
       <article class="ledger-column">
         <h3>已经验证</h3>
-        <p>可以在面试中展示配置、流程或检查结果的现有能力。</p>
+        <p>可在面试中核查源码、复跑全量测试与对照二轮黑盒反例的 ${verified.length} 座公开开源仓库。</p>
         <ul>${verified.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.status)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
-        <h3>正在作品集化</h3>
-        <p>工程能力已经存在，公开仓库、匿名数据与录屏按阶段补齐。</p>
+        <h3>正在持续完善</h3>
+        <p>本轮二阶段修复提交已通过本机全量复验，云端同步、版本上架与二期采样按计划推进。</p>
         <ul>${data.projects.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.next)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
         <h3>公开边界</h3>
-        <p>只展示机制与实测证据，不暴露账号、密钥、节点或个人原始数据。</p>
+        <p>只展示经得起复核的实测证据，不保留凑数原型，不暴露账号、密钥或个人原始数据。</p>
         <ul>
-          <li>已运行能力与待补充采样明确分开标注</li>
-          <li>全部公开与本地项目的样本及规则边界均在详情页如实说明</li>
-          <li>${active.length} 个本地持续迭代项目明确标注未开源且不宣称线上生产 SLA</li>
+          <li>2026-12-07 累计清退 7 项实验原型与本地耦合脚本，清退明细记于证据登记表，不再作为能力背书</li>
+          <li>本轮 4 座开源仓库修复提交已完成本地全量验证，前序主线双系统 CI 全绿、本轮提交待推送同步</li>
+          <li>${active.length} 个本地未开源试点项目（XHS 内容引擎）明确标注 6 篇小样本与模拟 DOM 边界，不做增长宣称</li>
         </ul>
       </article>
     `;
@@ -356,21 +380,30 @@
     const tabs = [...atlas.querySelectorAll("[data-fault]")];
     const fields = {
       signal: atlas.querySelector("[data-atlas-signal]"),
+      signalNote: atlas.querySelector("[data-atlas-signal-note]"),
       classify: atlas.querySelector("[data-atlas-classify]"),
+      classifyNote: atlas.querySelector("[data-atlas-classify-note]"),
       owner: atlas.querySelector("[data-atlas-owner]"),
+      ownerNote: atlas.querySelector("[data-atlas-owner-note]"),
       decision: atlas.querySelector("[data-atlas-decision]"),
       limit: atlas.querySelector("[data-atlas-limit]"),
       outcome: atlas.querySelector("[data-atlas-outcome]"),
-      reason: atlas.querySelector("[data-atlas-reason]")
+      reason: atlas.querySelector("[data-atlas-reason]"),
+      caption: atlas.querySelector("[data-atlas-caption]")
     };
+    const openBtn = atlas.querySelector("[data-atlas-open]");
 
     const activate = (fault) => {
-      const definition = faultDefinitions[fault];
+      const definition = atlasDefinitions[fault];
       if (!definition) return;
       tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.fault === fault)));
       Object.entries(fields).forEach(([key, element]) => {
         if (element) element.textContent = definition[key];
       });
+      if (openBtn) {
+        openBtn.dataset.projectOpen = definition.projectSlug;
+        openBtn.textContent = definition.openLabel;
+      }
     };
 
     tabs.forEach((tab, index) => {
@@ -384,6 +417,8 @@
         activate(next.dataset.fault);
       });
     });
+
+    activate("adbench");
   }
 
   function bindInteractions() {

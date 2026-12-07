@@ -2,25 +2,25 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/agent-supply-chain-guard`（`main` `5ff4f77`，PolyForm-Noncommercial-1.0.0，云端 CI `#47747517769` + 安全自检 `#47747517826` 双绿）：面向 Skill、MCP 配置、Python/JS 脚本与 `.vsix` 扩展包的本地优先静态安全审计工具，基于 Python AST 过程间双向污点分析与纯内存 ZIP 二进制头差分实现真实静态分析，交付 CLI、SARIF 2.1.0、HTML、stdio MCP 与 GitHub Action。
+公开开源于 `hongrenw111-debug/agent-supply-chain-guard`（`main` `85aa837`，PolyForm-Noncommercial-1.0.0，2026-12-07 本地全量验证 **124/124** pytest + `ruff` + `mypy --strict` 0 错全绿、前序主线双系统 CI 全绿、本轮修复提交待推送同步）：面向 Skill、MCP 配置、Python/JS 脚本与 `.vsix` 扩展包的本地优先静态安全审计工具，交付 CLI、SARIF 2.1.0、HTML、stdio MCP 与 GitHub Action。
 
 ## Constraint
 
-- AI Agent 插件生态直接暴露文件系统、环境变量与子进程权限，字符串拼接、动态反射（`getattr`）或 ZIP 归档头篡改可轻易绕过简单正则扫描。
-- 盲目把所有 `subprocess.run` 标成高危会在良性工程仓库产生大量误报，导致 `--fail-on HIGH` 无法落地。
+- AI Agent 插件生态直接暴露文件系统、环境变量与子进程权限；深层嵌套 JSON、`os.getenv` 单键读取、凭证文件路径、`for k in os.environ` 循环、容器下标、类属性或 `.vsix` 内 `node_modules/package.json` 都可绕过浅层规则。
+- 另一方面，静态 `subprocess` 黑名单过宽或 MCP 非结构化匹配（误伤 `--max-tokens`）会让安全审计沦为噪声。
 
 ## Decision
 
-- **Python AST 过程间双向污点引擎**：基于 `ast.NodeVisitor` 实现常量折叠、反射与别名解析、分支敏感污点传播与单文件不动点跨函数返回值/参数摘要，同时覆盖 MCP 工具声明与可达调用权限背离检查（`ASCG103`）。
-- **纯内存 ZIP Local/Central Header 差分 + 确定性 JSON 深度守卫**：手写解析 Local File Header 对比 Central Directory 抓篡改（`ASCG204`）；前置 256 层确定性 JSON 嵌套深度守卫消除 Linux/Windows 平台 `RecursionError` 差异。
-- **2026-12-07 红队整改三项落地**：全量 `os.environ` 读取（`dict(os.environ)` / `.copy()` / `.items()` 等）注入凭证污点并在外传时触发 `ASCG010 (CRITICAL)`；修复 `SKILL.md` 命中被误计入 `clean_files` 的统计 Bug；纯静态常量列表且非高危执行器的 `subprocess.run(["git", ...])` 降至 `MEDIUM` 降噪，保留 `shell=True` 与动态命令为 `HIGH`。
+- **跨模块 fail-closed JSON 深度守卫**：在 `analysis.py` 与 `inventory.py` 对 >256 层嵌套 JSON 统一 fail-closed 产出 `ASCG205 (HIGH)`。
+- **Python AST 凭证污点扩展**：在单文件常量折叠、反射别名与不动点跨函数双向污点基础上，二轮扩展覆盖单键 `os.getenv`/`os.environ`、凭证文件路径、`for k in os.environ` 循环、容器下标/变更以及类/实例属性。
+- **双侧校准子进程、`.vsix` 与 MCP 规则**：收紧静态 `subprocess` 黑名单（`uv`/`timeout`/`git -c core.sshCommand`/`find -exec` 保持 `HIGH`，纯 `["git","rev-parse","HEAD"]` 保持 `MEDIUM`）；将 `.vsix` 下 `node_modules/` 的 `package.json` 纳入入口扫描并修正 Zip-Slip 时的 `flagged_files` 计数；以结构化 MCP `ASCG101` 消除 `--max-tokens` 误报。
 
 ## Evidence
 
-- 2026-12-07 推送 `main` `5ff4f77`：云端双系统 CI `#47747517769` 与 `agent-asset-security` `#47747517826` 全绿；`scripts/check.py` 全绿（`ruff` 0 错、`mypy --strict` 6 源文件 0 错、**119/119** pytest、51 文件隐私/0 BOM 0 泄漏、wheel/sdist 构建成功），离线自扫 `--fail-on CRITICAL` 退出码 0。
-- 黑盒反例实测：`getattr(os,'env'+'iron')['OPENAI_'+'API_KEY']` 命中 `ASCG001 HIGH`；`dict(os.environ)` + `urlopen` POST 命中 `ASCG001 + ASCG010 CRITICAL`；恶意 `SKILL.md` 统计 `flagged_files=1, clean_files=0`；纯 `subprocess.run(["git","rev-parse","HEAD"])` `--fail-on HIGH` 退出码 0，而 `shell=True` 保持 `HIGH` 拦截。
+- 2026-12-07 本地全量验证全绿（`main` `85aa837`，前序主线双系统 CI 全绿、本轮提交待推送同步）：**124/124** pytest、`ruff` 与 `mypy --strict`（6 源文件）0 错、51 文件隐私与 0 BOM 0 泄漏、sdist/wheel 打包成功，离线自扫 `--fail-on CRITICAL` 退出码 0。
+- 二轮红队反例实测：>256 层 JSON 嵌套双模块 fail-closed 报 `ASCG205 (HIGH)`；单键 `os.getenv`/凭证路径/`for k in os.environ`/容器下标/类属性均沿污点链捕获；`uv`/`timeout`/`git -c core.sshCommand`/`find -exec` 维持 `HIGH`，`["git","rev-parse","HEAD"]` 保持 `MEDIUM`；`--max-tokens` 不再触发 `ASCG101` 误报；`.vsix` `node_modules/package.json` 与 Zip-Slip 计数均准确命中。
 
 ## 证据边界
 
-- Python 污点追踪限于单文件过程间，不覆盖跨文件调用图与 `ctypes`/`pty` 等替代执行面；JS/TS 与 Skill 规则深度弱于 Python AST 引擎。
-- 静态能力命中用于预筛人工复核，不等于恶意定性。
+- `--fail-on HIGH` 定位为人工复核前的能力盘点门禁而非零误报 CI 阻断器；`--fail-on CRITICAL` 聚焦高置信外泄、下载执行与归档篡改。
+- Python 污点追踪限于单文件过程间，不覆盖跨文件调用图；JS/TS 与 Skill 规则深度弱于 Python AST 引擎；静态命中不等于恶意定性。

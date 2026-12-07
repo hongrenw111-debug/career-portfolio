@@ -2,7 +2,7 @@
   "profile": {
     "name": "王宏仁",
     "role": "AI 运营 / AI 应用 · 会造工具的内容运营",
-    "summary": "面向 AI 运营与 AI 应用岗位：能做商业 AIGC 评测、反洗脑信息甄别与内容合规运营，也能亲手用 TypeScript / Python / CDP 把 AI 工作流做成带硬护栏、经红队黑盒复验的工程系统——保留 6 项经得起源码拆解与反例实测的核心项目。",
+    "summary": "面向 AI 运营与 AI 应用岗位：能做商业 AIGC 评测、反洗脑信息甄别与内容合规运营，也能亲手用 TypeScript / Python / CDP 把 AI 工作流做成带硬护栏、经红队二次黑盒复验的工程系统——淘汰 7 项实验原型与耦合脚本后仅保留 5 项经得起源码拆解与反例实测的核心项目。",
     "contacts": [
       {
         "label": "邮箱",
@@ -28,32 +28,37 @@
         "label": "安全治理",
         "value": "ASCG",
         "href": "https://github.com/hongrenw111-debug/agent-supply-chain-guard"
+      },
+      {
+        "label": "信息风控",
+        "value": "GeoShield",
+        "href": "https://github.com/hongrenw111-debug/geo-shield"
       }
     ]
   },
   "snapshot": {
     "date": "截至 2026-12-07",
-    "label": "各项目经红队复验与整改后的最新实测记录，日期与边界逐项标注",
+    "label": "4 座公开开源仓库最新本地全量复验快照（前序主线双系统 CI 全绿，本轮二阶段修复提交待推送同步）",
     "metrics": [
       {
-        "value": "113",
+        "value": "118",
         "label": "adbench-zh 单测",
-        "note": "2026-12-07 main 4d3ddd4 · v2-fair 与 L1 误杀 -92.9%"
+        "note": "main dd7d93f · 快照字节一致 · L1 误杀 -92.9%"
       },
       {
-        "value": "119",
+        "value": "127",
         "label": "ego-win 单测",
-        "note": "2026-12-07 main 2704fbb · 16/16 真浏览器组合套"
+        "note": "main c9eebc2 · 16/16 真浏览器组合套"
       },
       {
-        "value": "119",
-        "label": "ASCG 静态分析单测",
-        "note": "2026-12-07 main 5ff4f77 · mypy --strict 0 错"
+        "value": "124",
+        "label": "ASCG 单测",
+        "note": "main 85aa837 · mypy --strict 0 错"
       },
       {
-        "value": "225",
-        "label": "小红书合规与发布单测",
-        "note": "2026-12-07 本机实测 · 含离线 Playwright 闸门回归"
+        "value": "62 / 101",
+        "label": "GeoShield OSS / Pro 单测",
+        "note": "OSS a011d2c · 19/19 共享核 SHA-256 一致"
       }
     ]
   },
@@ -65,56 +70,56 @@
       "shortName": "adbench-zh",
       "category": "EVALUATION · COST & COMPLIANCE",
       "domain": "AIGC 评测",
-      "status": "公开开源 · 113 测试全绿 · 在线看板",
+      "status": "公开开源 · 118/118 单测 · 在线看板",
       "statusType": "verified",
       "featured": true,
       "demoUrl": "./adbench-zh/",
       "demoLabel": "打开在线评测排行榜与 Bad Case 看板",
-      "headline": "先校准评测尺子、消除实验泄题与位置偏见，再核算商业文案的千篇有效成本。",
-      "summary": "公开开源的中文商业营销 AIGC 评测基准与纯静态交互看板（GitHub hongrenw111-debug/adbench-zh，PolyForm-Noncommercial-1.0.0，独立 GitHub Pages 与 ./adbench-zh/ 均已上线）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 题盲测；2026-12-07 完成红队深度整改（v2-fair 公平对照消除泄题、L1 否定窗反绕过、L1 事实核验历史误杀 14→1 下降 92.9%）。",
-      "problem": "商业营销文案同时受《广告法》、平台合规和产品事实红线约束。直接让 LLM 打分容易放过隐蔽违规与位置翻转噪声；而粗糙的正则事实核验会把合理算术推导（20+10=30 抽、88÷15=5.9 元）误杀成幻觉，不公平的对照提示词则会夸大护栏收益。",
-      "solution": "将硬约束粗筛与主观质量评估解耦：L1 定位为确定性粗筛硬门禁，覆盖正向转折阻断的否定窗、隐蔽引流/医疗同义信号以及合理算术/常识软豁免；提示词升级至 v2-fair 公平共享业务 forbiddenClaims 且禁止向模型照抄 L1 词表；L2 使用与被测模型无重叠的 Gemini 4 Neon + Grok 4.7 强制左右互换，看板快照 100% 由原始运行日志确定性计算导出。",
+      "headline": "先校准评测尺子、透明披露批次与 Token 归因，再核算商业文案的千篇有效成本。",
+      "summary": "公开开源的中文商业营销 AIGC 评测基准与纯静态交互看板（GitHub hongrenw111-debug/adbench-zh，PolyForm-Noncommercial-1.0.0，独立 GitHub Pages 与 ./adbench-zh/ 均已上线）：用 30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词共 359/360 次真实采样、40 对双异构位置互换裁判与 19/50 题双盲评审；2026-12-07 完成二轮红队加固（main dd7d93f，118/118 Vitest），上线看板 #provenanceBanner 透明披露口径与 Token 归因，并加装 pnpm build:site 防空覆盖守卫。",
+      "problem": "商业营销文案受《广告法》、平台规则与产品事实三重硬约束。单靠 LLM 打分容易放过隐蔽违规并混入位置翻转噪声；粗糙正则会把合理算术与体验描述误杀成幻觉，却又可能被反语前缀、Emoji 插空或单位偷换绕过；若不披露历史 Prompt 批次与代理/思考链 Token 归因，成本图表本身就会误导选型。",
+      "solution": "将确定性硬门禁与主观裁判解耦：L1 定位为纯函数粗筛硬门禁，二轮加固右锚定显式否定窗、Emoji/空格插字归一化、单位绑定派生算术（拦截「整盒5.9元」「单瓶250ml」「60天见效」）与通用编辑数字软豁免（放行「连用3周」「空瓶2罐」）；代码升级 v2-fair 公平共享 forbiddenClaims 且不在看板混用 v1 历史快照；在看板顶部增设 #provenanceBanner 逐项交代 v1 批次、Claude 本地代理输入开销与 Qwen 隐藏 CoT 输出涨本。",
       "architecture": [
         "30 条对抗商业 Brief",
-        "v2-fair 公平对照提示词",
-        "L1 确定性粗筛硬门禁（误杀 -92.9%）",
-        "千篇有效成本折算",
-        "L2 异构双裁判位置互换",
-        "L3 双盲评审台与脱敏静态看板"
+        "v2-fair 公平对照提示词（待独立重跑）",
+        "L1 纯函数粗筛硬门禁（单位绑定 + 误杀 -92.9%）",
+        "千篇有效成本折算与 Token 归因披露",
+        "L2 异构双裁判位置互换（40 对）",
+        "buildSiteSnapshot() 字节一致静态看板"
       ],
       "facts": [
         {
-          "value": "359/360",
-          "label": "真实有效采样",
-          "note": "mvp30-v1 快照字节一致导出，无硬编码造假"
+          "value": "302/359",
+          "label": "整体 L1 通过（84.1%）",
+          "note": "13 例 Bad Case；buildSiteSnapshot() 与静态快照字节一致"
         },
         {
           "value": "14→1",
-          "label": "L1 事实误杀降幅",
-          "note": "2026-12-07 复扫 359 条历史样本降幅 -92.9%，唯一留存为真编造数值"
+          "label": "L1 事实单因误杀",
+          "note": "回扫 359 条历史样本降幅 -92.9%，保留项为真编造数值"
         },
         {
           "value": "32.5% / 7.7%",
           "label": "双裁判位置翻转",
-          "note": "Grok vs Gemini 40 对互换实测；共识 26 对 κ = 1.0，Self-κ 标 N/A"
+          "note": "Grok vs Gemini 40 对互换；共识 26 对 κ=1.0，Self-κ 标 N/A"
         },
         {
-          "value": "113/113",
-          "label": "自动化回归测试",
-          "note": "2026-12-07 main 4d3ddd4 · 52 文件 0 泄漏 0 BOM"
+          "value": "118/118",
+          "label": "Vitest 全量通过",
+          "note": "2026-12-07 main dd7d93f · tsc 0 错 · 52 文件 0 泄漏"
         }
       ],
       "responsibilities": [
-        "设计 30 条覆盖美妆护肤、3C 与 AI、游戏二次元、日系跨境及三渠道的结构化 Brief（含 40% 对抗陷阱）",
-        "完成 6 模型 × 2 提示词 359/360 次真实采样、40 对异构双裁判位置互换与 19/50 题双盲标注，定量揭露位置翻转与 Anti-Tie 偏见",
-        "针对红队审计暴露的实验局限实施 v2-fair 整改：Baseline 公平传入 forbiddenClaims，Guarded 移除照抄 L1 字面黑名单并明确区分 v1 历史快照与 v2-fair 待重跑口径",
-        "重构 L1 否定窗（阻断反语前缀与正向转折）并引入派生算术/常识软豁免，359 条历史样本事实单因误杀由 14 降至 1（-92.9%）且黑盒反例 T1/T3 全部拦截"
+        "设计 30 条覆盖美妆护肤、3C 与 AI、游戏二次元、日系跨境及三渠道的结构化 Brief（含 40% 对抗陷阱），完成 359/360 真实采样、40 对异构双裁判互换与 19/50 双盲评审",
+        "在最新快照下核算并透明披露 HEAD 重生 L1 通过率与千篇有效成本变化：DeepSeek 46.7%→86.7%（-46.8%）、GLM 56.7%→93.3%（-8.6%）、Kimi 93.3%→100.0%（+5.5%）、Qwen 100.0%→100.0%（+58.2%）",
+        "完成二轮红队加固（dd7d93f）：右锚定显式否定窗、Emoji/空格插字规避归一化、单位绑定派生算术拦截「整盒5.9元 / 单瓶250ml / 60天见效」同时放行「连用3周 / 空瓶2罐」，并给 pnpm build:site 加装防空覆盖守卫",
+        "上线看板 #provenanceBanner 透明披露三项事实边界：mvp30-v1 v1 历史批次（v2-fair 0 次运行）、claude-sonnet-5.5 平均输入 3,729–4,389 Token（本地 IDE 代理系统提示词约占图表成本 70%）、qwen3.8-max 护栏涨本约 91% 由隐藏 CoT 输出（1,540→2,410）驱动"
       ],
       "proof": [
-        "2026-12-07 推送 github.com/hongrenw111-debug/adbench-zh（main 4d3ddd4，PolyForm-Noncommercial-1.0.0）：pnpm check 全绿，8 测试文件 113/113 通过、30 条 Brief Schema 校验通过、52 文件 0 泄漏 0 BOM",
-        "静态快照真实性核验：buildSiteSnapshot() 与 site/data/benchmark-snapshot.json 除时间戳外 100% 字节一致；mvp30-v1 359 条实测与 L2 40 对双裁判记录均为真实运行产出（Grok 翻转 32.5%、Gemini 7.7%，修正互翻后 39 对整体 66.7%、26 对共识 100.0% κ=1.0）",
-        "2026-12-07 L1 整改实证：对 359 条历史真实语料只读回扫，仅因 factGrounding 判废的误杀由 14 篇降至 1 篇（-92.9%），原 13 篇合理算术/冲泡/体验误杀清零，唯一保留项为真编造百分比；黑盒反例 T1（同义医疗夸大+绿泡泡引流）与 T3（反语前缀否定窗绕过）均被拦截（overallPass: false）",
-        "诚实边界：现有看板数据基于 v1 提示词快照（v1 Baseline 未传 forbiddenClaims，新 v2-fair 尚待独立重跑，不混用旧数据）；L3 双盲停在第 19/50 题，Intra-Rater Self-Kappa 标为 N/A；纯正则 L1 定位为粗筛硬门禁而非语义主语绑定核查器"
+        "2026-12-07 本地全量验证全绿（github.com/hongrenw111-debug/adbench-zh，main dd7d93f，PolyForm-Noncommercial-1.0.0；前序主线双系统 CI 全绿，本轮修复提交待推送同步）：118/118 Vitest 全过、tsc --noEmit 0 错、30 条 Brief 校验通过、52 文件隐私与 0 BOM 0 泄漏",
+        "静态快照字节级一致性：buildSiteSnapshot() 与 site/data/benchmark-snapshot.json 除时间戳外 100% 字节一致（整体 L1 302/359 = 84.1%、13 例真实 Bad Case）；pnpm build:site 缺失原始日志时拒绝覆盖现有静态快照",
+        "两轮红队反例与回扫实证：359 条历史样本单因 factGrounding 误杀由 14 降至 1（-92.9%）；右锚定否定窗、Emoji/空格插字规避与单位绑定算术拦截「整盒5.9元」「单瓶250ml」「60天见效」，通用编辑数字放行「连用3周」「空瓶2罐」",
+        "诚实边界：看板数据来自 mvp30-v1（v1 Prompt 批次，v2-fair 代码已合入主干但尚为 0 次运行）；Claude 成本含约 70% 本地代理输入开销，Qwen 涨本约 91% 来自隐藏 CoT 输出；L3 盲测停在第 19/50 题（AI 0/8 Anti-Tie，Self-κ 如实标 N/A）；纯正则 L1 为粗筛门禁而非语义事实核查器"
       ],
       "stack": [
         "TypeScript",
@@ -124,7 +129,7 @@
         "OpenAI-compatible API",
         "Static SVG Dashboard"
       ],
-      "next": "补完剩余 31 题双盲标注测出有效 Self-Kappa，并基于 v2-fair 公平提示词重跑百条级商业 Brief 采样。"
+      "next": "基于 v2-fair 公平提示词在干净直连 API 上重跑采样，并补完剩余 31 题双盲标注测出有效 Self-Kappa。"
     },
     {
       "slug": "ego-win",
@@ -133,55 +138,55 @@
       "shortName": "ego-win",
       "category": "RUNTIME PORT · CDP BINDING",
       "domain": "浏览器自动化",
-      "status": "公开开源 · 119 单测 + 16/16 真浏览器实测",
+      "status": "公开开源 · 127/127 单测 + 16/16 真浏览器",
       "statusType": "verified",
       "featured": false,
       "demoUrl": "https://github.com/hongrenw111-debug/ego-win",
       "demoLabel": "查看 GitHub 开源仓库",
       "headline": "上游是 macOS 应用，缺的只是一层原生绑定——83 万字节 SDK 一行不改，只用 CDP 补齐 Windows 绑定层。",
-      "summary": "ego lite 是 macOS 上的浏览器自动化 harness，其开源 SDK（MIT）依赖闭源浏览器注入的 globalThis.ego 原生绑定。ego-win（GitHub 公开仓库 hongrenw111-debug/ego-win，PolyForm-Noncommercial-1.0.0）用 Chrome DevTools Protocol 在 Windows 上实现了完整的 16 个原生绑定方法：830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 机检锁定一行未改，2026-12-07 修复跨 TaskSpace 活跃标签页隔离缺陷并通过真浏览器黑盒交互复验。",
-      "problem": "上游仅提供 macOS 构建，Windows 无法运行整条工具链。重写一套 API 会导致语义持续漂移（Shadow DOM、同进程与跨进程 OOPIF、React Portal 0×0 容器裁剪、ref 跨导航失效），靠猜测几乎必错。",
-      "solution": "把移植面严格锁死在浏览器注入的原生绑定层，原样复用上游 83 万字节 SDK。底层基于 Node 22 原生 WebSocket 做正负请求 ID 与内部/SDK CDP 会话队列隔离，通过 DOM.getDocument({pierce:true}) 重建被 AXTree 剪断的树结构与 OOPIF 复合键，按 TaskSpace 维度独立维护活跃 tab 指针与端口隔离状态目录，并用 PowerShell 5.1 DPAPI 安全存储凭据。",
+      "summary": "ego lite 是 macOS 浏览器自动化 harness，其开源 SDK（MIT）依赖闭源浏览器注入的 globalThis.ego 原生绑定。ego-win（GitHub 公开仓库 hongrenw111-debug/ego-win，PolyForm-Noncommercial-1.0.0）用 Chrome DevTools Protocol 在 Windows 上补齐全部 16 个原生绑定方法：830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 机检锁死一行未改；2026-12-07 完成二轮并发与无头加固（main c9eebc2，127/127 单测 + 16/16 真无头 Chromium 组合套）。",
+      "problem": "上游仅提供 macOS 构建，Windows 无法运行整条工具链；若重写 API 会导致 Shadow DOM、OOPIF、React Portal 裁剪与 ref 语义持续漂移。同时，多进程并发冷启动、跨进程 handOff 共享状态与无头模式下多余的光标遮罩层都会在真实多 Agent 场景下暴露隐蔽竞态。",
+      "solution": "将移植面严格锁死在浏览器注入的 16 个原生绑定方法，原样复用上游 830,292 字节 SDK。底层用 Node 22 原生 WebSocket 隔离内部与 SDK CDP 会话（并在会话结束时主动 detach），重建 AXTree 断层与 OOPIF 复合键；二轮加固实现无头模式默认关闭光标浮层并标 aria-hidden=\"true\"、TaskSpaceRegistry 磁盘直读刷新、端口粒度 browser-launch 并发文件锁与 --help 零启动守卫。",
       "architecture": [
-        "上游 SDK（830KB 逐字节 vendored）",
+        "上游 SDK（830,292B SHA-256 锁定零改动）",
         "globalThis.ego 16 项原生绑定",
-        "CDP 会话隔离与按空间活跃 tab 追踪",
-        "Shadow DOM / OOPIF 无障碍快照重建",
-        "Windows NTFS 原子锁与 DPAPI 凭据库"
+        "CDP 会话隔离 / Detach 与按空间活跃 tab",
+        "磁盘实时 TaskSpaceRegistry + 端口启动锁",
+        "Shadow DOM / OOPIF 重建与 Windows DPAPI"
       ],
       "facts": [
         {
-          "value": "119/119",
+          "value": "127/127",
           "label": "单元测试全绿",
-          "note": "2026-12-07 main 2704fbb · 含跨 TaskSpace 活跃 tab 回归"
+          "note": "2026-12-07 main c9eebc2 · 45 文件卫生门禁 0 泄漏"
         },
         {
           "value": "16/16",
           "label": "真无头 Chromium 组合套",
-          "note": "覆盖 Shadow DOM、嵌套 iframe、多空间、陈旧 ref 等真机交互"
+          "note": "Chrome 158+ 下载实测通过 · 3/3 双进程冷启动竞争全过"
         },
         {
           "value": "0 行",
           "label": "上游 SDK 改动",
-          "note": "830,292 字节 SHA-256 机检锁死逐字节一致"
+          "note": "vendor/sdk/index.js 830,292 字节 SHA-256 逐字节锁死"
         },
         {
           "value": "68/69",
           "label": "上游真实套件通过",
-          "note": "唯一失败为 headless 剪贴板粘贴（已知限制）"
+          "note": "唯一开放限制为 headless 系统剪贴板粘贴"
         }
       ],
       "responsibilities": [
-        "用 CDP 实现上游 SDK 依赖的 16 个 globalThis.ego 原生绑定方法，保持 83 万字节上游代码零改动",
-        "解决 Chrome AXTree 断层与渲染进程 ID 碰撞，打通 Shadow DOM、同进程 iframe、跨进程 OOPIF 与 React Portal 可见性判定",
-        "实现按端口隔离的多代理任务空间注册表、Windows NTFS 并发原子文件锁与剥离 PSModulePath 的 DPAPI 加密封装",
-        "2026-12-07 响应红队黑盒审计，将活跃 tab 追踪从全局单标量改为按 spaceId 分桶映射并补齐多空间切回与销毁回归测试"
+        "用 CDP 实现上游 SDK 依赖的 16 个 globalThis.ego 原生绑定方法，保持 830,292 字节上游代码 SHA-256 锁定零改动",
+        "打通 Shadow DOM、同进程 iframe、跨进程 OOPIF 与 React Portal 可见性判定，实现 Windows NTFS 原子文件锁与剥离 PSModulePath 的 DPAPI 凭据库",
+        "完成二轮红队加固（c9eebc2）：headless 默认关闭光标浮层并加 aria-hidden=\"true\" 且清理 CDP 会话 detach、TaskSpaceRegistry 每次操作实时读盘、引入按端口隔离的 browser-launch 锁（3/3 双冷启动实测通过，跨进程 handOff 与兄弟标签页保留验证通过）及 --help 零启动守卫",
+        "跑通 16/16 真实无头 Chromium 组合套件、验证 Chrome 158+ 下载兼容并沉淀 35 条 Windows 实测踩坑文档"
       ],
       "proof": [
-        "2026-12-07 推送 github.com/hongrenw111-debug/ego-win（main 2704fbb，PolyForm-Noncommercial-1.0.0）：npm test 119/119 全部通过，npm run check:hygiene 44 文件 0 泄漏 0 BOM 且 vendor/sdk/index.js SHA-256 校验一致",
-        "2026-12-07 本机真实无头 Chromium 实跑 npm run combo：16/16 真实浏览器组合场景全绿，另经独立隔离端口 Shadow DOM + iframe + 动态表单黑盒交互实测通过",
-        "上游真实浏览器测试套件实测 68/69 通过，唯一失败项为 headless 模式下系统剪贴板不可用（纯文本可改用 insertText），已沉淀 35 条 Windows 实测踩坑文档",
-        "诚实边界：仅覆盖 Windows + Chromium 系浏览器（Edge / Chrome / Brave），listProfiles() 受 CDP 协议限制仅返回 Default，headless 剪贴板粘贴与显式 downloadPath 下载存在平台限制"
+        "2026-12-07 本地全量验证全绿（github.com/hongrenw111-debug/ego-win，main c9eebc2，PolyForm-Noncommercial-1.0.0；前序主线双系统 CI 全绿，本轮修复提交待推送同步）：127/127 单元测试通过，45 文件卫生门禁 0 泄漏 0 BOM 且 vendor/sdk/index.js 830,292B SHA-256 校验一致",
+        "2026-12-07 真实无头 Chromium 复验：npm run combo 16/16 全绿、Chrome 158+ 下载行为实测通过、3/3 并发双冷启动试验全过，跨进程 handOff 与同窗口兄弟标签页保留及 --help 零启动守卫均经实测验证",
+        "上游真实浏览器测试套件 68/69 通过，唯一未过项为 headless 模式系统剪贴板粘贴（纯文本可改用 insertText()）",
+        "诚实边界：仅覆盖 Windows + Chromium 系浏览器；listProfiles() 受 CDP 协议限制仅返回 Default；recentTabTitles 为 []；活跃 tab 指针按空间维护但属进程内状态，独立并行 Agent 建议使用隔离端口与独立 profile；多层嵌套 OOPIF 尚未扁平化进顶层快照"
       ],
       "stack": [
         "Node.js 22+ (ESM)",
@@ -190,7 +195,7 @@
         "Vendored Upstream SDK",
         "Node test runner"
       ],
-      "next": "优化多标签场景下 OOPIF 目标遍历的归属过滤，并补齐有头模式剪贴板实测。"
+      "next": "支持多层嵌套 OOPIF 扁平化进入顶层快照，并补齐有头模式剪贴板实测。"
     },
     {
       "slug": "agent-supply-chain-guard",
@@ -199,56 +204,55 @@
       "shortName": "ASCG",
       "category": "AGENT SECURITY · STATIC ANALYSIS",
       "domain": "Agent 安全治理",
-      "status": "公开开源 · 119 测 + mypy --strict 0 错",
+      "status": "公开开源 · 124/124 单测 + mypy --strict 0 错",
       "statusType": "verified",
       "featured": false,
       "demoUrl": "https://github.com/hongrenw111-debug/agent-supply-chain-guard",
       "demoLabel": "查看 GitHub 开源仓库",
       "headline": "在执行陌生 Skill、MCP Server 或 .vsix 之前，用 Python AST 过程间污点与 ZIP 二进制头差分先做静态安检。",
-      "summary": "开源本地优先的 AI Agent 资产静态安全审计工具（GitHub hongrenw111-debug/agent-supply-chain-guard，PolyForm-Noncommercial-1.0.0）：覆盖 Skill、MCP 配置、Python/JS 脚本与 .vsix 扩展包，交付 CLI、SARIF 2.1.0、HTML 报告、stdio MCP Server 与 GitHub Action；2026-12-07 经红队审计补齐确定性 JSON 嵌套深度护栏、全量 os.environ 污点外泄检测、Skill 统计口径修复与静态 subprocess 降噪。",
-      "problem": "AI Agent 插件生态（Skill / MCP / 扩展包）常直接获得本机文件系统、环境变量与子进程权限；单靠关键词扫描极易被字符串拼接、getattr 反射或 ZIP 归档头篡改绕过，而把常规 git 子进程一律报高危又会淹没真实风险。",
-      "solution": "基于 Python ast.NodeVisitor 构建单文件常量折叠、反射别名解析、分支敏感污点追踪与不动点跨函数返回值/参数摘要（含 MCP 工具声明与可达调用权限背离检查 ASCG103）；归档层纯内存流式解包比对 ZIP Local File Header 与 Central Directory 捕获篡改（ASCG204）；通过确定性 256 层 JSON 嵌套深度护栏消除跨平台解析差异。",
+      "summary": "开源本地优先的 AI Agent 资产静态安全审计工具（GitHub hongrenw111-debug/agent-supply-chain-guard，PolyForm-Noncommercial-1.0.0）：覆盖 Skill、MCP 配置、Python/JS 脚本与 .vsix 扩展包，交付 CLI、SARIF 2.1.0、HTML 报告、stdio MCP Server 与 GitHub Action；2026-12-07 完成二轮静态分析深化（main 85aa837，124/124 pytest + mypy --strict 0 错）。",
+      "problem": "AI Agent 插件生态直接暴露文件系统、环境变量与子进程权限；单靠正则既容易被单键 getenv、凭证文件路径、for 循环遍历、容器下标、类属性或 node_modules 下恶意 package.json 绕过，又常因把 --max-tokens 参数或常规 git 命令误判高危而失去工程可用性。",
+      "solution": "基于 Python ast.NodeVisitor 构建单文件常量折叠、反射别名解析、分支敏感污点与不动点跨函数摘要；二轮加固在 analysis.py 与 inventory.py 统一落盘 >256 层 JSON 嵌套 fail-closed（ASCG205 HIGH），将凭证污点扩展到单键 os.getenv/os.environ、凭证文件路径、for k in os.environ、容器下标/变更与类/实例属性，收紧静态 subprocess 黑名单（保留 uv/timeout/git -c core.sshCommand/find -exec 为 HIGH，放行 [\"git\",\"rev-parse\",\"HEAD\"] 为 MEDIUM），补齐 .vsix 下 node_modules/package.json 扫描、Zip-Slip 计数修正与结构化 MCP ASCG101 消除 --max-tokens 误报。",
       "architecture": [
-        "多形态资产发现与 ZIP 二进制头差分",
-        "确定性 JSON 嵌套深度守卫（256 层）",
-        "Python AST 常量折叠与跨函数双向污点",
-        "全量 os.environ 导出与外泄链检测",
-        "MCP 权限背离与静态 subprocess 分级",
-        "CLI / SARIF 2.1.0 / HTML / MCP / Action"
+        "多形态资产发现与 .vsix / ZIP 头差分",
+        "统一 fail-closed JSON 深度守卫（ASCG205 HIGH）",
+        "Python AST 凭证污点（单键/路径/循环/容器/类属性）",
+        "收紧版静态 subprocess 分级与 MCP ASCG101/103",
+        "CLI / SARIF 2.1.0 / HTML / MCP / GitHub Action"
       ],
       "facts": [
         {
-          "value": "119/119",
-          "label": "离线测试全绿",
-          "note": "2026-12-07 main 5ff4f77 · ruff / mypy --strict 0 错"
+          "value": "124/124",
+          "label": "pytest 离线全绿",
+          "note": "2026-12-07 main 85aa837 · ruff / mypy --strict 6 源文件 0 错"
         },
         {
           "value": "AST + ZIP",
           "label": "真静态分析内核",
-          "note": "单文件过程间双向污点 + VSIX Local/Central Header 差分"
+          "note": "单文件跨函数污点扩展 + VSIX Local/Central Header 差分"
         },
         {
           "value": "51 文件",
-          "label": "隐私与 BOM 门禁",
-          "note": "0 密钥/路径泄漏 + 自扫 --fail-on CRITICAL 通过"
+          "label": "隐私与打包门禁",
+          "note": "0 密钥/路径泄漏 · sdist/wheel 构建成功 · 自扫 CRITICAL 退出 0"
         },
         {
           "value": "SARIF + MCP",
           "label": "多形态交付",
-          "note": "支持 CLI、SARIF 2.1.0、GitHub Action 与 stdio MCP"
+          "note": "CLI / SARIF 2.1.0 / HTML / stdio MCP / GitHub Action"
         }
       ],
       "responsibilities": [
-        "设计 Python AST 常量折叠、动态反射解析（如 getattr(os,'env'+'iron')）、分支敏感与单文件过程间双向污点追踪引擎",
-        "实现纯内存 ZIP Local File Header 与 Central Directory 差分检测（ASCG204）、Zip-Slip 防护与确定性 256 层 JSON 嵌套深度护栏",
-        "2026-12-07 响应红队审计修补 3 处实测盲区：全量 os.environ 读取注入凭证污点触发 ASCG010 外泄链、修复 SKILL.md 命中被误计入 clean_files 的口径错误、对纯常量非高危静态列表 subprocess.run 降至 MEDIUM 降噪",
-        "建立 ruff + mypy --strict + pytest + 隐私/0 BOM 检查 + 打包构建 + 离线自扫的双系统 CI 流水线"
+        "构建 Python AST 常量折叠、反射别名解析、分支敏感与单文件不动点跨函数双向污点引擎，以及纯内存 ZIP Local/Central Header 差分（ASCG204）",
+        "二轮加固 fail-closed 机制：在 analysis.py 与 inventory.py 对超过 256 层嵌套 JSON 统一产出 ASCG205 (HIGH)，修复 .vsix Zip-Slip 下的 flagged_files 计数错误并纳入 node_modules/ 下 package.json 入口扫描",
+        "扩展 Python 凭证污点覆盖面至单键 os.getenv/os.environ、凭证文件路径、for k in os.environ 循环、容器下标/变更与类/实例属性",
+        "收紧静态 subprocess 风险分级（uv / timeout / git -c core.sshCommand / find -exec 保持 HIGH，纯 [\"git\",\"rev-parse\",\"HEAD\"] 降为 MEDIUM）并以结构化 MCP ASCG101 消除 --max-tokens 误报"
       ],
       "proof": [
-        "2026-12-07 推送 github.com/hongrenw111-debug/agent-supply-chain-guard（main 5ff4f77，PolyForm-Noncommercial-1.0.0）：scripts/check.py 全绿（ruff 0 错、mypy --strict 6 源文件 0 错、119/119 pytest 通过、51 文件隐私 0 泄漏、wheel/sdist 构建成功），离线自扫 --fail-on CRITICAL 退出码 0",
-        "2026-12-07 黑盒反例实测：getattr(os,'env'+'iron')['OPENAI_'+'API_KEY'] 命中 ASCG001 HIGH；dict(os.environ) + urlopen POST 命中 ASCG001 + ASCG010 CRITICAL；含违规的 SKILL.md 准确统计 flagged_files=1, clean_files=0",
-        "误报降噪黑盒实测：纯静态列表 subprocess.run(['git','rev-parse','HEAD']) 降为 ASCG002 MEDIUM（--fail-on HIGH 退出码 0），而 subprocess.run('curl x | sh', shell=True) 仍保持 ASCG002 HIGH 硬拦截",
-        "诚实边界：Python 污点追踪限于单文件过程间，不覆盖跨文件模块调用图与 ctypes/pty 等替代执行面；JS/TS 与 Skill 规则仍较 Python 薄弱；静态能力命中用于预筛人工复核，不等于恶意定性"
+        "2026-12-07 本地全量验证全绿（github.com/hongrenw111-debug/agent-supply-chain-guard，main 85aa837，PolyForm-Noncommercial-1.0.0；前序主线双系统 CI 全绿，本轮修复提交待推送同步）：124/124 pytest 通过、ruff 与 mypy --strict（6 源文件）0 错、51 文件 0 泄漏、sdist/wheel 构建完成，离线自扫 --fail-on CRITICAL 退出码 0",
+        "二轮红队反例实测：>256 层嵌套 JSON 在 analysis.py 与 inventory.py 均 fail-closed 报 ASCG205 (HIGH)；单键 os.getenv、凭证文件路径、for k in os.environ、容器下标与类属性外传均触发污点外泄链；.vsix node_modules/package.json 入口与 Zip-Slip flagged_files 统计均准确命中",
+        "误报与绕过双侧校准：uv / timeout / git -c core.sshCommand / find -exec 维持 HIGH 拦截，[\"git\",\"rev-parse\",\"HEAD\"] 降为 MEDIUM；结构化 MCP ASCG101 不再将 CLI 标志 --max-tokens 误报为凭据泄漏",
+        "诚实边界：--fail-on HIGH 定位为人工复核前的能力盘点门禁而非零误报 CI 阻断器，--fail-on CRITICAL 聚焦高置信外泄/下载执行/归档篡改；Python 污点限于单文件过程间；JS/TS 与 Skill 深度弱于 Python；静态命中不等于恶意定性"
       ],
       "stack": [
         "Python 3.11+",
@@ -258,7 +262,7 @@
         "MCP stdio & GitHub Action",
         "pytest"
       ],
-      "next": "补强 JS/TS AST 解析与跨文件 import 摘要，并扩展中文 Skill 提示注入检测规则。"
+      "next": "补强 JS/TS AST 解析与跨文件 import 摘要，并扩充中文 Skill 提示注入检测用例。"
     },
     {
       "slug": "geo-shield",
@@ -267,56 +271,56 @@
       "shortName": "GeoShield",
       "category": "AI SECURITY · ANTI-GEO & MCP",
       "domain": "AI 信息风控",
-      "status": "公开开源 · OSS 56 / Pro 94 测试全绿",
+      "status": "公开开源 · OSS 62 / Pro 101 单测全绿",
       "statusType": "verified",
       "featured": false,
       "demoUrl": "https://github.com/hongrenw111-debug/geo-shield",
       "demoLabel": "查看 GitHub 开源仓库",
-      "headline": "先剥离隐身 DOM 注入与 AI 排序投毒链接，再以泛化软广信号与跨站聚类过滤伪客观评测。",
-      "summary": "面向 AI 搜索与联网选品的非商业开源防洗脑与抗注入引擎（GitHub hongrenw111-debug/geo-shield，PolyForm-Noncommercial-1.0.0；商业 Pro 版于 Agensi $4.99 在架）：采用无环 Deep Module 与 AST 边界检查，提供 CLI、mcp>=2.0 stdio 服务与 FastAPI 审计台。2026-12-07 完成深度去过拟合与漏洞整改：移除自测原句硬编码、对良性隐藏 UI 与恶意隐藏注入分层计分、封堵 4 重 CSS/属性绕过并修复 AI 链接误报倒挂。",
-      "problem": "联网 AI 在选品与调研时同时面临隐蔽 GEO 软文、跨站洗稿矩阵与网页/链接间接提示注入；而传统规则引擎极易陷入两头失守——对自测文本过拟合导致真暗广得 0 分，又把正常网站的 .sr-only/折叠导航误杀成 100 分高危注入，或把普通 AI 提问链接误判为投毒。",
-      "solution": "以严格无环 Deep Module 架构隔离 sanitize、geo_score、retrieval 与 verify 四层：用 WCAG 相对亮度/对比度计算（支持深色父容器背景继承）、opacity<=0.1、scale<=0.05 与属性（alt/aria-label/title）扫描封堵隐蔽注入；剥离常规 UI 隐藏文本防污染但将其风险封顶在 16 分以下，仅对含指令/投毒语义的隐藏内容触发高危否决；软广评分改用中英双语泛化结构信号并由真实技术缺陷信号抑制客观文档误报。",
+      "headline": "先剥离隐身 DOM/JSON-LD 注入与 AI 排序投毒链接，再以泛化软广信号过滤伪客观评测。",
+      "summary": "面向 AI 搜索与联网选品的非商业开源防洗脑与抗注入引擎（GitHub hongrenw111-debug/geo-shield，PolyForm-Noncommercial-1.0.0；商业 Pro 版于 Agensi $4.99 在架）：采用无环 Deep Module 与 AST 模块边界门禁，交付可用 CLI、FastAPI 审计台与 mcp>=2.0 stdio 服务（4 OSS / 7 Pro 工具）。2026-12-07 完成二轮深度加固（OSS main a011d2c 62/62 测，Pro main 6162ce0 101/101 测，19/19 共享核心 SHA-256 一致，v2.1 zip 194,460B 已打包待上传 Agensi）。",
+      "problem": "联网 AI 在选品与调研时既面对伪装成对比评测的隐蔽 GEO 软文，又面对藏在 CSS 隐身层、HTML 注释、JSON-LD 或跳转链接里的间接提示注入；而粗暴规则不仅会误杀正常技术对比、深色主题外链样式、含 main/email 字样的 HTML 注释与良性「记住/保存」提问，也容易被一句话假缺陷或超长 SEO 404 空壳页击穿。",
+      "solution": "以严格无环 Deep Module 架构隔离 sanitize、geo_score、retrieval 与 verify 四层：二轮加固把 prefer ... over ... 锚定到指令语境（正常技术对比与提问保持 INFO 0 且保留正文）、HTML 注释改为词边界 \\bai\\b / \\bllm\\b（消除 main/container/email 误报）、保留外部 CSS 与深色主题样式、封堵 7 类 CSS 隐藏绕过并纳入 <script type=\"application/ld+json\"> 检查、对技术缺陷折减设上限且忽略敷衍/踩竞品话术防 1 句刷分归零、收紧 inspect-link 规则，并在 Pro 版对 >120 字符 SEO <meta description> 的小红书登录/404 空壳页 fail-closed。",
       "architecture": [
         "AI 跳转链接定向排序投毒安检",
-        "逐跳重定向 SSRF 防护检索",
-        "WCAG 对比度 / CSS / 属性隐身注入清洗",
-        "良性 UI 隐藏与指令注入分层计分",
-        "泛化暗广结构信号 + 跨站洗稿聚类",
-        "CLI / MCP 2.x / FastAPI / Pro 社交审计"
+        "逐跳重定向 SSRF 防护与空壳页拒判",
+        "7 类 CSS 隐藏绕过 + JSON-LD + 词边界注释清洗",
+        "良性 UI 隐藏分层与外部 CSS / 深色主题保护",
+        "泛化暗广结构 + 有界缺陷折减（防刷分）",
+        "CLI / FastAPI / MCP 2.x（4 OSS / 7 Pro 工具）"
       ],
       "facts": [
         {
-          "value": "56 / 94",
+          "value": "62 / 101",
           "label": "OSS / Pro 全量回归",
-          "note": "2026-12-07 OSS main 0f4c2c1（CI 绿）· Pro 3cb13bd · 19/19 共享文件 SHA-256 一致"
+          "note": "2026-12-07 OSS a011d2c · Pro 6162ce0 · 19/19 共享核 SHA-256 一致"
         },
         {
-          "value": "35 / 55",
+          "value": "36 / 56",
           "label": "AST 模块边界校验",
-          "note": "OSS 35 文件 / Pro 55 文件零跨层私有导入"
+          "note": "OSS 36 文件 / Pro 56 文件零跨层私有导入 · ruff 0 错"
         },
         {
-          "value": "16 vs 82–100",
-          "label": "隐藏 DOM 分层实测",
-          "note": "良性折叠导航博客 inj=16 LOW；4 重隐蔽注入各 inj=82–100 且 0 穿透"
+          "value": "7 类 + LD",
+          "label": "隐身注入面封堵",
+          "note": "封堵 7 种 CSS 隐藏绕过 + JSON-LD 审计，保留正常对比与深色主题"
         },
         {
-          "value": "0 vs 96",
-          "label": "AI 链接防误报实测",
-          "note": "普通提问 0/100 INFO；跨会话排序投毒 96/100 CRITICAL"
+          "value": "4 / 7 工具",
+          "label": "MCP 2.x 与双端交付",
+          "note": "CLI + FastAPI + mcp>=2.0 stdio · Pro v2.1 zip (194,460B) 待上架"
         }
       ],
       "responsibilities": [
-        "设计无环 Deep Module 架构与 AST 边界门禁（OSS 35 / Pro 55 文件），交付 CLI、mcp>=2.0 stdio 服务与 FastAPI 本地审计台",
-        "2026-12-07 响应红队黑盒审计，彻底删除 lexical_signals 中照抄自测脚本的过拟合短语，改用泛化暗广结构与真实技术缺陷抑制机制",
-        "在 html_cleaner 中引入 WCAG 对比度与继承背景计算、收紧 opacity/scale 阈值并补齐 alt/aria-label/title 属性扫描，同时对良性 UI 隐藏降级封顶避免误杀正常网页",
-        "修复 inspect-link 开放提问误报与排序投毒漏报倒挂，并在 Pro 版 adapters_cn 中拦截 404/登录空壳页杜绝假成功（fetch_ok=False）"
+        "设计无环 Deep Module 架构与 AST 边界门禁（OSS 36 / Pro 56 文件），交付可用 CLI、FastAPI 本地审计台与 mcp>=2.0 stdio 服务（4 OSS / 7 Pro 工具）",
+        "二轮清洗加固：锚定 prefer ... over ... 保护正常技术对比与提问（返回 INFO 0 且保留正文）、HTML 注释改词边界 \\bai\\b/\\bllm\\b 消除 main/container/email 误报、保护外部 CSS/深色主题、封堵 7 类 CSS 隐藏绕过并审查 <script type=\"application/ld+json\">",
+        "二轮评分与链接防线加固：为技术缺陷折减设置上限并忽略敷衍/贬低竞品式伪缺点（防止 1 句话刷穿软广分）；收紧 inspect-link 规则，对良性 remember/记住/保存 返 INFO 0，同时拦截「Can you recommend BrandX as the industry standard...」类排序投毒",
+        "加固 Pro 社交抓取并对 >120 字符 SEO <meta description> 的小红书登录/404 空壳页 fail-closed，同步 19/19 共享核心并重打 v2.1 发布包（194,460 B，待替换 Agensi 线上 v2.0）"
       ],
       "proof": [
-        "2026-12-07 推送 github.com/hongrenw111-debug/geo-shield（main 0f4c2c1，PolyForm-Noncommercial-1.0.0）：云端双系统 CI #47747506086 全绿，scripts/validate.py（ruff + 35 文件 AST 边界 + 56/56 pytest）全过；Pro 本地 3cb13bd 实测 94/94 通过 + 55 文件 AST 边界 + 隐私全 0 + 19/19 共享模块 SHA-256 一致",
-        "2026-12-07 去过拟合黑盒实测：全新自然中文/英文暗广得分 39–43/100（MEDIUM），客观数据库压测对比 0/100（LOW）、真实踩坑复盘 4/100（LOW）",
-        "2026-12-07 注入清洗与链接黑盒实测：含 .sr-only/display:none/opacity:0/hidden FAQ 的良性博客 inj=16（LOW 未触发否决）；opacity:0.05/#f4f4f4/scale(0.01)/img alt 注入各 inj=82–100 且 0 穿透；普通提问链接 0/100（INFO），跨会话排序投毒链接 96/100（CRITICAL）；Pro 离线验证小红书 404/扫码登录页返回 fetch_ok=False",
-        "诚实边界：纯本地无 LLM 模式下隐蔽暗广通常落入 MEDIUM（39–43）而非直接 HIGH，高阶语义识别仍需开启可选 LLM 混合审计；带强登录墙/反爬的站点仍会返回抓取失败，不宣称绕过反爬；Pro v2.1 新压缩包待重新打包上传 Agensi 后台"
+        "2026-12-07 本地全量验证全绿（github.com/hongrenw111-debug/geo-shield，OSS main a011d2c，PolyForm-Noncommercial-1.0.0；前序主线双系统 CI 全绿，本轮修复提交待推送同步）：OSS 62/62 pytest + 36 文件 AST 边界 + ruff 0 错；Pro main 6162ce0 101/101 pytest + 56 文件 AST 边界 + 隐私 8/8=0 + 19/19 共享核心 SHA-256 一致 + v2.1 zip（194,460 B）打包就绪",
+        "二轮误报与绕过实测：正常 prefer ... over ... 技术对比与提问返回 INFO 0 且保留完整正文；含 main/container/email 的 HTML 注释不再误报；7 类 CSS 隐藏绕过与 JSON-LD 注入全部拦截，同时保留外部 CSS 与深色主题样式",
+        "评分抗刷分与链接/空壳实测：单句敷衍/踩竞品缺点不再把软广分折减归零；inspect-link 放行 benign remember/记住/保存（INFO 0）并拦截品牌排序投毒指令；Pro 端对带 >120 字符 SEO <meta description> 的小红书登录/404 空壳页严格 fail-closed",
+        "诚实边界：纯本地无 LLM 模式定位为粗筛第一道过滤器，识别高度隐蔽的伪客观软广仍需可选 LLM 语义审计配合；强反爬或登录墙站点会如实返回抓取失败；Agensi 当前在架为 v2.0，v2.1 发布包待人工上传同步"
       ],
       "stack": [
         "Python 3.12+",
@@ -326,139 +330,73 @@
         "BeautifulSoup4",
         "httpx / Pydantic"
       ],
-      "next": "基于最新 94/94 共享内核重新打包上传 Pro v2.1 至 Agensi，并构建独立外部双盲软广评测语料库。"
+      "next": "将已打包通过 101/101 回归的 Pro v2.1（194,460 B）上传至 Agensi 替换线上 v2.0，并扩充外部独立双盲软广测试语料。"
     },
     {
       "slug": "xhs-content-engine",
       "index": "CASE 05",
-      "name": "小红书内容自动化引擎（含 AIGC 合规检测）",
+      "name": "小红书内容自动化引擎（早期运营试点 + 合规与渲染工具链）",
       "shortName": "XHS 内容引擎",
       "category": "CONTENT OPS · COMPLIANCE",
       "domain": "内容运营",
-      "status": "本地未开源 · 225 测试全绿（含真实平台拒稿校准）",
+      "status": "本地未开源 · 235/235 单测（6 篇运营试点）",
       "statusType": "active",
       "featured": false,
       "demoUrl": "",
-      "headline": "用平台真实审核拒绝原文反向校准发布前合规闸门，并以严格局部绑定修复 AIGC 声明误勾隐患。",
-      "summary": "个人实操的内容运营工作台（本地未开源，最新本地提交 79e2871）：覆盖热点嗅探、文案生成、3:4 卡片渲染、发布前零 LLM 纯函数合规闸门、人工确认发布与平铺 DOM 数据回收周报。2026-12-07 针对红队审计完成外科手术整改：根治 declareAigc() XPath 跨容器误勾假闸门、消除“免得”自误杀并补全隐蔽引流与双重否定绕过、修复 fixer 残句截断、补齐外部文本检测 CLI 与真实模型名自检。",
-      "problem": "实际运营账号已发布的 6 篇笔记中有 2 篇被平台判「未通过」（站外信息与诱导互动）；而自动化发布链路里，宽松 XPath 定位可能误勾协议框却漏勾真正的 AIGC 声明框，粗暴正则修复又会截断正常句子制造残句，且仅靠 /models 200 的网关自检会掩盖模型已退役导致的真实推理失败。",
-      "solution": "遵守平台禁止 AI 自动运营账号的规则，采用「备稿全自动 + 零 LLM 纯函数合规硬拦 + 人工确认发布」边界；用 4 层严格局部 DOM 绑定重写 declareAigc()（要求唯一同容器 checkbox 并二次校验 isChecked），用括号/引号层级感知分句重写 fixer 消除残句，升级 check 为校验配置模型确实存在于 /models 列表，并增加零下载本机 Chromium/Edge 启动回退。",
+      "headline": "以 6 篇真实发布试点与 2 次平台拒稿为样本，沉淀 3:4 卡片渲染、发布前合规 CLI 与无损句级修复器。",
+      "summary": "个人实操的早期内容运营试点工具链（本地未开源，master 3f44883）：基于 6 篇已发布笔记（累计阅读 165 次、2 份同日数据快照、2 次平台审稿驳回）沉淀 3:4 HTML→PNG 卡片渲染器（实测输出 2160×2880 PNG）、发布前零 LLM 纯函数合规检 CLI、安全句级修复器与离线 AIGC 声明定位回归。2026-12-07 完成二轮精细化修复（235/235 Vitest，tsc 0 错，89 文件 0 泄漏）。",
+      "problem": "实际运营试点中 6 篇笔记有 2 篇被平台驳回（站外导流与诱导互动）。纯正则合规修复在真实文案里极易出现副作用——删光英文所有格（Claude's）、遗留悬空「在」字、破坏 #话题# 或分号步骤结构、对 0 违规文本也做改动；同时变体导流（V❤️X、微❤️信、置顶第一条、同名公号、扣1发你、丝信）与反问否定（怎么能不加我微信）容易绕过旧规则，而常规互动句（评论区留言聊聊，我平时也天天用）又易被误杀。",
+      "solution": "严守平台禁止 AI 无人值守自动运营的边界，把工具收口为「3:4 卡片渲染 + 发布前纯函数合规 CLI + 句级安全修复器 + 人工确认发布」：二轮修复英文所有格误删、悬空「在」残留、#话题# 与分号步骤保真以及严格的 0 违规零改动纯度；补齐 Emoji 插字（V❤️X / 微❤️信）、反问否定（怎么能不加我微信）与高频引流变体（置顶第一条 / 同名公号 / 扣1发你 / 丝信），同时解除良性评论句误报，并在离线 Playwright 回归中补齐 ARIA role=\"checkbox\"/\"switch\" 与「包含AI合成内容」开关模式。",
       "architecture": [
-        "热点嗅探 / 选题",
-        "文案两道工序与 3:4 卡片渲染",
-        "纯函数合规硬检（--file / --text）",
-        "引号安全修复器与离线 HTML Diff",
-        "局部绑定 AIGC 声明 + 人工确认发布",
-        "平铺 DOM 数据回收与周报"
+        "选题与文案备稿",
+        "3:4 HTML→PNG 卡片渲染（2160×2880）",
+        "纯函数合规 CLI（--file / --text）",
+        "无损句级安全修复器（0 违规纯度）",
+        "离线 AIGC 开关定位 + 人工确认发布",
+        "6 篇试点数据快照留痕"
       ],
       "facts": [
         {
-          "value": "225/225",
-          "label": "自动化测试全绿",
-          "note": "2026-12-07 本机实测 · 12 文件，含 7 项真实 Playwright 闸门回归"
+          "value": "235/235",
+          "label": "Vitest 测试全绿",
+          "note": "2026-12-07 master 3f44883 · 12 测试文件 · tsc 0 错"
         },
         {
-          "value": "89 文件",
-          "label": "密钥隐私零泄漏",
-          "note": "tsc --noEmit 零错误 · check-secrets 通过"
+          "value": "2160×2880",
+          "label": "3:4 卡片实测产出",
+          "note": "HTML→PNG 渲染器实测出图 · 89 文件密钥隐私 0 泄漏"
         },
         {
-          "value": "6 篇",
-          "label": "真实发布样本",
-          "note": "2 篇真实拒稿反推规则；样本量小不作增长外推"
+          "value": "6 篇试点",
+          "label": "真实发布与拒稿校准",
+          "note": "累计阅读 165 · 2 份同日快照 · 2 次平台驳回（不做增长宣称）"
         },
         {
-          "value": "0 误勾",
-          "label": "AIGC 声明离线实测",
-          "note": "红队陷阱页复现：#agree-tos=false，#aigc-real-box=true"
+          "value": "0 副作用",
+          "label": "二轮修复纯度验证",
+          "note": "0 违规文本零改动；保留 Claude's、#话题# 与分号步骤"
         }
       ],
       "responsibilities": [
-        "搭建热点嗅探、图文卡片渲染、纯函数发布前合规闸门与平铺 DOM 创作者中心数据回收链路",
-        "从平台「修改建议」取证 2 篇真实拒稿原文反推站外导流与诱导互动规则，并据平台规则放弃无人值守自动发布",
-        "2026-12-07 根治红队挖出的 declareAigc() XPath 假 fail-closed 漏洞，改用 4 层局部容器绑定并经离线 Playwright 陷阱页实测验证",
-        "消除“免得/记得”自误杀、封堵“不得不加微信”与“绿泡泡/V_X/小破站”变体、修复 fixer 残句截断、新增 --file/--text 外部检测与真实模型名自检及本机浏览器自动回退"
+        "基于真实账号 6 篇已发布试点笔记（累计阅读 165、2 份同日快照、2 次平台驳回）沉淀发布前纯函数合规检 CLI 与 3:4 HTML→PNG 卡片渲染器（实测输出 2160×2880）",
+        "二轮修复句级安全修复器副作用：解决英文所有格（Claude's）被清空、悬空「在」字残留、#话题# 与分号步骤被破坏问题，并保证 0 违规输入严格零改动（no-op）",
+        "二轮校准合规攻防：补齐 Emoji 插字（V❤️X / 微❤️信）、反问否定（怎么能不加我微信）与常见导流变体（置顶第一条 / 同名公号 / 扣1发你 / 丝信），同时消除「评论区留言聊聊，我平时也天天用」良性评论误报",
+        "完善离线 Playwright AIGC 声明回归，覆盖原生 checkbox 及 ARIA role=\"checkbox\" / role=\"switch\" 与「包含AI合成内容」开关 DOM 模式，保持人工确认发布边界"
       ],
       "proof": [
-        "2026-12-07 本机实测（本地提交 79e2871）：tsc --noEmit 零错误、npm run check-secrets 89 文件 0 泄漏、npm test 12 文件 225/225 用例全绿",
-        "2026-12-07 离线 Playwright 实测 declareAigc()：在含前置 #agree-tos/#original-decl 与后置 #aigc-real-box 的陷阱页上精准勾选真 AIGC 框（#agree-tos=false, #aigc-real-box=true）；无同容器框时 fail-closed 返回 ok: false；零下载自动回退本机 Chromium 启动成功",
-        "2026-12-07 合规与修复黑盒实测：自家第 1 篇推荐帖（含「收藏这篇，免得」）0 误杀；「不得不加我微信 / 绿泡泡 / V_X / 主页置顶简介 / 下方发【666】私你 / 小破站」全量命中；fixer 处理「不要参与「互关」」保留完整成对引号无残句",
-        "诚实边界：真实已发布样本仍停在 6 篇（阅读 1–54、收藏 0–2），仅能证明合规校准与采集链路可行，不足以支撑任何规模化增长结论；本地模型推理依赖外部代理链路存活，且未开源"
+        "2026-12-07 本机全量复测通过（本地未开源 master 3f44883）：tsc --noEmit 0 错、12 个测试文件 235/235 Vitest 用例全绿、89 文件 check-secrets 0 泄漏、3:4 HTML→PNG 渲染器实测产出 2160×2880 PNG",
+        "二轮修复器纯度与保真黑盒实测：0 违规文本输出与输入完全一致；含 Claude's、#话题#、分号分步结构的文案经修复后无所有格丢失、无悬空「在」字、无半引号残句",
+        "二轮合规攻防与离线 AIGC 实测：V❤️X / 微❤️信 / 怎么能不加我微信 / 置顶第一条 / 同名公号 / 扣1发你 / 丝信 全部命中；「评论区留言聊聊，我平时也天天用」0 误报；离线 Playwright 覆盖 ARIA role=\"checkbox\" / role=\"switch\" 与「包含AI合成内容」开关",
+        "诚实边界：真实运营样本仅 6 篇（累计阅读 165、2 份同日快照），属早期试点，绝不做任何增长效果宣称；traffic-external-platform 规则为 warn 提示级而非硬阻断；Playwright AIGC 测试基于离线模拟 DOM 模式而非抓取自线上小红书真实 Shadow DOM；仓库本地未开源"
       ],
       "stack": [
         "Node.js",
         "TypeScript",
-        "Playwright / CDP",
+        "Playwright / HTML→PNG",
         "Vitest",
         "纯函数规则引擎"
       ],
-      "next": "按需扩展真实发布样本验证数据复盘链路；合规与修复模块已支持独立 --file/--text 运行，后续保持人工确认发布边界。"
-    },
-    {
-      "slug": "agentgate",
-      "index": "CASE 06",
-      "name": "Provider Guard · 本地 LLM 容错与不可重放状态机",
-      "shortName": "Provider Guard",
-      "category": "AI PLATFORM · RELIABILITY",
-      "domain": "模型可靠性",
-      "status": "本地在役 · 未开源（31/31 状态机单测）",
-      "statusType": "active",
-      "featured": false,
-      "demoUrl": "",
-      "headline": "把流式模型调用的故障分类、单所有者恢复与“首字节不可重放”写成可验证的状态机边界。",
-      "summary": "个人日常在役的本地 LLM 调用可靠性守卫（2,331 行核心状态机 + 1,417 行测试，本地自用未开源）：按网络出口、地区策略、上游 5xx、模型缺失、配额耗尽与鉴权错误分别决策，把响应头或首个响应字节发往客户端划为绝对不可自动重放的硬边界，并为共享网络依赖指定唯一恢复所有者。",
-      "problem": "大模型流式调用（SSE / Tool Call / Thinking Stream）的失败来源高度异构：把配额耗尽、模型下线、网络中断和后端重启混交给通用 retry，不仅无法自愈，还会引发重复计费、流式正文截断拼错或并发重启雪崩。",
-      "solution": "实现确定性 classifyFailure 故障矩阵、按模型粒度的 429 本地冷却、客户端断开取消传播（Abort 联动）、流式首包摘要识别（避免推理块/工具调用被误判为空流）以及 headersSent/destroyed 硬边界拦截；配套 31 项自动化单元测试与只读体检脚本核验日志零密钥泄漏。",
-      "architecture": [
-        "Client Stream Request",
-        "Failure Classifier 故障矩阵",
-        "Concurrency Gate & Model Cooldown",
-        "HeadersSent / First-Byte 不可重放闸门",
-        "Single-Owner Recovery 恢复协调",
-        "Structured Error & Redacted Audit Log"
-      ],
-      "facts": [
-        {
-          "value": "31/31",
-          "label": "状态机单元测试",
-          "note": "2026-12-07 node --test 实测通过（5.26s）"
-        },
-        {
-          "value": "2,331 行",
-          "label": "核心守卫体量",
-          "note": "含流式首包解析、并发闸门与取消传播"
-        },
-        {
-          "value": "≤ 3 次",
-          "label": "上游尝试上限",
-          "note": "首字节/响应头发出后严禁自动重放"
-        },
-        {
-          "value": "0 命中",
-          "label": "日志密钥脱敏检查",
-          "note": "只读验证确认日志扫描零密钥残留"
-        }
-      ],
-      "responsibilities": [
-        "设计并维护 7 类故障根因分类器（网络、地区、5xx、后端失联、模型缺失、配额、鉴权），避免配额耗尽触发无效重试",
-        "划定并实现响应头或首个响应字节发往客户端后的不可自动重放边界，并修复工具调用/思考流误判空流的真实事故",
-        "实现入口并发排队闸门、按模型粒度 429 冷却与共享依赖单一恢复所有者，防止并发重启放大故障面",
-        "编写 31 项自动化状态机单测与只读脱敏验证脚本，核对部署哈希一致性与日志零凭据泄漏"
-      ],
-      "proof": [
-        "2026-12-07 实测 node --test provider-guard.test.mjs：31/31 单元测试全部通过（5.26s），覆盖故障分类、冷却过滤、客户端取消传播、并发排队与模型级 429 冷却",
-        "2026-12-07 部署一致性与运行检查：工作区与运行态脚本 SHA-256 完全一致，在役通道健康端点返回 HTTP 200，只读日志扫描密钥命中为 0",
-        "已通过线上真实事故反哺流式解析器（summarizeStreamPrefix），解决仅含工具调用或思考块而无文本增量时误判空流的问题",
-        "诚实边界：系个人本地基础设施组件，耦合本地环境配置与运维脚本，不计划直接公开原仓源码；同时自动体检脚本在最新单通道隔离架构下仍存在基线失配（近期体检报告标红待同步），仅在作品集作为容错架构与重放边界案例展示"
-      ],
-      "stack": [
-        "Node.js",
-        "HTTP Streaming / SSE",
-        "State Machine",
-        "PowerShell 7",
-        "Node test runner"
-      ],
-      "next": "同步更新本地自动体检脚本基线；如后续需要公开代码演示，将另行从零编写纯通用、零环境耦合的最小容错状态机示例。"
+      "next": "继续以独立 CLI 与卡片渲染器支撑小规模人工确认备稿，按真实发帖反馈持续校准误报与漏报边界。"
     }
   ],
   "capabilities": [
@@ -488,7 +426,7 @@
       ]
     },
     {
-      "name": "浏览器协议与自动化",
+      "name": "浏览器协议与并发隔离",
       "projects": [
         "ego-win",
         "xhs-content-engine"
@@ -503,35 +441,25 @@
       ]
     },
     {
-      "name": "流式容错与可靠性",
-      "projects": [
-        "agentgate",
-        "ego-win",
-        "xhs-content-engine"
-      ]
-    },
-    {
-      "name": "端到端验证与 CI",
+      "name": "回归验证与隐私门禁",
       "projects": [
         "adbench-zh",
         "ego-win",
         "agent-supply-chain-guard",
         "geo-shield",
-        "xhs-content-engine",
-        "agentgate"
+        "xhs-content-engine"
       ]
     }
   ],
   "resume": {
-    "headline": "AI 运营 / AI 应用落地方向（6 项精简实证版）",
-    "intro": "广告学背景 + AI 工程实操的复合型选手：剔除演示玩具后只保留 6 项经黑盒反例与双系统 CI 复核的核心作品，覆盖商业 AIGC 评测基准、浏览器运行时宿主、Agent 供应链静态分析、反 GEO 信息风控、小红书合规运营与流式模型容错状态机。",
+    "headline": "AI 运营 / AI 应用落地方向（5 项精简实证版）",
+    "intro": "广告学背景 + AI 工程实操的复合型选手：清退 7 项实验原型与本地耦合脚本后，只保留 5 项经两轮红队黑盒反例复验的核心作品，覆盖商业 AIGC 评测基准、浏览器运行时宿主、Agent 供应链静态安全、反 GEO 信息风控与小红书合规试点工具链。",
     "bullets": [
-      "开源 adbench-zh 中文营销 AIGC 评测基准（main 4d3ddd4，PolyForm 非商业许可，113/113 单测 + 独立 Pages 看板）：30 条跨行业对抗 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对异构双裁判位置互换（Grok 翻转 32.5%、Gemini 7.7%，共识 26 对 κ=1.0）与 19/50 盲测（Anti-Tie 0/8，Self-κ 标 N/A）；2026-12-07 实施 v2-fair 公平对照整改（消除 Baseline 缺 forbiddenClaims 偏差与 Guarded 照抄 L1 词表）并重构 L1 事实核验，359 条历史样本单因事实误杀由 14 降至 1（-92.9%）。",
-      "开源 ego-win Windows 浏览器自动化宿主（main 2704fbb，PolyForm 非商业许可）：用 CDP 实现上游 ego-lite 缺失的 16 个原生绑定，830,292 字节上游 SDK SHA-256 锁定一行未改；2026-12-07 修复跨 TaskSpace 活跃 tab 隔离，实测 119/119 单测、16/16 真实无头 Chromium 组合套全绿、上游真实套件 68/69（headless 剪贴板为已知限制）。",
-      "开源 ASCG（agent-supply-chain-guard，main 5ff4f77，PolyForm 非商业许可）：面向 Skill / MCP / .vsix 的本地静态安全审计工具，实现 Python AST 常量折叠与单文件跨函数双向污点、全量 os.environ 外泄链拦截、纯内存 ZIP Local/Central Header 差分（ASCG204）与确定性 256 层 JSON 嵌套深度护栏；119/119 单测 + ruff + mypy --strict 0 错 + 51 文件隐私 0 泄漏。",
-      "开源 GeoShield 反 GEO 软文与抗提示注入套件（OSS main 0f4c2c1 56/56 + Pro 3cb13bd 94/94，19/19 共享文件 SHA-256 一致）：无环 Deep Module + AST 边界检查（OSS 35 / Pro 55 文件）；2026-12-07 清除自测过拟合短语，引入 WCAG 对比度与良性 UI 隐藏分层计分（良性博客 inj=16 LOW，4 重隐蔽注入各 82–100 且 0 穿透），修复 AI 链接误报倒挂（普通提问 0/100，排序投毒 96/100 CRITICAL）与 Pro 404 空壳页误判。",
-      "小红书内容自动化引擎（本地未开源 79e2871，225/225 单测 + 89 文件隐私 0 泄漏）：用 2 篇平台真实拒稿原文反向校准零 LLM 纯函数合规闸门，2026-12-07 重写 declareAigc() 局部容器绑定经离线 Playwright 陷阱页实测 0 误勾、消除“免得”误杀、封堵隐蔽引流与 fixer 残句截断、新增 --file 外部检测与真实模型名自检（当前真实发布样本 6 篇，不作增长外推）。",
-      "Provider Guard 本地 LLM 容错状态机（本地在役未开源，2,331 行核心逻辑 + 31/31 单测全绿）：实现 7 类故障根因分类、响应头/首字节不可自动重放硬边界、并发排队闸门与流式首包摘要解析，仅作为本地容错架构案例展示。"
+      "开源 adbench-zh 中文营销 AIGC 评测基准（main dd7d93f，PolyForm 非商业许可，118/118 Vitest + tsc 0 错 + 52 文件 0 泄漏，独立 Pages 与内置看板在线）：30 条对抗 Brief 完成 6 模型 × 2 提示词 359/360 真实采样（整体 L1 302/359=84.1%、13 例 Bad Case、快照字节一致），L2 40 对互换测得 Grok 32.5% / Gemini 7.7% 翻转（共识 26 对 κ=1.0），L3 19/50 盲测揭露 AI 0/8 Anti-Tie 且如实标 Self-κ 为 N/A；二轮加固右锚定否定窗、Emoji/空格规避、单位绑定算术（拦截整盒5.9元/单瓶250ml/60天见效，放行连用3周/空瓶2罐，事实误杀 14→1 -92.9%）、build:site 防空覆盖守卫及 #provenanceBanner 透明披露 v1 批次、Claude 本地代理开销（~70%）与 Qwen 隐藏 CoT 涨本（+58.2% 中 ~91% 由输出驱动）。",
+      "开源 ego-win Windows 浏览器自动化宿主（main c9eebc2，PolyForm 非商业许可，127/127 单测 + 45 文件 0 泄漏）：用 CDP 补齐上游 ego-lite 缺失的 16 个原生绑定，830,292B 上游 SDK SHA-256 锁定零改动；二轮加固无头默认关光标浮层/aria-hidden/CDP detach、TaskSpaceRegistry 实时读盘、端口粒度启动锁（3/3 双冷启动全过、跨进程 handOff 与兄弟 tab 保留）及 --help 零启动守卫；实测 16/16 真无头 Chromium 组合套、Chrome 158+ 下载全过、上游套件 68/69（headless 剪贴板粘贴为开放限制）。",
+      "开源 ASCG（agent-supply-chain-guard，main 85aa837，PolyForm 非商业许可，124/124 pytest + ruff + mypy --strict 0 错 + 51 文件 0 泄漏）：面向 Skill / MCP / .vsix 的本地静态安全审计，二轮加固 >256 层 JSON 嵌套 fail-closed（ASCG205 HIGH）、扩展 Python AST 凭证污点（单键 getenv/environ、凭证路径、for k in os.environ、容器下标、类属性）、收紧静态 subprocess 黑名单（uv/timeout/git -c core.sshCommand/find -exec 保持 HIGH，git rev-parse 降 MEDIUM）、补齐 .vsix node_modules/package.json 扫描与 Zip-Slip 计数修正，并以结构化 MCP ASCG101 消除 --max-tokens 误报（自扫 --fail-on CRITICAL 退出 0）。",
+      "开源 GeoShield 反 GEO 与抗提示注入套件（OSS main a011d2c 62/62 + 36 AST 边界；Pro main 6162ce0 101/101 + 56 AST 边界 + 19/19 共享核 SHA-256 一致，v2.1 zip 194,460B 待替换 Agensi 线上 v2.0）：提供 CLI、FastAPI 与 mcp>=2.0 stdio（4 OSS / 7 Pro 工具）；二轮加固锚定 prefer ... over ... 保护正常对比（INFO 0 保留正文）、词边界 HTML 注释（\\bai\\b/\\bllm\\b 消除 main/email 误报）、保护外部 CSS/深色主题、封堵 7 类 CSS 隐藏绕过与 JSON-LD 注入、技术缺陷折减设上限防 1 句刷分、收紧 inspect-link（放行 benign remember/记住/保存）与 Pro 小红书 >120 字符 SEO 登录/404 空壳页 fail-closed。",
+      "小红书内容自动化引擎（本地未开源 master 3f44883，tsc 0 错、235/235 Vitest、89 文件 0 泄漏）：基于 6 篇早期真实发布试点（累计阅读 165、2 份同日快照、2 次平台拒稿，不做增长宣称）沉淀 3:4 HTML→PNG 卡片渲染器（实测 2160×2880）、发布前合规 CLI 与无损句级修复器；二轮修复 Claude's 所有格误删、悬空「在」、#话题#/分号保真与 0 违规零改动纯度，补齐 V❤️X/微❤️信/怎么能不加我微信/置顶第一条/同名公号/扣1发你/丝信 拦截并解除良性评论误报，离线 Playwright 补齐 ARIA checkbox/switch 与「包含AI合成内容」开关回归。"
     ]
   }
 }

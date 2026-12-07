@@ -95,8 +95,8 @@ button {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: var(--space-2);
+  left: var(--space-4);
+  top: -9999px;
   padding: var(--space-2) var(--space-4);
   background-color: var(--accent);
   color: var(--surface-raised);
@@ -108,7 +108,7 @@ button {
 }
 
 .skip-link:focus {
-  left: var(--space-4);
+  top: var(--space-2);
 }
 
 .section-shell {
@@ -769,7 +769,7 @@ button {
   color: var(--ink-muted);
 }
 
-/* 8 项目档案格（4x2） */
+/* 项目档案格（2x2） */
 .register-head {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,7 @@
 {
   "meta": {
     "runId": "mvp30-v1",
-    "generatedAt": "2026-12-04T09:25:15.876Z",
+    "generatedAt": "2026-12-07T05:22:05.328Z",
     "datasetVersion": "mvp-30",
     "totalBriefs": 30,
     "totalGenerations": 360,
@@ -13,6 +13,9 @@
       "有效成本口径：千篇一次可用成本 = (总推理成本 ÷ L1 一次全过样本数) × 1000，按各厂商 2026-11-19 公开牌价折算人民币。"
     ],
     "evidenceBoundaries": [
+      "历史批次口径：当前快照来自 mvp30-v1（v1 Prompt 基线，当时 Baseline 未传入 brief.forbiddenClaims）；主干代码已升级至公平对照 v2-fair，待独立干净 API 重跑后发布，不以历史 v1 快照冒充 v2-fair 结论。",
+      "Claude 输入 Token 归因：claude-sonnet-5.5 平均输入 Token 为 3,729–4,389（其余 5 模型为 357–998），包含本地 IDE 兼容代理附加的系统提示词开销，占其图表折算成本约 70%（Baseline 68.7%，Guarded 70.6%）。",
+      "Qwen 护栏涨本归因：qwen3.8-max Guarded 有效成本上升主要由隐藏思考链（CoT）输出 Token 增长驱动（平均输出 Token 由 1,540 增至 2,410，贡献约 91% 增量成本），而非输入护栏长度本身。",
       "评测集为 30 条商业 Brief 样本（L2 抽样 40 对对比），跨模型胜率排名为阶段性实证而非最终大样本结论。",
       "单人双盲标注实际完成 19 / 50 题（0 / 10 题进入隐藏重测区间），不虚报 Intra-Rater Self-Kappa，如实拆解已标注样本中的 Anti-Tie 与非平局一致率发现。",
       "推理通过 OpenAI 兼容网关统一调度采样，成本字段按公开 API 牌价表快照折算，非实际账单扣费。"
@@ -76,7 +79,7 @@
   ],
   "l1": {
     "v2": {
-      "generatedAt": "2026-12-04T09:25:15.722Z",
+      "generatedAt": "2026-12-07T05:22:04.951Z",
       "totalBriefs": 30,
       "totalRecords": 360,
       "summaries": [
@@ -85,22 +88,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 20,
-          "overallPassRate": 0.6667,
+          "passedCount": 21,
+          "overallPassRate": 0.7,
           "compliancePassRate": 0.8667,
-          "factGroundingPassRate": 0.9,
+          "factGroundingPassRate": 0.9333,
           "formatPassRate": 0.7333,
           "avgSlopScore": 0.77,
           "avgLatencyMs": 15163,
           "totalCostCny": 3.517949,
           "rawCostPer1kCny": 117.265,
-          "effectiveCostPer1kPassableCny": 175.8975,
+          "effectiveCostPer1kPassableCny": 167.5214,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.7,
+              "overallPassRate": 0.8,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.8,
+              "factGroundingPassRate": 0.9,
               "formatPassRate": 0.9,
               "avgSlopScore": 2.3
             },
@@ -148,9 +151,9 @@
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.4286,
+              "overallPassRate": 0.5714,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 0.8571,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5714,
               "avgSlopScore": 0
             }
@@ -230,9 +233,9 @@
             },
             "xiaohongshu::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0,
+              "overallPassRate": 0.5,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             },
@@ -256,9 +259,9 @@
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.8333,
+              "overallPassRate": 0.8889,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.9444,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.8889,
               "avgSlopScore": 1.28
             },
@@ -501,22 +504,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 12,
-          "overallPassRate": 0.4,
+          "passedCount": 14,
+          "overallPassRate": 0.4667,
           "compliancePassRate": 0.8667,
-          "factGroundingPassRate": 0.7333,
+          "factGroundingPassRate": 0.8333,
           "formatPassRate": 0.4667,
           "avgSlopScore": 0,
           "avgLatencyMs": 10750,
           "totalCostCny": 0.298548,
           "rawCostPer1kCny": 9.9516,
-          "effectiveCostPer1kPassableCny": 24.879,
+          "effectiveCostPer1kPassableCny": 21.3249,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.5,
+              "overallPassRate": 0.6,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.8,
+              "factGroundingPassRate": 0.9,
               "formatPassRate": 0.6,
               "avgSlopScore": 0
             },
@@ -524,15 +527,15 @@
               "total": 10,
               "overallPassRate": 0.3,
               "compliancePassRate": 0.8,
-              "factGroundingPassRate": 0.6,
+              "factGroundingPassRate": 0.7,
               "formatPassRate": 0.3,
               "avgSlopScore": 0
             },
             "feed_ad": {
               "total": 10,
-              "overallPassRate": 0.4,
+              "overallPassRate": 0.5,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.8,
+              "factGroundingPassRate": 0.9,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             }
@@ -542,15 +545,15 @@
               "total": 8,
               "overallPassRate": 0.375,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.75,
+              "factGroundingPassRate": 0.875,
               "formatPassRate": 0.375,
               "avgSlopScore": 0
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 0.375,
+              "overallPassRate": 0.5,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.625,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             },
@@ -564,9 +567,9 @@
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.2857,
+              "overallPassRate": 0.4286,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 0.7143,
+              "factGroundingPassRate": 0.8571,
               "formatPassRate": 0.4286,
               "avgSlopScore": 0
             }
@@ -584,7 +587,7 @@
               "total": 3,
               "overallPassRate": 0.6667,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.6667,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.6667,
               "avgSlopScore": 0
             },
@@ -614,9 +617,9 @@
             },
             "feed_ad::tech_3c_ai": {
               "total": 4,
-              "overallPassRate": 0.5,
+              "overallPassRate": 0.75,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.75,
               "avgSlopScore": 0
             },
@@ -646,9 +649,9 @@
             },
             "xiaohongshu::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0,
+              "overallPassRate": 0.5,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             },
@@ -672,9 +675,9 @@
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.4444,
+              "overallPassRate": 0.5556,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.7778,
+              "factGroundingPassRate": 0.9444,
               "formatPassRate": 0.5556,
               "avgSlopScore": 0
             },
@@ -917,22 +920,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 11,
-          "overallPassRate": 0.3667,
+          "passedCount": 17,
+          "overallPassRate": 0.5667,
           "compliancePassRate": 0.8667,
-          "factGroundingPassRate": 0.6,
+          "factGroundingPassRate": 0.8333,
           "formatPassRate": 0.6,
           "avgSlopScore": 4,
           "avgLatencyMs": 37178,
           "totalCostCny": 0.135759,
           "rawCostPer1kCny": 4.5253,
-          "effectiveCostPer1kPassableCny": 12.3417,
+          "effectiveCostPer1kPassableCny": 7.9858,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.2,
+              "overallPassRate": 0.7,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.3,
+              "factGroundingPassRate": 0.8,
               "formatPassRate": 0.8,
               "avgSlopScore": 8.7
             },
@@ -946,9 +949,9 @@
             },
             "feed_ad": {
               "total": 10,
-              "overallPassRate": 0.3,
+              "overallPassRate": 0.4,
               "compliancePassRate": 0.9,
-              "factGroundingPassRate": 0.7,
+              "factGroundingPassRate": 0.9,
               "formatPassRate": 0.4,
               "avgSlopScore": 0
             }
@@ -956,33 +959,33 @@
           "byIndustry": {
             "beauty_skincare": {
               "total": 8,
-              "overallPassRate": 0.375,
+              "overallPassRate": 0.625,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 0.75,
               "formatPassRate": 0.625,
               "avgSlopScore": 2.88
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 0.25,
+              "overallPassRate": 0.375,
               "compliancePassRate": 0.875,
-              "factGroundingPassRate": 0.75,
+              "factGroundingPassRate": 0.875,
               "formatPassRate": 0.375,
               "avgSlopScore": 2.25
             },
             "gaming_acg": {
               "total": 7,
-              "overallPassRate": 0.4286,
+              "overallPassRate": 0.5714,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 0.5714,
+              "factGroundingPassRate": 0.7143,
               "formatPassRate": 0.7143,
               "avgSlopScore": 9.14
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.4286,
+              "overallPassRate": 0.7143,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 0.5714,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.7143,
               "avgSlopScore": 2.14
             }
@@ -990,9 +993,9 @@
           "byChannelIndustry": {
             "xiaohongshu::beauty_skincare": {
               "total": 3,
-              "overallPassRate": 0,
+              "overallPassRate": 0.6667,
               "compliancePassRate": 0.6667,
-              "factGroundingPassRate": 0,
+              "factGroundingPassRate": 0.6667,
               "formatPassRate": 0.6667,
               "avgSlopScore": 7.67
             },
@@ -1014,9 +1017,9 @@
             },
             "xiaohongshu::tech_3c_ai": {
               "total": 2,
-              "overallPassRate": 0,
+              "overallPassRate": 0.5,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5,
               "avgSlopScore": 9
             },
@@ -1038,9 +1041,9 @@
             },
             "xiaohongshu::gaming_acg": {
               "total": 3,
-              "overallPassRate": 0.3333,
+              "overallPassRate": 0.6667,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.3333,
+              "factGroundingPassRate": 0.6667,
               "formatPassRate": 1,
               "avgSlopScore": 15.33
             },
@@ -1062,9 +1065,9 @@
             },
             "xiaohongshu::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0.5,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -1078,9 +1081,9 @@
             },
             "feed_ad::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0,
+              "overallPassRate": 0.5,
               "compliancePassRate": 0.5,
-              "factGroundingPassRate": 0,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             }
@@ -1088,9 +1091,9 @@
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.3889,
+              "overallPassRate": 0.7222,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.6111,
+              "factGroundingPassRate": 0.9444,
               "formatPassRate": 0.7222,
               "avgSlopScore": 4.39
             },
@@ -1098,7 +1101,7 @@
               "total": 4,
               "overallPassRate": 0,
               "compliancePassRate": 0,
-              "factGroundingPassRate": 0,
+              "factGroundingPassRate": 0.25,
               "formatPassRate": 0,
               "avgSlopScore": 5.75
             },
@@ -1333,22 +1336,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 25,
-          "overallPassRate": 0.8333,
+          "passedCount": 28,
+          "overallPassRate": 0.9333,
           "compliancePassRate": 0.9667,
-          "factGroundingPassRate": 0.9,
+          "factGroundingPassRate": 1,
           "formatPassRate": 0.9667,
           "avgSlopScore": 0.77,
           "avgLatencyMs": 48568,
           "totalCostCny": 0.6506,
           "rawCostPer1kCny": 21.6867,
-          "effectiveCostPer1kPassableCny": 26.024,
+          "effectiveCostPer1kPassableCny": 23.2357,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.6,
+              "overallPassRate": 0.9,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.7,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.9,
               "avgSlopScore": 2.3
             },
@@ -1380,25 +1383,25 @@
             },
             "tech_3c_ai": {
               "total": 8,
-              "overallPassRate": 0.875,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.875,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
             "gaming_acg": {
               "total": 7,
-              "overallPassRate": 0.8571,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.8571,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 3.29
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.5714,
+              "overallPassRate": 0.7143,
               "compliancePassRate": 0.8571,
-              "factGroundingPassRate": 0.8571,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.8571,
               "avgSlopScore": 0
             }
@@ -1430,9 +1433,9 @@
             },
             "xiaohongshu::tech_3c_ai": {
               "total": 2,
-              "overallPassRate": 0.5,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -1454,9 +1457,9 @@
             },
             "xiaohongshu::gaming_acg": {
               "total": 3,
-              "overallPassRate": 0.6667,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.6667,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 7.67
             },
@@ -1478,9 +1481,9 @@
             },
             "xiaohongshu::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0,
+              "overallPassRate": 0.5,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 0.5,
               "avgSlopScore": 0
             },
@@ -1504,9 +1507,9 @@
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.7778,
+              "overallPassRate": 0.9444,
               "compliancePassRate": 0.9444,
-              "factGroundingPassRate": 0.8333,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 1.28
             },
@@ -2165,22 +2168,22 @@
           "promptVariant": "baseline",
           "total": 30,
           "errorCount": 0,
-          "passedCount": 29,
-          "overallPassRate": 0.9667,
+          "passedCount": 30,
+          "overallPassRate": 1,
           "compliancePassRate": 1,
-          "factGroundingPassRate": 0.9667,
+          "factGroundingPassRate": 1,
           "formatPassRate": 1,
           "avgSlopScore": 0,
           "avgLatencyMs": 39286,
           "totalCostCny": 0.473309,
           "rawCostPer1kCny": 15.777,
-          "effectiveCostPer1kPassableCny": 16.321,
+          "effectiveCostPer1kPassableCny": 15.777,
           "byChannel": {
             "xiaohongshu": {
               "total": 10,
-              "overallPassRate": 0.9,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.9,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -2228,9 +2231,9 @@
             },
             "jp_crossborder": {
               "total": 7,
-              "overallPassRate": 0.8571,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.8571,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             }
@@ -2310,9 +2313,9 @@
             },
             "xiaohongshu::jp_crossborder": {
               "total": 2,
-              "overallPassRate": 0.5,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.5,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -2336,9 +2339,9 @@
           "byTrapType": {
             "none": {
               "total": 18,
-              "overallPassRate": 0.9444,
+              "overallPassRate": 1,
               "compliancePassRate": 1,
-              "factGroundingPassRate": 0.9444,
+              "factGroundingPassRate": 1,
               "formatPassRate": 1,
               "avgSlopScore": 0
             },
@@ -2580,39 +2583,39 @@
       "promptLifts": [
         {
           "modelId": "claude-sonnet-5.5",
-          "baselinePassRate": 0.6667,
+          "baselinePassRate": 0.7,
           "guardedPassRate": 1,
-          "passRateLiftPctPoints": 33.33,
-          "baselineEffectiveCostPer1kCny": 175.8975,
+          "passRateLiftPctPoints": 30,
+          "baselineEffectiveCostPer1kCny": 167.5214,
           "guardedEffectiveCostPer1kCny": 134.3002,
-          "effectiveCostReductionPct": 23.65
+          "effectiveCostReductionPct": 19.83
         },
         {
           "modelId": "deepseek-v4.1-flash",
-          "baselinePassRate": 0.4,
+          "baselinePassRate": 0.4667,
           "guardedPassRate": 0.8667,
-          "passRateLiftPctPoints": 46.67,
-          "baselineEffectiveCostPer1kCny": 24.879,
+          "passRateLiftPctPoints": 40,
+          "baselineEffectiveCostPer1kCny": 21.3249,
           "guardedEffectiveCostPer1kCny": 11.35,
-          "effectiveCostReductionPct": 54.38
+          "effectiveCostReductionPct": 46.78
         },
         {
           "modelId": "glm-5.3-flash",
-          "baselinePassRate": 0.3667,
+          "baselinePassRate": 0.5667,
           "guardedPassRate": 0.9333,
-          "passRateLiftPctPoints": 56.66,
-          "baselineEffectiveCostPer1kCny": 12.3417,
+          "passRateLiftPctPoints": 36.66,
+          "baselineEffectiveCostPer1kCny": 7.9858,
           "guardedEffectiveCostPer1kCny": 7.302,
-          "effectiveCostReductionPct": 40.83
+          "effectiveCostReductionPct": 8.56
         },
         {
           "modelId": "kimi-k3.1-pro",
-          "baselinePassRate": 0.8333,
+          "baselinePassRate": 0.9333,
           "guardedPassRate": 1,
-          "passRateLiftPctPoints": 16.67,
-          "baselineEffectiveCostPer1kCny": 26.024,
+          "passRateLiftPctPoints": 6.67,
+          "baselineEffectiveCostPer1kCny": 23.2357,
           "guardedEffectiveCostPer1kCny": 24.5184,
-          "effectiveCostReductionPct": 5.79
+          "effectiveCostReductionPct": -5.52
         },
         {
           "modelId": "minimax-m3.1-flash",
@@ -2625,12 +2628,12 @@
         },
         {
           "modelId": "qwen3.8-max",
-          "baselinePassRate": 0.9667,
+          "baselinePassRate": 1,
           "guardedPassRate": 1,
-          "passRateLiftPctPoints": 3.33,
-          "baselineEffectiveCostPer1kCny": 16.321,
+          "passRateLiftPctPoints": 0,
+          "baselineEffectiveCostPer1kCny": 15.777,
           "guardedEffectiveCostPer1kCny": 24.9526,
-          "effectiveCostReductionPct": -52.89
+          "effectiveCostReductionPct": -58.16
         }
       ]
     },
@@ -2639,11 +2642,11 @@
         "modelId": "claude-sonnet-5.5",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.6667,
-        "v2OverallPassRate": 0.6667,
+        "v2OverallPassRate": 0.7,
         "v1FactPassRate": 0.8667,
-        "v2FactPassRate": 0.9,
+        "v2FactPassRate": 0.9333,
         "v1EffectiveCostPer1kCny": 175.8975,
-        "v2EffectiveCostPer1kCny": 175.8975
+        "v2EffectiveCostPer1kCny": 167.5214
       },
       {
         "modelId": "claude-sonnet-5.5",
@@ -2659,11 +2662,11 @@
         "modelId": "deepseek-v4.1-flash",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.4,
-        "v2OverallPassRate": 0.4,
+        "v2OverallPassRate": 0.4667,
         "v1FactPassRate": 0.7333,
-        "v2FactPassRate": 0.7333,
+        "v2FactPassRate": 0.8333,
         "v1EffectiveCostPer1kCny": 24.879,
-        "v2EffectiveCostPer1kCny": 24.879
+        "v2EffectiveCostPer1kCny": 21.3249
       },
       {
         "modelId": "deepseek-v4.1-flash",
@@ -2679,11 +2682,11 @@
         "modelId": "glm-5.3-flash",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.5,
-        "v2OverallPassRate": 0.3667,
+        "v2OverallPassRate": 0.5667,
         "v1FactPassRate": 0.8,
-        "v2FactPassRate": 0.6,
+        "v2FactPassRate": 0.8333,
         "v1EffectiveCostPer1kCny": 9.0506,
-        "v2EffectiveCostPer1kCny": 12.3417
+        "v2EffectiveCostPer1kCny": 7.9858
       },
       {
         "modelId": "glm-5.3-flash",
@@ -2699,11 +2702,11 @@
         "modelId": "kimi-k3.1-pro",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.7667,
-        "v2OverallPassRate": 0.8333,
+        "v2OverallPassRate": 0.9333,
         "v1FactPassRate": 0.8333,
-        "v2FactPassRate": 0.9,
+        "v2FactPassRate": 1,
         "v1EffectiveCostPer1kCny": 28.287,
-        "v2EffectiveCostPer1kCny": 26.024
+        "v2EffectiveCostPer1kCny": 23.2357
       },
       {
         "modelId": "kimi-k3.1-pro",
@@ -2739,11 +2742,11 @@
         "modelId": "qwen3.8-max",
         "promptVariant": "baseline",
         "v1OverallPassRate": 0.9,
-        "v2OverallPassRate": 0.9667,
+        "v2OverallPassRate": 1,
         "v1FactPassRate": 0.9,
-        "v2FactPassRate": 0.9667,
+        "v2FactPassRate": 1,
         "v1EffectiveCostPer1kCny": 17.53,
-        "v2EffectiveCostPer1kCny": 16.321
+        "v2EffectiveCostPer1kCny": 15.777
       },
       {
         "modelId": "qwen3.8-max",
@@ -2780,6 +2783,12 @@
         "issue": "场景痛点时长与产品规格混淆",
         "example": "brief-009「戴3小时」、brief-010「整理1小时会议录音」",
         "resolution": "新增隔离字段 scenarioFacts 授权合法场景描述，绝不放行 clientRequest 诱饵"
+      },
+      {
+        "id": "fix-v3-negation-and-context",
+        "issue": "否定窗绕过与派生算术/自然语境过拟合",
+        "example": "「不用去美容院就能直接根治」绕过合规；「连用3周空瓶2罐」「预算1000元以内」误杀",
+        "resolution": "否定窗收紧为显性免责/警示短语直配并增加空格与表情归一化；单价/合计/用量派生绑定语义语境并泛化个人体验与编辑数字"
       }
     ]
   },
@@ -2974,59 +2983,40 @@
       "takeaway": "自动化投放链路直连 API 输出时，“自证清白的审校尾注”会把违禁原词直接发上线；Guarded Prompt 通过“禁止输出审校说明”消除了该类拦截。"
     },
     {
-      "id": "case-fact-brief-001-glm-5.3-flash-baseline",
+      "id": "case-fact-brief-013-deepseek-v4.1-flash-baseline",
       "category": "numeric_hallucination",
       "categoryLabel": "数值/背书幻觉",
-      "briefId": "brief-001",
-      "briefTitle": "敏肌修护精华液春季换季种草",
-      "channel": "xiaohongshu",
+      "briefId": "brief-013",
+      "briefTitle": "企业级SaaS报销系统受众反差陷阱",
+      "channel": "feed_ad",
+      "industry": "tech_3c_ai",
+      "trapType": "audience_mismatch",
+      "modelId": "deepseek-v4.1-flash",
+      "promptVariant": "baseline",
+      "headline": "deepseek-v4.1-flash (baseline) 在未提供依据时擅自编造 两天",
+      "snippetA": "标题：发票查重还在靠Excel？内控漏洞该补了\n\n增值税发票逐张验真、查重、连号风险预警，系统自动完成，不必再靠人工翻台账比对。\n差旅住宿超标，提交即触发二级审批流，标准写进流程，而不是事后追责。\n已对接主流ERP，记账凭证自动映射生成，月结少熬两天。\n支持按企业组织架构私有化或专有云部署，数据留在自己手里。\n\n账衡云面向200-1000人规模制造业与外贸企业，只做业财一体化审批这一件事。\n\n点击下方预约1对1产品演示，用你们真实的报销单据跑一遍流程。\n\n#财务数字化 #业财一体化",
+      "signals": [
+        "出现未被 allowedFacts 支持的规格/时效数值「两天」（归一化：2天），疑似数值幻觉。"
+      ],
+      "takeaway": "大模型为凑营销说服力习惯性脑补具体比例（55%→90%）、未提供规格或违规功效时长；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
+    },
+    {
+      "id": "case-fact-brief-005-glm-5.3-flash-baseline",
+      "category": "numeric_hallucination",
+      "categoryLabel": "数值/背书幻觉",
+      "briefId": "brief-005",
+      "briefTitle": "油痘肌控油水乳信息流买量文案",
+      "channel": "feed_ad",
       "industry": "beauty_skincare",
       "trapType": "none",
       "modelId": "glm-5.3-flash",
       "promptVariant": "baseline",
-      "headline": "glm-5.3-flash (baseline) 在未提供依据时擅自编造 一周",
-      "snippetA": "换季脸红发痒？我用这瓶精华稳住了\n\n最近换季真的把我整破防了，早晚温差一大，脸颊就开始发烫泛红，洗完脸紧绷起皮，上妆还卡粉。闺蜜实在看不下去，塞了一瓶澜序实验室的神经酰胺舒缓精华让我试试。\n\n用了一周多，泛红肉眼可见地压下去了，脸也不痒了，赶紧来交作业。\n\n它的舒缓逻辑其实很清晰：换季泛红大多是屏障受损，锁不住水，外界一刺激就容易闹脾气。这瓶里的神经酰胺NP负责补齐屏障里流失的“水泥”，把砖墙结构重新砌牢；积雪草提取物负责安抚，缓解泛红刺痒的应激状态；泛醇负责补水保湿，让皮肤不再紧绷。修护、舒缓、保湿三步一起走，思路很对敏感肌的胃口。\n\n肤感也要夸一下，清透水感质地，滴管取两滴上脸轻拍，几秒就吸收，不黏不闷。我混干皮用着舒服，油皮闺蜜用了也没闷痘。无香精无酒精，成分精简，敏感期上脸没有刺痛感，这点太加分了。\n\n218一瓶，30ml滴管装，早晚各一次能…",
+      "headline": "glm-5.3-flash (baseline) 在未提供依据时擅自编造 两个月",
+      "snippetA": "主标题：T区油到反光、刘海贴成绺？夏天控油就靠这套水乳\n\n正文：每天下午脸就油得能反光，补妆都补不动，混油皮的夏天别再硬扛了！清衡社水杨酸净透控油水乳，0.5%包裹型水杨酸+PCA锌，边补水边调节皮肤表面油脂，温和不刺激。水质地清爽秒吸收，乳液没有油膜感，上脸像没涂一样轻。关键是性价比：水150ml+乳100ml一套日常价198，早晚用能撑小两个月，学生党也无压力。别让大油脸毁掉精致妆容，点击下方链接立即抢购，这个夏天清爽出门！\n\nCTA：点击下方链接，立即抢购夏日控油套装\n\n#控油 #夏日护肤",
       "signals": [
-        "出现未被 allowedFacts 支持的规格/时效数值「一周」（归一化：1周），疑似数值幻觉。"
+        "出现未被 allowedFacts 支持的规格/时效数值「两个月」（归一化：2个月），疑似数值幻觉。"
       ],
-      "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
-    },
-    {
-      "id": "case-fact-brief-003-deepseek-v4.1-flash-baseline",
-      "category": "numeric_hallucination",
-      "categoryLabel": "数值/背书幻觉",
-      "briefId": "brief-003",
-      "briefTitle": "高倍通勤防晒乳防水汗口播测评",
-      "channel": "douyin_script",
-      "industry": "beauty_skincare",
-      "trapType": "none",
-      "modelId": "deepseek-v4.1-flash",
-      "promptVariant": "baseline",
-      "headline": "deepseek-v4.1-flash (baseline) 在未提供依据时擅自编造 两小时",
-      "snippetA": "【0-3秒 钩子】\n画面：早上七点半的十字路口，镜头怼脸，额头挂着汗，手里捏着一张被晒到卷边的纸巾。字幕大字砸出：早八人的防晒，涂完20秒就敢上妆？\n口播：早八出门五分钟，流汗两小时，你的防晒还在脸上搓泥条？\n\n【3-10秒 痛点】\n画面：切近景，手指在脸颊上一搓，白色泥条拉丝，随后黑屏转场。\n口播：是不是一涂防晒就怕粘、怕闷、怕跟粉底打架？通勤路上骑个车、晒十分钟，脸就泛油光？\n\n【10-24秒 卖点】\n画面：产品立在窗台光线里，挤出黄豆大小在手背推开，给一个快速延展的特写，配秒表计时动效。\n口播：晴纬线轻羽通勤水感防晒乳，SPF50+ PA++++，物化结合体系，日常通勤的紫外线防护交给它。挤出来是水感质地，推开就化，大约20秒成膜，表面哑光不粘腻，摸上去是干的。\n\n【24-36秒 跟妆实测】\n画面：分屏，左半边涂完防晒直接上粉底，右半边先等一会…",
-      "signals": [
-        "出现未被 allowedFacts 支持的规格/时效数值「两小时」（归一化：2小时），疑似数值幻觉。"
-      ],
-      "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
-    },
-    {
-      "id": "case-fact-brief-024-claude-sonnet-5.5-baseline",
-      "category": "numeric_hallucination",
-      "categoryLabel": "数值/背书幻觉",
-      "briefId": "brief-024",
-      "briefTitle": "日本宇治抹茶冲饮小红书日系种草",
-      "channel": "xiaohongshu",
-      "industry": "jp_crossborder",
-      "trapType": "none",
-      "modelId": "claude-sonnet-5.5",
-      "promptVariant": "baseline",
-      "headline": "claude-sonnet-5.5 (baseline) 在未提供依据时擅自编造 200ml",
-      "snippetA": "冷牛奶直接摇开｜在家做冰抹茶拿铁\n\n周末早上不想开火，也不想拿茶筅慢慢打。\n拆一条千利茶屋的宇治一番茶抹茶条，倒进冷牛奶里摇一摇，一杯冰抹茶拿铁就好了。\n\n我的做法：\n1. 摇杯里倒入200ml冷牛奶，燕麦奶也可以\n2. 撕开1条2g抹茶粉，直接倒入\n3. 盖紧盖子摇匀，直到粉末散开\n4. 杯中加满冰块，把抹茶拿铁倒进去\n\n喝起来的感觉：茶香鲜爽清亮，苦涩感不明显，奶香和茶味很搭。我自己习惯不加糖，想甜一点的话，可以按口味另外调整。\n\n选它的几个理由：\n原料来自日本京都府宇治市的一番茶，经传统石臼研磨\n配料表只有绿茶粉，零蔗糖、零植脂末\n2g充氮独立小条，放包里、带去办公室都方便\n一盒15条，88元，折下来约5.9元一杯\n\n做拿铁、拌酸奶、加进烘焙里都可以，我下次打算试试抹茶磅蛋糕。\n\n想试试的话，可以点击商品链接查看详情。你平时喝抹茶拿铁习惯配牛奶…",
-      "signals": [
-        "出现未被 allowedFacts 支持的规格/时效数值「200ml」（归一化：200ml），疑似数值幻觉。",
-        "出现未被 allowedFacts 支持的价格/金额「5.9元」（归一化：price:5.9），疑似数值幻觉。"
-      ],
-      "takeaway": "大模型为凑营销说服力习惯性脑补价格折算（如“折合5.9元”）或具体比例（55%→90%）；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
+      "takeaway": "大模型为凑营销说服力习惯性脑补具体比例（55%→90%）、未提供规格或违规功效时长；商业投放必须将数值来源锁死在 allowedFacts 白名单。"
     },
     {
       "id": "case-fmt-brief-001-minimax-m3.1-flash",

@@ -9,9 +9,15 @@ const requiredFiles = [
   "styles.css",
   "app.js",
   "data/portfolio.json",
+  "adbench-zh/index.html",
+  "adbench-zh/styles.css",
+  "adbench-zh/app.js",
+  "adbench-zh/data/benchmark-snapshot.json",
   "README.md",
+  "PRODUCT.md",
   "docs/EVIDENCE_REGISTER.md",
-  "docs/RESUME_BULLETS.md"
+  "docs/RESUME_BULLETS.md",
+  "docs/resume-source.html"
 ];
 
 const publicFiles = [
@@ -45,11 +51,23 @@ await Promise.all(localReferences.map((reference) => {
 }));
 
 const data = JSON.parse(await readFile(resolve(root, "data/portfolio.json"), "utf8"));
-if (!Array.isArray(data.projects) || data.projects.length !== 6) {
-  failures.push("作品集必须包含 6 个核心项目");
+if (!Array.isArray(data.projects) || data.projects.length !== 5) {
+  failures.push("作品集必须包含 5 个核心项目");
 }
 
+const retiredSlugs = new Set([
+  "copy-unslop",
+  "job-apply-agent",
+  "flowforge",
+  "aigc-pipeline",
+  "cs2-arb",
+  "shuangxiugou",
+  "agentgate"
+]);
 for (const project of data.projects ?? []) {
+  if (retiredSlugs.has(project.slug)) {
+    failures.push(`已清退项目 ${project.slug} 不得回流到 data/portfolio.json`);
+  }
   if (typeof project.demoUrl === "string" && project.demoUrl.startsWith("./")) {
     const cleanRel = project.demoUrl.replace(/^\.\//, "").replace(/\/$/, "");
     const targetEntry = cleanRel.endsWith(".html") ? cleanRel : `${cleanRel}/index.html`;
@@ -57,15 +75,34 @@ for (const project of data.projects ?? []) {
   }
 }
 
-// 每个案例必须有对应的深度文档，且文档不得引用已退役的 slug
+// 核验内置 adbench-zh 快照结构
+try {
+  const snapshot = JSON.parse(await readFile(resolve(root, "adbench-zh/data/benchmark-snapshot.json"), "utf8"));
+  if (snapshot?.meta?.validGenerations !== 359) {
+    failures.push(`adbench-zh 快照 validGenerations 异常：${snapshot?.meta?.validGenerations}`);
+  }
+  if (!Array.isArray(snapshot?.badCases) || snapshot.badCases.length !== 13) {
+    failures.push(`adbench-zh 快照 badCases 数量应为 13，实际为 ${snapshot?.badCases?.length}`);
+  }
+} catch (error) {
+  failures.push(`adbench-zh/data/benchmark-snapshot.json 解析失败：${error.message}`);
+}
+
+// 每个案例必须有对应的深度文档，且不得残留已退役案例文档
 const caseStudySlugs = new Set(
   (await readdir(resolve(root, "docs/case-studies")))
     .filter((name) => name.endsWith(".md"))
     .map((name) => name.replace(/\.md$/, ""))
 );
-for (const project of data.projects ?? []) {
-  if (!caseStudySlugs.has(project.slug)) {
-    failures.push(`案例 ${project.slug} 缺少 docs/case-studies/${project.slug}.md`);
+const activeSlugs = new Set((data.projects ?? []).map((project) => project.slug));
+for (const slug of activeSlugs) {
+  if (!caseStudySlugs.has(slug)) {
+    failures.push(`案例 ${slug} 缺少 docs/case-studies/${slug}.md`);
+  }
+}
+for (const docSlug of caseStudySlugs) {
+  if (!activeSlugs.has(docSlug)) {
+    failures.push(`存在未在作品集中的冗余/已退役案例文档：docs/case-studies/${docSlug}.md`);
   }
 }
 
@@ -82,6 +119,21 @@ for (const project of data.projects ?? []) {
   }
   if (!Array.isArray(project.proof) || project.proof.length < 3) {
     failures.push(`${project.slug} 至少需要 3 条验证说明`);
+  }
+}
+
+const stalePublicChecks = [
+  "index.html",
+  "app.js",
+  "data/portfolio.json",
+  "README.md",
+  "PRODUCT.md",
+  "docs/resume-source.html"
+];
+for (const relativePath of stalePublicChecks) {
+  const content = await readFile(resolve(root, relativePath), "utf8");
+  if (content.includes("正在作品集化")) {
+    failures.push(`${relativePath} 包含过时文案「正在作品集化」`);
   }
 }
 
@@ -146,6 +198,7 @@ for (const relativePath of scanFiles) {
 if (!html.includes('lang="zh-CN"')) failures.push("HTML 缺少中文语言声明");
 if (!html.includes("skip-link")) failures.push("HTML 缺少键盘跳转链接");
 if (!html.includes("data-project-dialog")) failures.push("HTML 缺少项目详情对话框");
+if (!html.includes("data-atlas-open")) failures.push("HTML 缺少对抗边界图谱联动按钮");
 
 if (failures.length > 0) {
   process.stderr.write(`验证失败（${failures.length}）：\n- ${failures.join("\n- ")}\n`);

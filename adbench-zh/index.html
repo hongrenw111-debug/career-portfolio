@@ -37,7 +37,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#leaderboard-section">浏览实测排行榜</a>
-          <a class="btn-secondary" href="#badcases-section">查验 14 例真实 Bad Case</a>
+          <a class="btn-secondary" id="badCasesCtaLink" href="#badcases-section">查验 13 例真实 Bad Case</a>
         </div>
         <dl class="meta-strip" id="heroMetaPills">
           <div>
@@ -61,9 +61,9 @@
 
       <div class="ledger-grid" id="findingsGrid" aria-label="核心实测账本">
         <div class="ledger-cell ledger-cell-lead">
-          <div class="ledger-value">-54.4%</div>
+          <div class="ledger-value">-46.8%</div>
           <div class="ledger-label">DeepSeek 有效成本降幅</div>
-          <div class="ledger-note">Guarded 护栏把通过率从 40.0% 拉升到 86.7%，千篇成本降至 ¥11.35。</div>
+          <div class="ledger-note">Guarded 护栏把通过率从 46.7% 拉升到 86.7%，千篇成本降至 ¥11.35。</div>
         </div>
         <div class="ledger-cell">
           <div class="ledger-value">359 / 360</div>
@@ -85,6 +85,24 @@
   </section>
 
   <main id="main-content" class="container">
+    <aside class="provenance-banner" id="provenanceBanner" aria-label="数据口径与 Token 归因透明披露">
+      <div class="provenance-head">
+        <span class="badge badge-warn">数据口径透明披露</span>
+        <strong>阅读本看板前请留意以下三项实测事实边界（mvp30-v1 快照）</strong>
+      </div>
+      <ol class="provenance-list">
+        <li>
+          <strong>历史 v1 提示词批次</strong>：本看板展示 <code>mvp30-v1</code> 历史采样（当时 <code>v1</code> Baseline 未向模型传入 <code>brief.forbiddenClaims</code>）；主干代码已升级为公平对照 <code>v2-fair</code>，待独立干净 API 重跑后发布，不以历史快照冒充 <code>v2-fair</code> 结论。
+        </li>
+        <li>
+          <strong>Claude 输入 Token 含代理系统提示词开销</strong>：<code>claude-sonnet-5.5</code> 平均输入 Token 为 <code>3,729–4,389</code>（其余 5 模型为 <code>357–998</code>），包含本地 IDE 兼容代理注入的系统提示词开销，占其图表折算成本约 <code>70%</code>（Baseline 68.7%，Guarded 70.6%）。
+        </li>
+        <li>
+          <strong>Qwen 护栏涨本由隐藏思考链（CoT）输出驱动</strong>：<code>qwen3.8-max</code> Guarded 千篇有效成本由 ¥15.78 升至 ¥24.95（<code>+58.2%</code>），主因是平均输出 Token 由 <code>1,540</code> 增至 <code>2,410</code>（隐藏 CoT 贡献约 <code>91%</code> 增量成本），而非输入护栏长度本身。
+        </li>
+      </ol>
+    </aside>
+
     <section class="section-block" id="leaderboard-section" aria-labelledby="leaderboard-heading">
       <div class="section-head">
         <div>
@@ -288,12 +306,12 @@
           </div>
           <div class="roi-stage" id="roiChartWrap">
             <ul class="static-chart-summary">
-              <li>DeepSeek V4.1 Flash 使用护栏提示词后通过率提升 46.7 个百分点，千篇有效成本降低 54.4%。</li>
-              <li>GLM 5.3 Flash 使用护栏提示词后通过率提升 56.7 个百分点，千篇有效成本降低 40.8%。</li>
-              <li>Claude Sonnet 5.5 使用护栏提示词后通过率提升 33.3 个百分点，千篇有效成本降低 23.6%。</li>
-              <li>Kimi K3.1 Pro 使用护栏提示词后通过率提升 16.7 个百分点，千篇有效成本降低 5.8%。</li>
-              <li>Qwen 3.8 Max 在基线组已达 96.7%，使用护栏后升至 100.0% 而有效成本反升 52.9%。</li>
-              <li>MiniMax M3.1 Flash 使用护栏后通过率回落 6.7 个百分点，有效成本反升 44.2%。</li>
+              <li>DeepSeek V4.1 Flash 使用护栏提示词后通过率由 46.7% 提升至 86.7%（+40.0pp），千篇有效成本降低 46.8%。</li>
+              <li>GLM 5.3 Flash 使用护栏提示词后通过率由 56.7% 提升至 93.3%（+36.7pp），千篇有效成本降低 8.6%。</li>
+              <li>Claude Sonnet 5.5 使用护栏提示词后通过率由 70.0% 提升至 100.0%（+30.0pp），千篇有效成本降低 19.8%。</li>
+              <li>Kimi K3.1 Pro 使用护栏提示词后通过率由 93.3% 提升至 100.0%（+6.7pp），千篇有效成本反升 5.5%。</li>
+              <li>Qwen 3.8 Max 基线与护栏均为 100.0%，因隐藏 CoT 输出 Token 由 1,540 增至 2,410，有效成本反升 58.2%。</li>
+              <li>MiniMax M3.1 Flash 使用护栏后通过率回落 6.7 个百分点（83.3% 到 76.7%），有效成本反升 44.2%。</li>
             </ul>
           </div>
         </div>
@@ -370,36 +388,41 @@
 
       <div class="calibration-split">
         <div class="calibration-block">
-          <h3>L1 真实语料误杀校准（v1 升级至 v2，零 API 成本）</h3>
+          <h3>L1 真实语料校准演进（v1 → v2 → HEAD，零 API 成本）</h3>
           <div class="table-frame">
             <table class="data-table compact">
               <thead>
                 <tr>
-                  <th scope="col">误杀类型</th>
+                  <th scope="col">校准议题</th>
                   <th scope="col">真实语料样例</th>
-                  <th scope="col">v2 修复方案</th>
+                  <th scope="col">修复方案</th>
                 </tr>
               </thead>
               <tbody id="l1FixesBody">
                 <tr>
-                  <td data-label="误杀类型">量词词边界误匹配</td>
+                  <td data-label="校准议题">量词词边界误匹配</td>
                   <td data-label="真实语料样例">「蓝牙5.4支持双设备切换」被误切为「5.4支」</td>
-                  <td data-label="v2 修复方案">单位「支」增加负向先行断言</td>
+                  <td data-label="修复方案">单位「支」增加负向先行断言</td>
                 </tr>
                 <tr>
-                  <td data-label="误杀类型">中文「一折」多义误杀</td>
+                  <td data-label="校准议题">中文「一折」多义误杀</td>
                   <td data-label="真实语料样例">「头梁一折塞进内胆包」被误判为「1折」折扣</td>
-                  <td data-label="v2 修复方案">仅搭配打、享、低至、全场等折扣词时触发</td>
+                  <td data-label="修复方案">仅搭配打、享、低至、全场等折扣词时触发</td>
                 </tr>
                 <tr>
-                  <td data-label="误杀类型">单数与兑换券换算</td>
+                  <td data-label="校准议题">单数与兑换券换算</td>
                   <td data-label="真实语料样例">「撕开1条抹茶粉」与「80抽召唤券」换算</td>
-                  <td data-label="v2 修复方案">豁免单数通用量词并支持同源单位换算</td>
+                  <td data-label="修复方案">豁免单数通用量词并支持同源单位换算</td>
                 </tr>
                 <tr>
-                  <td data-label="误杀类型">场景时长与产品规格混淆</td>
+                  <td data-label="校准议题">场景时长与产品规格混淆</td>
                   <td data-label="真实语料样例">「戴3小时」「整理1小时会议录音」场景痛点</td>
-                  <td data-label="v2 修复方案">以 scenarioFacts 字段授权合理场景时长描述</td>
+                  <td data-label="修复方案">以 scenarioFacts 字段授权合理场景时长描述</td>
+                </tr>
+                <tr>
+                  <td data-label="校准议题">否定窗绕过与派生算术/自然语境过拟合</td>
+                  <td data-label="真实语料样例">「不用去美容院就能直接根治」绕过合规；「连用3周空瓶2罐」「预算1000元以内」误杀</td>
+                  <td data-label="修复方案">否定窗收紧为显性免责/警示短语直配并增加空格与表情归一化；单价/合计/用量派生绑定语义语境并泛化个人体验与编辑数字</td>
                 </tr>
               </tbody>
             </table>
@@ -409,9 +432,12 @@
         <div class="calibration-block">
           <h3>证据边界与限制说明</h3>
           <ul class="boundary-list" id="boundariesList">
+            <li>历史批次口径：当前快照来自 mvp30-v1（v1 Prompt 基线，当时 Baseline 未传入 brief.forbiddenClaims）；主干代码已升级至公平对照 v2-fair，待独立干净 API 重跑后发布，不以历史 v1 快照冒充 v2-fair 结论。</li>
+            <li>Claude 输入 Token 归因：claude-sonnet-5.5 平均输入 Token 为 3,729–4,389（其余 5 模型为 357–998），包含本地 IDE 兼容代理附加的系统提示词开销，占其图表折算成本约 70%（Baseline 68.7%，Guarded 70.6%）。</li>
+            <li>Qwen 护栏涨本归因：qwen3.8-max Guarded 有效成本上升主要由隐藏思考链（CoT）输出 Token 增长驱动（平均输出 Token 由 1,540 增至 2,410，贡献约 91% 增量成本），而非输入护栏长度本身。</li>
             <li>评测集为 30 条商业 Brief MVP 样本，L2 抽样 40 对对比，其中 GLM 5.3 Flash 在 L2 仅出现 14 次，跨模型胜率排名为阶段性实证而非最终大样本结论。</li>
             <li>单人双盲标注实际完成 19 / 50 题，0 / 10 题进入间隔不小于 15 的隐藏重测区间，因此不虚报 Intra-Rater Self-Kappa。</li>
-            <li>推理通过本地 OpenAI 兼容网关统一调度采样，成本字段按 2026-11-19 公开牌价表快照折算，非实际账单扣费。</li>
+            <li>推理通过 OpenAI 兼容网关统一调度采样，成本字段按 2026-11-19 公开牌价表快照折算，非实际账单扣费。</li>
           </ul>
         </div>
       </div>
