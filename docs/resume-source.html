@@ -18,19 +18,19 @@
 
   header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 2px solid #14171c; }
   .name { font-size: 20.5pt; font-weight: 800; letter-spacing: .02em; line-height: 1.1; }
-  .role { margin-top: 3px; font-size: 9.8pt; font-weight: 600; color: #145c46; }
+  .role { margin-top: 3px; font-size: 9.8pt; font-weight: 600; color: #1d4ed8; }
   .meta { text-align: right; font-size: 8.4pt; line-height: 1.48; color: #3d434d; }
   .meta b { font-weight: 600; color: #14171c; }
 
-  .facts { margin: 6.5px 0 0; font-size: 8.45pt; color: #3d434d; }
-  .facts span { margin-right: 10px; white-space: nowrap; }
+  .facts { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 6.5px 0 0; font-size: 8.1pt; color: #3d434d; }
+  .facts span { white-space: nowrap; }
 
   section { margin-top: 12px; }
   h2 {
     margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid #d5d9e0;
     font-size: 10.2pt; font-weight: 700; letter-spacing: .05em; color: #14171c;
   }
-  h2::before { content: ""; display: inline-block; width: 3px; height: 10px; margin-right: 7px; vertical-align: -1px; background: #145c46; }
+  h2::before { content: ""; display: inline-block; width: 3px; height: 10px; margin-right: 7px; vertical-align: -1px; background: #2563eb; }
 
   ul { margin: 0; padding-left: 15px; }
   li { margin: 0 0 3.5px; }
@@ -49,7 +49,7 @@
 
   .audit-list li { font-size: 8.5pt; color: #2b313a; }
   .foot-note { margin-top: 12px; padding-top: 7px; border-top: 1px solid #e3e6eb; font-size: 8.15pt; color: #6a727d; }
-  .link { color: #145c46; font-weight: 600; }
+  .link, a.link { color: #1d4ed8; font-weight: 600; }
   .keep { page-break-inside: avoid; }
 </style>
 </head>
@@ -62,8 +62,8 @@
     </div>
     <div class="meta">
       <div><b>hongrenw111@gmail.com</b> · 现居沈阳</div>
-      <div>作品集 <span class="link">hongrenw111-debug.github.io/career-portfolio</span></div>
-      <div>GitHub <span class="link">github.com/hongrenw111-debug</span></div>
+      <div>作品集 <a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></div>
+      <div>GitHub <a class="link" href="https://github.com/hongrenw111-debug">github.com/hongrenw111-debug</a></div>
     </div>
   </header>
 
@@ -92,7 +92,7 @@
         <div class="item-title">adbench-zh · 中文营销 AIGC 评测基准与有效成本看板<small>公开开源 · 在线看板 · 118/118 Vitest</small></div>
         <div class="item-when">2026.11–12</div>
       </div>
-      <div class="item-note">围绕《广告法》、产品事实与渠道契约构建开源评测基准与纯静态交互看板（<code>hongrenw111-debug.github.io/adbench-zh</code>），先校准尺子与透明披露口径，再核算千篇有效成本。</div>
+      <div class="item-note">围绕《广告法》、产品事实与渠道契约构建开源评测基准与纯静态交互看板（<a href="https://hongrenw111-debug.github.io/adbench-zh"><code>hongrenw111-debug.github.io/adbench-zh</code></a>），先校准尺子与透明披露口径，再核算千篇有效成本。</div>
       <ul>
         <li>设计 <strong>30 条跨行业对抗商业 Brief</strong>，完成 6 模型 × 2 提示词 <strong>359/360 真实采样</strong>（整体 L1 通过 <strong>84.1%</strong>，含 <strong>13 例</strong>真实 Bad Case，源码计算与静态快照字节一致）；核算有效成本变化：DeepSeek 46.7%→86.7%（-46.8%）、GLM 56.7%→93.3%（-8.6%）、Kimi 93.3%→100.0%（+5.5%）、Qwen 100.0%→100.0%（+58.2%）。</li>
         <li>完成 L2 40 对异构双裁判互换（Grok 32.5% vs Gemini 7.7% 位置翻转，共识 26 对 <strong>κ=1.0</strong>）与 L3 19/50 盲测（揭露 AI 0/8 Anti-Tie，<code>Self-κ</code> 如实标 <code>N/A</code>）；二轮引入右锚定否定窗、Emoji 规避归一化与单位绑定算术，将历史事实单因误杀从 <strong>14 降至 1（-92.9%）</strong>，并在看板顶部数据口径披露栏透明交代 <code>mvp30-v1</code> 历史批次（<code>v2-fair</code> 待独立重跑）、Claude 本地代理输入开销（约 70%）与 Qwen 隐藏 CoT 涨本归因。</li>
@@ -171,7 +171,7 @@
     <ul class="audit-list">
       <li><code>adbench-zh</code>（<code>main dd7d93f</code>）：118/118 Vitest · 云端 CI <code>#47760543017</code> · Pages <code>#47760542912</code> ｜ <code>ego-win</code>（<code>main c9eebc2</code>）：127/127 单测 · 云端 CI <code>#47760542611</code></li>
       <li><code>agent-supply-chain-guard</code>（<code>main 85aa837</code>）：124/124 pytest · 云端 CI <code>#47760542975</code> / 安全扫描 <code>#47760542938</code> ｜ <code>geo-shield</code>（OSS <code>a011d2c</code> / Pro <code>6162ce0</code>）：62/62 &amp; 101/101 · 云端 CI <code>#47760543350</code></li>
-      <li>作品集：<span class="link">hongrenw111-debug.github.io/career-portfolio</span> · GitHub：<span class="link">github.com/hongrenw111-debug</span></li>
+      <li>作品集：<a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a> · GitHub：<a class="link" href="https://github.com/hongrenw111-debug">github.com/hongrenw111-debug</a></li>
     </ul>
   </section>
 

@@ -7,7 +7,7 @@
       name="description"
       content="王宏仁作品集：中文营销 AIGC 评测基准、Windows 浏览器自动化宿主、Agent 供应链静态安全、反 GEO 防御与小红书合规试点，5 项经两轮红队复验的实证作品全部附可复核测试与诚实边界。"
     />
-    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="theme-color" content="#f4f6fa" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="王宏仁，AI 运营与 AI 应用实证作品集" />
     <meta
@@ -20,7 +20,7 @@
     <meta property="og:image" content="https://hongrenw111-debug.github.io/career-portfolio/assets/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="王宏仁作品集首屏：把生成式 AI 做成可复核的生产力" />
+    <meta property="og:image:alt" content="王宏仁作品集首屏：5 项经黑盒反例复验的 AI 运营与工程实证" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://hongrenw111-debug.github.io/career-portfolio/assets/og-cover.png" />
     <link rel="canonical" href="https://hongrenw111-debug.github.io/career-portfolio/" />
@@ -35,10 +35,10 @@
     <header class="site-header" data-header>
       <div class="section-shell header-inner">
         <a class="brand" href="#top" aria-label="返回顶部">
-          <span class="brand-mark" aria-hidden="true">宏仁</span>
+          <span class="brand-dot" aria-hidden="true"></span>
           <span class="brand-copy">
             <strong>王宏仁</strong>
-            <small>AI 运营 / AI 应用 / 工程底座</small>
+            <small>AI 运营 / AI 应用 · 证据型作品集</small>
           </span>
         </a>
 
@@ -49,73 +49,238 @@
           <a href="./adbench-zh/">评测看板</a>
         </nav>
 
-        <button class="button button-secondary header-action" type="button" data-resume-trigger>
-          查看面试摘要
-        </button>
+        <div class="header-tools">
+          <a class="header-repo" href="https://github.com/hongrenw111-debug" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button class="button button-outline header-action" type="button" data-resume-trigger>
+            面试摘要
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main-content">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="section-shell">
-          <div class="hero-grid">
-            <div class="hero-intro">
-              <h1 id="hero-title">
-                <span class="clause-keep">把生成式 AI，</span><span class="clause-keep">做成可复核的生产力</span>
-              </h1>
-              <p class="hero-lede">
-                面向 AI 运营与 AI 应用岗位，精选 5 项可复核实证作品（含 4 座核心开源仓库），覆盖商业 AIGC 评测基准、浏览器自动化宿主、Agent 供应链静态安全、反 GEO 信息风控与小红书内容合规试点。
-              </p>
-              <div class="hero-actions">
-                <a class="button button-primary" href="#featured-project">查看代表项目</a>
-                <a class="link-outline" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载简历 PDF</a>
-                <button class="link-outline" type="button" data-copy-summary>复制个人简介</button>
-              </div>
-              <div class="hero-contact" data-contact-links aria-label="联系方式">
-                <a href="https://github.com/hongrenw111-debug" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>hongrenw111-debug</strong></a>
-                <a href="https://github.com/hongrenw111-debug/adbench-zh" target="_blank" rel="noopener noreferrer"><span>评测基准</span><strong>adbench-zh</strong></a>
-              </div>
+          <div class="hero-masthead">
+            <div class="mh-left">
+              <h1 id="hero-title">王宏仁</h1>
+              <p class="mh-sub">AI 运营与 AI 应用 · <strong>5 项经黑盒反例复验的工程实证</strong></p>
             </div>
-
-            <aside class="hero-dossier" aria-labelledby="dossier-heading">
-              <div class="dossier-head">
-                <h2 id="dossier-heading">核心实证卷宗</h2>
-                <span>AI 运营评测 × 底层工程</span>
-              </div>
-              <div class="dossier-item">
-                <div class="dossier-role-row">
-                  <span class="role-tag role-tag-primary">公开开源 · 在线看板</span>
-                  <span class="dossier-metric">118/118 绿 · L1 误杀 -92.9%</span>
-                </div>
-                <div class="dossier-title">
-                  <h3>adbench-zh 中文营销评测基准</h3>
-                </div>
-                <p>30 条对抗商业 Brief 完成 359/360 次真实采样，整体 L1 通过 84.1%（302/359），二轮加固后事实误杀降幅 92.9%（14→1），并附 13 例真实 Bad Case 与透明口径披露看板。</p>
-                <div class="dossier-actions">
-                  <a class="dossier-link" href="./adbench-zh/">打开交互评测看板</a>
-                  <button class="dossier-btn" type="button" data-project-open="adbench-zh">查看完整案例</button>
-                </div>
-              </div>
-              <div class="dossier-item">
-                <div class="dossier-role-row">
-                  <span class="role-tag role-tag-primary">公开开源 · 真浏览器实测</span>
-                  <span class="dossier-metric">127 单测 · 16/16 组合套</span>
-                </div>
-                <div class="dossier-title">
-                  <h3>ego-win Windows 浏览器宿主</h3>
-                </div>
-                <p>上游 83 万字节 SDK 逐字节锁定一行未改，仅用 CDP 在 Windows 补齐 16 项原生绑定，通过 16/16 真无头 Chromium 组合套、Chrome 158+ 下载与 3/3 双进程并发冷启动验证。</p>
-                <div class="dossier-actions">
-                  <a class="dossier-link" href="https://github.com/hongrenw111-debug/ego-win" target="_blank" rel="noopener noreferrer">查看开源仓库</a>
-                  <button class="dossier-btn" type="button" data-project-open="ego-win">查看完整案例</button>
-                </div>
-              </div>
-            </aside>
+            <div class="mh-actions">
+              <a class="button button-primary" href="./adbench-zh/">打开评测看板</a>
+              <a class="button button-outline" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载 2 页简历 PDF</a>
+              <button class="button button-ghost" type="button" data-copy-summary>复制简介</button>
+            </div>
           </div>
 
+          <div class="bento-grid" aria-label="核心实证标本总览">
+            <article class="bento-tile tile-white tile-adbench">
+              <div class="tile-top">
+                <div class="tile-meta">
+                  <span class="meta-label"><i class="meta-dot" aria-hidden="true"></i>商业 AIGC 评测基准</span>
+                  <span class="meta-code">main dd7d93f · CI #47760543017</span>
+                </div>
+                <div class="tile-heading-row">
+                  <h2>adbench-zh：先校准评测尺子，再算清千篇有效成本</h2>
+                  <button class="tile-inspect" type="button" data-project-open="adbench-zh">完整卷宗</button>
+                </div>
+                <p class="tile-desc desc-desktop">30 条对抗商业 Brief，359/360 真实采样；线性坐标直观看清 4 模型加护栏后的通过率与千篇成本位移。</p>
+                <p class="tile-desc desc-mobile">30 条对抗商业 Brief，359/360 真实采样；直观看清 4 模型加护栏后的通过率与千篇成本变化。</p>
+              </div>
+
+              <div class="plot-box">
+                <div class="plot-caption caption-desktop">
+                  <span>L1 通过率 × 千篇有效成本变化（mvp30-v1 线性刻度）</span>
+                  <span>右上越优：高通过率且降本</span>
+                </div>
+                <div class="plot-caption caption-mobile">
+                  <span>4 模型加护栏后通过率与有效成本变化（mvp30-v1）</span>
+                </div>
+                <svg class="pareto-svg" viewBox="0 0 680 242" role="img" aria-label="DeepSeek、GLM、Kimi、Qwen 四模型加护栏前后线性坐标通过率与成本位移图">
+                  <defs>
+                    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                    </marker>
+                    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                    </marker>
+                    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                    </marker>
+                  </defs>
+                  <!-- 严格线性网格：X 轴 40%-100% (x=64..624，每 15pp = 140px)，Y 轴 -60%..+60% (y=24..196，0% 在 y=110，每 30pp = 43px) -->
+                  <line x1="64" y1="24" x2="652" y2="24" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                  <line x1="64" y1="67" x2="652" y2="67" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                  <line x1="64" y1="110" x2="652" y2="110" stroke="#94a3b8" stroke-width="1.2"/>
+                  <line x1="64" y1="153" x2="652" y2="153" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+                  <line x1="64" y1="196" x2="652" y2="196" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+
+                  <!-- 线性坐标轴 -->
+                  <line x1="64" y1="16" x2="64" y2="212" stroke="#94a3b8" stroke-width="1.2"/>
+                  <line x1="64" y1="212" x2="656" y2="212" stroke="#94a3b8" stroke-width="1.2"/>
+
+                  <!-- Y 轴线性刻度 -->
+                  <text x="56" y="28" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">-60%</text>
+                  <text x="56" y="71" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">-30%</text>
+                  <text x="56" y="114" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#0f172a" font-weight="700">0%</text>
+                  <text x="56" y="157" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">+30%</text>
+                  <text x="56" y="200" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">+60%</text>
+
+                  <!-- X 轴线性刻度 -->
+                  <text x="64" y="229" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">40%</text>
+                  <text x="204" y="229" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">55%</text>
+                  <text x="344" y="229" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">70%</text>
+                  <text x="484" y="229" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#64748b">85%</text>
+                  <text x="624" y="229" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#0f172a" font-weight="700">100%</text>
+
+                  <!-- 护栏正收益区（X >= 80%，Y <= 0%） -->
+                  <rect x="437" y="24" width="187" height="86" fill="#eff6ff" rx="4"/>
+                  <text x="616" y="38" text-anchor="end" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="10.5" fill="#1d4ed8" font-weight="700">提效且降本区</text>
+
+                  <!-- DeepSeek: 46.7% (x=126.5) -> 86.7% (x=499.9, y=42.9) | -46.8% -->
+                  <circle cx="127" cy="110" r="4.5" fill="#94a3b8"/>
+                  <text x="127" y="127" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#64748b">46.7%</text>
+                  <line x1="132" y1="109" x2="491" y2="45" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-cobalt)"/>
+                  <circle cx="500" cy="43" r="6" fill="#2563eb"/>
+                  <text x="488" y="36" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">DeepSeek 86.7% (-46.8%)</text>
+
+                  <!-- GLM: 56.7% (x=219.9) -> 93.3% (x=561.5, y=97.7) | -8.6% -->
+                  <circle cx="220" cy="110" r="4.5" fill="#94a3b8"/>
+                  <text x="220" y="127" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#64748b">56.7%</text>
+                  <line x1="226" y1="109.8" x2="552" y2="98.2" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+                  <circle cx="562" cy="98" r="5.5" fill="#0f172a"/>
+                  <text x="550" y="88" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">GLM 93.3% (-8.6%)</text>
+
+                  <!-- Kimi: 93.3% (x=561.5, y=110) -> 100% (x=624, y=117.9) | +5.5% -->
+                  <circle cx="562" cy="110" r="4" fill="#94a3b8"/>
+                  <text x="553" y="127" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#64748b">93.3%</text>
+                  <line x1="567" y1="110.6" x2="614" y2="116.7" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+                  <circle cx="624" cy="118" r="5" fill="#475569"/>
+                  <text x="615" y="146" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" fill="#334155">Kimi 100% (+5.5%)</text>
+
+                  <!-- Qwen: 100% -> 100%（独立轨道 x=646 避开 Kimi 终点，起点以空心圈标明 100% 起点）| +58.2% -->
+                  <circle cx="646" cy="110" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+                  <line x1="646" y1="115" x2="646" y2="184" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+                  <circle cx="646" cy="193" r="5.5" fill="#dc2626"/>
+                  <text x="632" y="185" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#b91c1c">Qwen 100%→100% (+58.2% · 隐藏CoT)</text>
+                </svg>
+
+                <!-- 移动端专属高可读对比条（<=760px 替代微缩 SVG） -->
+                <div class="mobile-roi-list" aria-label="4 模型护栏前后通过率与千篇成本变化">
+                  <div class="m-roi-row">
+                    <div class="m-roi-head"><strong>DeepSeek</strong><span class="m-roi-tag is-cobalt">成本 -46.8%</span></div>
+                    <div class="m-roi-bar"><span class="m-roi-fill is-cobalt" style="width: 86.7%;"></span></div>
+                    <div class="m-roi-sub">L1 通过率 46.7% 升至 86.7%</div>
+                  </div>
+                  <div class="m-roi-row">
+                    <div class="m-roi-head"><strong>GLM</strong><span class="m-roi-tag is-dark">成本 -8.6%</span></div>
+                    <div class="m-roi-bar"><span class="m-roi-fill is-dark" style="width: 93.3%;"></span></div>
+                    <div class="m-roi-sub">L1 通过率 56.7% 升至 93.3%</div>
+                  </div>
+                  <div class="m-roi-row">
+                    <div class="m-roi-head"><strong>Kimi</strong><span class="m-roi-tag is-muted">成本 +5.5%</span></div>
+                    <div class="m-roi-bar"><span class="m-roi-fill is-muted" style="width: 100%;"></span></div>
+                    <div class="m-roi-sub">L1 通过率 93.3% 升至 100.0%</div>
+                  </div>
+                  <div class="m-roi-row">
+                    <div class="m-roi-head"><strong>Qwen</strong><span class="m-roi-tag is-warn">成本 +58.2%</span></div>
+                    <div class="m-roi-bar"><span class="m-roi-fill is-warn" style="width: 100%;"></span></div>
+                    <div class="m-roi-sub">维持 100.0%，隐藏 CoT 输出拉高成本</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="adbench-metrics">
+                <div><div class="m-val is-accent">14→1</div><div class="m-lab">事实单因误杀 (-92.9%)</div></div>
+                <div><div class="m-val">84.1%</div><div class="m-lab">整体 L1 通过 (302/359)</div></div>
+                <div><div class="m-val">κ=1.0</div><div class="m-lab">L2 26 对双裁判共识</div></div>
+                <div><div class="m-val">118/118</div><div class="m-lab">Vitest · 13 例 Bad Case</div></div>
+              </div>
+            </article>
+
+            <article class="bento-tile tile-dark tile-geo">
+              <div>
+                <div class="tile-meta">
+                  <span>反 GEO 与抗注入风控</span>
+                  <span class="meta-code">Pro v2.1.0 · Agensi $4.99</span>
+                </div>
+                <div class="tile-heading-row">
+                  <h3>GeoShield · 联网选品防洗脑套件</h3>
+                  <button class="tile-inspect tile-inspect-dark" type="button" data-project-open="geo-shield">详情</button>
+                </div>
+                <p class="tile-desc">无环 Deep Module 架构加 AST 模块边界门禁；封堵 7 类 CSS 隐藏绕过与 JSON-LD 注入，拦截品牌排序投毒，保留正常技术对比与深色主题。</p>
+              </div>
+              <div class="dark-chips">
+                <div class="d-chip"><b>62 / 101</b><span>OSS / Pro 单测全绿</span></div>
+                <div class="d-chip"><b>19 / 19</b><span>共享核 SHA-256 一致</span></div>
+                <div class="d-chip"><b>4 / 7 工具</b><span>CLI + FastAPI + MCP</span></div>
+              </div>
+            </article>
+
+            <article class="bento-tile tile-white tile-ego">
+              <div>
+                <div class="tile-meta">
+                  <span>Windows 浏览器宿主</span>
+                  <span class="meta-code">CI #47760542611</span>
+                </div>
+                <div class="tile-heading-row">
+                  <h3>ego-win · 83 万字节上游 SDK 零改动</h3>
+                  <button class="tile-inspect" type="button" data-project-open="ego-win">详情</button>
+                </div>
+                <p class="tile-desc">不重写 API，仅用 CDP 补齐 16 项原生绑定；通过 16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动并发锁验证。</p>
+              </div>
+              <div class="seam-diagram">
+                <div class="seam-node"><strong>上游 SDK</strong><span>830,292B 锁定</span></div>
+                <span class="seam-sep" aria-hidden="true">+</span>
+                <div class="seam-node is-core"><strong>16 项 CDP 绑定</strong><span>端口并发锁</span></div>
+                <span class="seam-sep" aria-hidden="true">=</span>
+                <div class="seam-node"><strong>127 单测</strong><span>上游 68/69 通过</span></div>
+              </div>
+            </article>
+
+            <article class="bento-tile tile-white tile-ascg">
+              <div class="tile-meta">
+                <span>Agent 供应链安全</span>
+                <span class="meta-code">124 pytest · mypy 0 错</span>
+              </div>
+              <div class="tile-heading-row">
+                <h3 class="mini-title">ASCG · Skill / MCP / .vsix 静态审计</h3>
+                <button class="tile-inspect" type="button" data-project-open="agent-supply-chain-guard">详情</button>
+              </div>
+              <p class="mini-sub">Python AST 跨函数凭证污点、ZIP 头差分 ASCG204 与 256 层 JSON fail-closed。</p>
+            </article>
+
+            <article class="bento-tile tile-white tile-xhs">
+              <div class="tile-meta">
+                <span>内容运营试点（本地未开源）</span>
+                <span class="meta-code">235/235 Vitest</span>
+              </div>
+              <div class="tile-heading-row">
+                <h3 class="mini-title">XHS 内容引擎 · 合规 CLI 与 3:4 卡片渲染</h3>
+                <button class="tile-inspect" type="button" data-project-open="xhs-content-engine">详情</button>
+              </div>
+              <p class="mini-sub">6 篇试点与 2 次拒稿（阅读 165，不做增长宣称），2160×2880 出图，0 违规零改动。</p>
+            </article>
+
+            <article class="bento-tile tile-contact tile-id">
+              <div class="tile-meta">
+                <span>联系与投递</span>
+                <span class="meta-code">可即时到岗</span>
+              </div>
+              <div>
+                <a class="id-email" href="mailto:hongrenw111@gmail.com">hongrenw111@gmail.com</a>
+                <p class="mini-sub">东北林业大学广告学 · 日语 N2 · 现居沈阳</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured-band" id="work" aria-labelledby="work-title">
+        <div class="section-shell">
           <div class="proof-strip" aria-label="运行验证快照">
             <div class="proof-strip-title">
-              <strong>最近一次验证</strong>
+              <span class="live-pill">2026-12-07 CI 全绿</span>
               <p data-snapshot-date>截至 2026-12-07，4 座核心开源仓库云端双系统 CI 与在线看板实证快照</p>
             </div>
             <dl data-snapshot-metrics>
@@ -141,14 +306,10 @@
               </div>
             </dl>
           </div>
-        </div>
-      </section>
 
-      <section class="featured-band" id="work" aria-labelledby="work-title">
-        <div class="section-shell">
           <header class="section-heading">
             <h2 id="work-title"><span class="clause-keep">真实问题，清晰取舍，</span><span class="clause-keep">可以复核的结果</span></h2>
-            <p>不做功能截图合集。每个案例均交代具体业务约束、为何选择当前方案边界以及经两轮黑盒复验的证据口径。</p>
+            <p>展开主推项目的业务约束、架构链路与实测口径，并可逐项打开其余 4 项作品的完整技术档案。</p>
           </header>
 
           <div id="featured-project" class="featured-project" data-featured-project>
@@ -171,7 +332,7 @@
                   </article>
                 </div>
                 <div class="project-actions">
-                  <button class="button button-secondary" type="button" data-project-open="adbench-zh">查看完整案例</button>
+                  <button class="button button-primary" type="button" data-project-open="adbench-zh">查看完整案例</button>
                   <span>TypeScript / Node.js / Vitest</span>
                 </div>
               </article>
@@ -211,7 +372,7 @@
             <div class="project-row-title">
               <h3>ego-win</h3>
             </div>
-            <p class="project-row-summary">上游是 macOS 应用，缺的只是一层原生绑定——83 万字节 SDK 一行不改，只用 CDP 补齐 Windows 绑定层。</p>
+            <p class="project-row-summary">上游是 macOS 应用，缺的只是一层原生绑定。83 万字节 SDK 一行不改，只用 CDP 补齐 Windows 绑定层。</p>
             <div class="project-row-footer">
               <div class="project-row-tags"><span>Node.js 22+ (ESM) / Chrome DevTools Protocol / Windows DPAPI</span></div>
             </div>
@@ -276,7 +437,7 @@
             </li>
             <li>
               <h3>收敛</h3>
-              <p>能减不增：先淘汰经不起复核的原型与本地耦合脚本，把修复集中在最小接口、共享核心与确定性门禁内。</p>
+              <p>能减不增：把修复集中在最小接口、共享核心与确定性门禁内，砍掉经不起复核的过拟合逻辑。</p>
             </li>
             <li>
               <h3>复验</h3>
@@ -342,6 +503,10 @@
           <p>能力矩阵只标记当前 5 个项目中经源码与自动化回归支撑的能力项。</p>
         </header>
         <div class="capability-matrix" data-capability-matrix></div>
+        <div class="matrix-legend" aria-label="矩阵图例">
+          <span><i class="matrix-dot is-present" aria-hidden="true"></i> 经源码与回归验证支撑</span>
+          <span><i class="matrix-dot" aria-hidden="true"></i> 非该项目主要职责</span>
+        </div>
         <p class="matrix-hint">左右滑动表格查看完整 5 个核心项目对照映射。</p>
       </section>
 
@@ -392,8 +557,8 @@
           <div class="closing-panel">
             <div class="closing-actions">
               <button class="button button-primary" type="button" data-resume-trigger>查看面试摘要</button>
-              <a class="button button-secondary" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载简历 PDF</a>
-              <a class="button button-secondary" href="./adbench-zh/">打开 adbench-zh 看板</a>
+              <a class="button button-dark" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载简历 PDF</a>
+              <a class="button button-outline" href="./adbench-zh/">打开 adbench-zh 看板</a>
             </div>
             <div class="closing-contact" data-contact-links aria-label="联系方式"></div>
           </div>
@@ -404,7 +569,7 @@
     <footer class="site-footer section-shell">
       <div class="footer-brand">
         <strong>王宏仁</strong>
-        <span>AI 运营 / AI 应用 / 工程底座，用真实工程证据构建</span>
+        <span>AI 运营 / AI 应用 · 证据型作品集</span>
       </div>
       <div class="footer-links">
         <a href="./adbench-zh/">评测看板</a>
@@ -416,8 +581,8 @@
     <dialog class="project-dialog" data-project-dialog aria-labelledby="project-dialog-title">
       <div class="dialog-shell">
         <div class="dialog-topbar">
-          <span class="dialog-badge">项目档案</span>
-          <button class="dialog-close" type="button" data-dialog-close aria-label="关闭项目详情">关闭</button>
+          <span class="dialog-badge">项目档案 · 可向下滚动阅读完整证据</span>
+          <button class="dialog-close" type="button" data-dialog-close aria-label="关闭项目详情">关闭 (Esc)</button>
         </div>
         <article data-dialog-content></article>
       </div>
