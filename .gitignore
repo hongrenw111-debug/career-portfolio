@@ -10,3 +10,4 @@ artifacts/*-audit*.png
 .env
 .env.*
 !.env.example
+.oil-ui/

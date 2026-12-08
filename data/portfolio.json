@@ -455,11 +455,11 @@
     "headline": "AI 运营 / AI 应用落地方向（5 项核心实证作品）",
     "intro": "广告学本科 + AI 工程实操复合背景，精选 5 项经黑盒反例与自动化测试复核的核心作品，覆盖商业 AIGC 评测基准、反 GEO 信息风控、内容合规运营试点、Windows 浏览器自动化宿主与 Agent 供应链静态安全。",
     "bullets": [
-      "adbench-zh 中文营销 AIGC 评测基准（开源 + 在线看板，118/118 Vitest）：围绕《广告法》、产品事实与渠道契约设计 30 条对抗商业 Brief，完成 6 模型 × 2 提示词 359/360 真实采样（L1 整体通过 84.1%、13 例 Bad Case）、40 对异构双裁判互换（Grok 32.5% vs Gemini 7.7% 位置翻转，共识 26 对 κ=1.0）与 19/50 盲测（Self-κ 标 N/A）；二轮引入单位绑定算术与 Emoji 规避归一化，历史事实单因误杀降幅 92.9%（14→1），并在看板顶部披露 mvp30-v1 旧批次（v2-fair 尚待重跑）及 Claude/Qwen Token 归因。",
+      "adbench-zh 中文营销 AIGC 评测基准（开源 + 在线看板，118/118 Vitest）：围绕《广告法》、产品事实与渠道契约设计 30 条对抗商业 Brief，完成 6 模型 × 2 提示词 359/360 真实采样（L1 整体通过 84.1%、13 例 Bad Case）、40 对异构双裁判互换（Grok 32.5% vs Gemini 7.7% 位置翻转，共识 26 对 κ=1.0）与 19/50 盲测（Self-κ 标 N/A）；引入右锚定否定窗、Emoji 规避归一化与单位绑定算术，历史事实单因误杀降幅 92.9%（14→1），并在看板顶部披露 mvp30-v1 旧批次（v2-fair 尚待重跑）及 Claude/Qwen Token 归因。",
       "GeoShield 反 GEO 软文与抗提示注入套件（开源 OSS 62/62 + Agensi 在架 Pro v2.1.0 101/101）：无环 Deep Module 与 AST 边界门禁架构，交付 CLI、FastAPI 审计台与 mcp>=2.0 stdio 服务（4 OSS / 7 Pro 工具）；封堵 7 类 CSS 隐藏绕过、JSON-LD 注入与品牌排序投毒链接，引入有界缺陷折减防刷分，同时保护正常技术对比与深色主题（纯本地模式定位第一道粗筛过滤器）。",
-      "小红书内容自动化引擎（本地未开源，235/235 Vitest）：基于真实账号 6 篇已发布试点笔记与 2 次平台驳回（累计阅读 165，不做增长宣称），沉淀 3:4 HTML→PNG 卡片渲染器（2160×2880）、发布前纯函数合规 CLI 与无损句级修复器，修补所有格与 #话题# 副作用并补齐变体引流拦截，坚持人工确认发布边界。",
-      "ego-win Windows 浏览器自动化宿主（开源，127/127 单测 + 16/16 真无头 Chromium）：用 CDP 在 Windows 补齐上游 ego-lite 缺失的 16 个原生绑定，83 万字节上游 SDK SHA-256 锁定一行未改；打通 Shadow DOM、OOPIF 与 DPAPI 凭据库，二轮补齐端口粒度并发冷启动锁（3/3 双冷启动通过）与磁盘实时注册表，上游套件通过 68/69（headless 剪贴板粘贴为开放限制）。",
-      "ASCG Agent 供应链静态安全审计（开源，124/124 pytest + mypy --strict 0 错）：面向 Skill、MCP 与 .vsix 扩展包交付 CLI、SARIF 2.1.0、HTML 报告、stdio MCP 与 GitHub Action；实现 Python AST 单文件跨函数凭证污点分析、ZIP Local/Central Header 二进制头差分、深嵌套 JSON fail-closed 与静态 subprocess 分级，自扫 CRITICAL 退出 0（静态命中不等于恶意定性）。"
+      "小红书内容自动化引擎（本地未开源，235/235 Vitest）：基于真实账号 6 篇试点笔记与 2 次平台驳回案例，沉淀 3:4 HTML→PNG 卡片渲染器（2160×2880）、发布前纯函数合规 CLI 与无损句级修复器，解决英文所有格与 #话题# 误改并补齐变体引流拦截，坚持人工确认发布边界。",
+      "ego-win Windows 浏览器自动化宿主（开源，127/127 单测 + 16/16 真无头 Chromium）：用 CDP 在 Windows 补齐上游 ego-lite 缺失的 16 个原生绑定，83 万字节上游 SDK SHA-256 锁定一行未改；打通 Shadow DOM、OOPIF 与 DPAPI 凭据库，落地端口粒度并发冷启动锁（3/3 双冷启动通过）与磁盘实时注册表，上游套件通过 68/69（headless 剪贴板粘贴为开放限制）。",
+      "ASCG Agent 供应链静态安全审计（开源，124/124 pytest + mypy --strict 0 错）：面向 Skill、MCP 与 .vsix 扩展包交付 CLI、SARIF 2.1.0、HTML 报告、stdio MCP 与 GitHub Action；实现 Python AST 单文件跨函数凭证污点分析、ZIP Local/Central Header 二进制头差分、深嵌套 JSON fail-closed 与静态 subprocess 分级，自扫 CRITICAL 退出 0。"
     ]
   }
 }

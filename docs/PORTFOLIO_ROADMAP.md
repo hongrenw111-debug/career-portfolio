@@ -5,11 +5,10 @@
 - 建立独立作品集仓库、自动化验证门禁与敏感信息扫描。
 - 沉淀小红书合规闸门与平台真实拒稿反向校准证据。
 
-## Milestone 2 — Two-Wave Red-Team Hardening & 5-Case Pruning（2026-12-07 完成）
+## Milestone 2 — Adversarial Hardening & 5-Case Curation（2026-12-07 完成）
 
-- 对原有项目执行两轮源码拆解与黑盒反例审计，**累计清退 7 项实验原型、断链条目与本地耦合脚本**（`copy-unslop`、`Job Apply Agent`、`FlowForge`、`AIGC 图像量产管线`、`cs2-arb`、`shuangxiugou`、`Provider Guard`）。
-- 收敛为 **5 项实证核心项目**（4 座公开开源仓库 + 1 个本地合规试点工具链），并将方法论演示区升级为覆盖 4 座开源仓库真实二轮反例的 Adversarial Boundary Atlas。
-- 完成全部 5 个保留项目的二轮红队加固，且 4 座公开开源仓库均已于 2026-12-07 通过云端双系统 CI 与 GitHub Pages 全绿验证：
+- 收敛为 **5 项实证核心项目**（4 座公开开源仓库 + 1 个本地合规试点工具链），并将方法论演示区升级为覆盖 4 座开源仓库真实黑盒反例的 Adversarial Boundary Atlas。
+- 完成全部 5 个核心项目的黑盒对抗加固，且 4 座公开开源仓库均已于 2026-12-07 通过云端双系统 CI 与 GitHub Pages 全绿验证：
   - `adbench-zh`（`main` `dd7d93f`，CI `#47760543017` + Pages `#47760542912`，**118/118** Vitest）：右锚定显式否定窗、Emoji/空格规避归一化、单位绑定算术（拦 `整盒5.9元`/`单瓶250ml`/`60天见效`，放 `连用3周`/`空瓶2罐`，事实误杀 14→1 -92.9%）、`build:site` 防空覆盖守卫、看板顶部数据口径披露栏与 4 文件逐字节同步（13 例 Bad Case、整体 L1 `302/359 = 84.1%`）；
   - `ego-win`（`main` `c9eebc2`，CI `#47760542611`，**127/127** 单测）：无头默认关闭光标浮层/`aria-hidden`/CDP detach、磁盘实时 `TaskSpaceRegistry`、端口粒度 `browser-launch` 锁（3/3 双冷启动、跨进程 `handOff` 与兄弟 tab 保留）、`--help` 零启动守卫，16/16 真无头 Chromium + Chrome 158+ 下载通过；
   - `ASCG`（`main` `85aa837`，CI `#47760542975` + `agent-asset-security` `#47760542938`，**124/124** pytest + `mypy --strict` 0 错）：>256 层 JSON 嵌套跨模块 fail-closed（`ASCG205 HIGH`）、Python AST 凭证污点扩展、静态 `subprocess` 黑名单收紧、`.vsix` `package.json` 入口指向的 `node_modules` 代码扫描与 Zip-Slip 计数修正、结构化 MCP `ASCG101` 消除 `--max-tokens` 误报；

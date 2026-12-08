@@ -394,11 +394,15 @@ select {
 
 /* 数据口径与归因透明披露横幅 */
 .provenance-banner {
-  margin-top: var(--space-6);
-  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-5);
   border: 1px solid var(--line-strong);
   border-left: 4px solid var(--warn);
   background-color: var(--surface-raised);
+}
+
+.provenance-details[open] .provenance-head {
+  margin-bottom: var(--space-3);
 }
 
 .provenance-head {
@@ -406,9 +410,22 @@ select {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-3);
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.provenance-head::-webkit-details-marker {
+  display: none;
+}
+
+.provenance-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .provenance-list {

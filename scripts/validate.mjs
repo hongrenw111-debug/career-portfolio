@@ -177,7 +177,6 @@ async function collectTextFiles(relativeDir, out) {
 
 const scanFiles = new Set([...publicFiles, "README.md", "PRODUCT.md"]);
 await collectTextFiles("docs", scanFiles);
-await collectTextFiles("archive", scanFiles);
 
 for (const relativePath of scanFiles) {
   const content = await readFile(resolve(root, relativePath), "utf8");

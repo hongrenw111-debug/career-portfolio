@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f4f2ec" />
   <meta name="description" content="adbench-zh 中文营销 AIGC 评测基准：30 条商业 Brief、6 个模型 359 条实测采样、千篇有效成本与双异构裁判位置偏见校准看板。" />
   <title>adbench-zh 中文营销 AIGC 评测基准与有效成本看板</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -86,21 +87,24 @@
 
   <main id="main-content" class="container">
     <aside class="provenance-banner" id="provenanceBanner" aria-label="数据口径与 Token 归因透明披露">
-      <div class="provenance-head">
-        <span class="badge badge-warn">数据口径透明披露</span>
-        <strong>阅读本看板前请留意以下三项实测事实边界（mvp30-v1 快照）</strong>
-      </div>
-      <ol class="provenance-list">
-        <li>
-          <strong>历史 v1 提示词批次</strong>：本看板展示 <code>mvp30-v1</code> 历史采样（当时 <code>v1</code> Baseline 未向模型传入 <code>brief.forbiddenClaims</code>）；主干代码已升级为公平对照 <code>v2-fair</code>，待独立干净 API 重跑后发布，不以历史快照冒充 <code>v2-fair</code> 结论。
-        </li>
-        <li>
-          <strong>Claude 输入 Token 含代理系统提示词开销</strong>：<code>claude-sonnet-5.5</code> 平均输入 Token 为 <code>3,729–4,389</code>（其余 5 模型为 <code>357–998</code>），包含本地 IDE 兼容代理注入的系统提示词开销，占其图表折算成本约 <code>70%</code>（Baseline 68.7%，Guarded 70.6%）。
-        </li>
-        <li>
-          <strong>Qwen 护栏涨本由隐藏思考链（CoT）输出驱动</strong>：<code>qwen3.8-max</code> Guarded 千篇有效成本由 ¥15.78 升至 ¥24.95（<code>+58.2%</code>），主因是平均输出 Token 由 <code>1,540</code> 增至 <code>2,410</code>（隐藏 CoT 贡献约 <code>91%</code> 增量成本），而非输入护栏长度本身。
-        </li>
-      </ol>
+      <details class="provenance-details">
+        <summary class="provenance-head">
+          <span class="badge badge-warn">数据口径透明披露</span>
+          <strong>mvp30-v1 历史批次 · Claude 代理输入约占 70% · Qwen 涨本由隐藏 CoT 驱动</strong>
+          <span class="provenance-toggle">展开 3 项细则</span>
+        </summary>
+        <ol class="provenance-list">
+          <li>
+            <strong>历史 v1 提示词批次</strong>：本看板展示 <code>mvp30-v1</code> 历史采样（当时 <code>v1</code> Baseline 未向模型传入 <code>brief.forbiddenClaims</code>）；主干代码已升级为公平对照 <code>v2-fair</code>，待独立干净 API 重跑后发布，不以历史快照冒充 <code>v2-fair</code> 结论。
+          </li>
+          <li>
+            <strong>Claude 输入 Token 含代理系统提示词开销</strong>：<code>claude-sonnet-5.5</code> 平均输入 Token 为 <code>3,729–4,389</code>（其余 5 模型为 <code>357–998</code>），包含本地 IDE 兼容代理注入的系统提示词开销，占其图表折算成本约 <code>70%</code>（Baseline 68.7%，Guarded 70.6%）。
+          </li>
+          <li>
+            <strong>Qwen 护栏涨本由隐藏思考链（CoT）输出驱动</strong>：<code>qwen3.8-max</code> Guarded 千篇有效成本由 ¥15.78 升至 ¥24.95（<code>+58.2%</code>），主因是平均输出 Token 由 <code>1,540</code> 增至 <code>2,410</code>（隐藏 CoT 贡献约 <code>91%</code> 增量成本），而非输入护栏长度本身。
+          </li>
+        </ol>
+      </details>
     </aside>
 
     <section class="section-block" id="leaderboard-section" aria-labelledby="leaderboard-heading">

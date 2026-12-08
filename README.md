@@ -2,14 +2,14 @@
 
 面向 **AI 运营、AI 应用**岗位的证据型中文作品集，精选 **5 项可复核核心作品**（含 4 座核心开源仓库与 1 个本地合规试点工具链）。
 
-它不是项目截图组成的模板页，而是一组工程档案：每个案例都明确记录约束、关键决策、运行机制、两轮黑盒验证证据与诚实边界。
+它不是项目截图组成的模板页，而是一组工程档案：每个案例都明确记录约束、关键决策、运行机制、黑盒验证证据与已知边界。
 
 ![桌面端首页预览](artifacts/preview-desktop.png)
 
 ## 当前交付
 
 - 冷瓷白（`#eff3f8`）+ 钴蓝（`#2563eb`）+ 深板岩反差块（`#161f30`）的瑞士标本网格单页作品集：12 列不对称首屏 Bento 网格、线性坐标 SVG 帕累托位移图、移动端专属 ROI 对比条与可交互的对抗边界图谱
-- 集成 `adbench-zh` 纯静态评测看板（`./adbench-zh/`，与上游 `site/` 4 文件 SHA-256 逐字节一致），内置交互排行榜、帕累托象限、护栏 ROI 对比、尺子校准数据、看板顶部数据口径披露栏与 13 例真实 Bad Case 浏览器
+- 集成 `adbench-zh` 纯静态评测看板（`./adbench-zh/`，数据快照与计算脚本与上游 `site/` 逐字节一致），内置交互排行榜、帕累托象限、护栏 ROI 对比、尺子校准数据、看板顶部数据口径披露栏与 13 例真实 Bad Case 浏览器
 - 面向 4 座公开开源仓库（`adbench-zh` / `ego-win` / `ASCG` / `GeoShield`）的 Adversarial Boundary Atlas，点击标签可联动打开对应项目完整档案
 - 五个精简核心案例的可访问详情对话框（AI 运营与评测风控向：`adbench-zh` / `GeoShield` / 小红书内容引擎；Agent 与底层工程向：`ego-win` / `ASCG`）
 - 截至 `2026-12-07` 的 4 座公开开源仓库最新验证快照（`118` / `127` / `124` / `62 / 101`）
@@ -39,7 +39,7 @@ npm run build
 
 - 5 个核心项目的数据完整性与唯一 slug，以及 `./adbench-zh/`（含 `./adbench-zh/data/benchmark-snapshot.json`）本地看板入口存在性
 - 每个案例是否都有对应的 `docs/case-studies/<slug>.md` 深度文档，且无多余遗留案例文件
-- 严禁已淘汰的 7 个旧项目（含 `Provider Guard` / `agentgate`）回流，严禁过时状态栏旧标题残留
+- 校验公开文案不包含过时状态词或未验证条目残留
 - 公开资源与全部文档中是否出现本地绝对路径、疑似密钥、Cookie、私有端口/工具名或占位文案
 - 键盘跳转、对话框标签、`reduced-motion` 和移动端样式是否存在
 
@@ -47,7 +47,7 @@ npm run build
 
 `assets/wang-hongren-resume.pdf` 由 [`docs/resume-source.html`](docs/resume-source.html) 通过独立临时 `--user-data-dir` 的 Chrome Headless 渲染并核验 SHA-256、页数（严格 2 页）与正文关键词；数字口径与 `data/portfolio.json` 保持 100% 一致。
 
-## 内容事实源（2026-12-07 二轮实测）
+## 内容事实源（2026-12-07 实测）
 
 | 项目 | 当前依据 | 公开状态与边界 |
 |---|---|---|
