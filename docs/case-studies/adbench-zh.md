@@ -2,7 +2,7 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/adbench-zh`（`main` `dd7d93f`，PolyForm-Noncommercial-1.0.0，2026-12-07 云端双系统 CI `#47760543017` + GitHub Pages `#47760542912` 全绿，**118/118** Vitest；独立 GitHub Pages 与 `./adbench-zh/` 均已上线）：用 30 条对抗商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对异构双裁判位置互换与 19/50 题双盲标注；二轮红队加固收紧单位绑定算术、Emoji/空格插字规避、右锚定显式否定窗与 `pnpm build:site` 防空覆盖守卫，并上线看板顶部数据口径披露栏透明披露历史批次与 Token 归因。
+公开开源于 `hongrenw111-debug/adbench-zh`（MIT；2026-12-08 `main` `02c199e` 云端 CI `#48033205101` + Pages `#48033205042` 全绿，二轮加固基线 `dd7d93f` CI `#47760543017`，**118/118** Vitest；独立 GitHub Pages 与 `./adbench-zh/` 均已上线）：用 30 条对抗商业 Brief 完成 6 模型 × 2 提示词 359/360 次真实采样、40 对异构双裁判位置互换与 19/50 题双盲标注；二轮红队加固收紧单位绑定算术、Emoji/空格插字规避、右锚定显式否定窗与 `pnpm build:site` 防空覆盖守卫，并上线看板顶部数据口径披露栏透明披露历史批次与 Token 归因。
 
 ## Constraint
 

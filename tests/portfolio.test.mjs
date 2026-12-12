@@ -78,10 +78,31 @@ test("motion is optional and small screens have a dedicated layout", () => {
 test("hero proof strip reports the 4 verifiable open-source repo test counts without raw CI log noise", () => {
   assert.deepEqual(
     data.snapshot.metrics.map((item) => item.value),
-    ["118", "127", "124", "62 / 101"]
+    ["118", "127", "124", "62 + 101"]
   );
+  assert.ok(!html.includes("62 / 101"), "index.html should use 62 + 101 instead of fraction-like 62 / 101");
+  assert.ok(!JSON.stringify(data).includes("62 / 101"), "portfolio.json should use 62 + 101 instead of fraction-like 62 / 101");
   for (const metric of data.snapshot.metrics) {
     assert.ok(!metric.note.includes("CI #"), `hero proof strip note for ${metric.label} should keep raw CI Run IDs in audit layer`);
+  }
+});
+
+test("hero SVG keeps Kimi and Qwen right-edge lanes separated and discloses mvp30-v1 boundary", () => {
+  const kimiEnd = html.match(/Kimi:[\s\S]*?<circle cx="(\d+)" cy="(\d+)" r="5"/);
+  const qwenStart = html.match(/Qwen:[\s\S]*?<circle cx="(\d+)" cy="(\d+)" r="4\.2"/);
+  assert.ok(kimiEnd && qwenStart, "hero SVG must include Kimi and Qwen markers");
+  const gap = Math.abs(Number(qwenStart[1]) - Number(kimiEnd[1]));
+  assert.ok(gap >= 14, `Kimi and Qwen right-edge markers should be separated by >=14px, got ${gap}px`);
+  assert.match(html, /class="plot-footnote"[\s\S]*mvp30-v1[\s\S]*v2-fair/);
+});
+
+test("resume HTML stays concise, typo-free, and keeps private contact injection hook", () => {
+  assert.ok(resumeHtml.includes("<!-- CONTACT_PRIMARY -->"), "resume HTML must retain CONTACT_PRIMARY hook");
+  assert.ok(!resumeHtml.includes("合规检 CLI"), "resume HTML should use 合规校验 CLI");
+  assert.ok(!resumeHtml.includes("2022-2023"), "resume HTML should use en-dash 2022–2023");
+  for (const match of resumeHtml.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+    const plain = match[1].replace(/<[^>]+>/g, "").trim();
+    assert.ok(plain.length <= 175, `resume bullet too dense (${plain.length} chars): ${plain.slice(0, 40)}`);
   }
 });
 

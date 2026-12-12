@@ -2,7 +2,7 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0，2026-12-07 云端双系统 CI `#47760542611` 全绿，**127/127** 单测）：用 Chrome DevTools Protocol 在 Windows 补齐原版 macOS 应用缺失的 16 个 `globalThis.ego` 原生绑定，830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 锁定零改动；二轮红队加固覆盖无头光标抑制、CDP session detach、磁盘实时注册表、端口粒度冷启动锁与 `--help` 零启动守卫。
+公开开源于 `hongrenw111-debug/ego-win`（MIT；2026-12-08 `main` `829521a` 云端 CI `#48033225098` 全绿，二轮加固基线 `c9eebc2` CI `#47760542611`，**127/127** 单测）：用 Chrome DevTools Protocol 在 Windows 补齐原版 macOS 应用缺失的 16 个 `globalThis.ego` 原生绑定，830,292 字节上游 SDK 逐字节 vendored 且 SHA-256 锁定零改动；二轮红队加固覆盖无头光标抑制、CDP session detach、磁盘实时注册表、端口粒度冷启动锁与 `--help` 零启动守卫。
 
 ## Constraint
 

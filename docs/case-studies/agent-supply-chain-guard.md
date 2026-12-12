@@ -2,7 +2,7 @@
 
 ## 结论
 
-公开开源于 `hongrenw111-debug/agent-supply-chain-guard`（`main` `85aa837`，PolyForm-Noncommercial-1.0.0，2026-12-07 云端双系统 CI `#47760542975` + `agent-asset-security` `#47760542938` 全绿，**124/124** pytest + `ruff` + `mypy --strict` 0 错）：面向 Skill、MCP 配置、Python/JS 脚本与 `.vsix` 扩展包的本地优先静态安全审计工具，交付 CLI、SARIF 2.1.0、HTML、stdio MCP 与 GitHub Action。
+公开开源于 `hongrenw111-debug/agent-supply-chain-guard`（MIT；2026-12-08 `main` `67818e1` 云端 CI `#48033212918` + `agent-asset-security` `#48033212805` 全绿，二轮加固基线 `85aa837` CI `#47760542975`，**124/124** pytest + `ruff` + `mypy --strict` 0 错）：面向 Skill、MCP 配置、Python/JS 脚本与 `.vsix` 扩展包的本地优先静态安全审计工具，交付 CLI、SARIF 2.1.0、HTML、stdio MCP 与 GitHub Action。
 
 ## Constraint
 

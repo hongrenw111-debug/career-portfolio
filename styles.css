@@ -276,15 +276,16 @@ button {
 }
 
 .button-ghost {
-  background-color: transparent;
+  background-color: var(--surface);
   color: var(--ink-2);
-  border-color: transparent;
-  padding: 0 12px;
+  border-color: var(--line-strong);
+  padding: 0 14px;
 }
 
 .button-ghost:hover {
-  color: var(--ink);
-  background-color: var(--surface-subtle);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 .header-action {
@@ -409,7 +410,7 @@ button {
 }
 
 .tile-dark .tile-meta {
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 .tile-contact .tile-meta {
@@ -480,7 +481,7 @@ button {
 }
 
 .tile-dark .tile-desc {
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 .tile-inspect {
@@ -581,6 +582,11 @@ button {
   color: var(--accent-ink);
 }
 
+.m-roi-tag.is-ok {
+  background-color: var(--ok-soft);
+  color: var(--ok);
+}
+
 .m-roi-tag.is-dark {
   background-color: var(--surface-subtle);
   color: var(--ink);
@@ -597,10 +603,11 @@ button {
 }
 
 .m-roi-bar {
-  height: 8px;
+  position: relative;
+  height: 9px;
   border-radius: 999px;
   background-color: #dce3ee;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .m-roi-fill {
@@ -609,8 +616,39 @@ button {
   border-radius: 999px;
 }
 
+.m-roi-base-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  margin-left: -1.25px;
+  border-radius: 2px;
+  background-color: #0f172a;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+
+.m-roi-legend {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.plot-footnote {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .m-roi-fill.is-cobalt {
   background-color: var(--accent);
+}
+
+.m-roi-fill.is-ok {
+  background-color: var(--ok);
 }
 
 .m-roi-fill.is-dark {
@@ -688,7 +726,7 @@ button {
   display: block;
   margin-top: 2px;
   font-size: 11.5px;
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 /* 右中 ego-win 接缝架构 */
@@ -2064,9 +2102,13 @@ button {
     white-space: nowrap;
   }
 
-  .brand-copy small,
-  .header-repo {
+  .brand-copy small {
     display: none;
+  }
+
+  .header-repo {
+    font-size: 12.5px;
+    padding: 4px 8px;
   }
 
   .header-tools {
@@ -2100,26 +2142,26 @@ button {
   }
 
   .hero {
-    padding-top: var(--space-4);
+    padding-top: var(--space-3);
   }
 
   .hero-masthead {
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-bottom: var(--space-3);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .mh-left {
-    gap: 6px;
+    gap: 4px;
   }
 
   .mh-left h1 {
-    font-size: 30px;
+    font-size: 26px;
   }
 
   .mh-sub {
     font-size: 13.5px;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .mh-actions {
@@ -2137,10 +2179,12 @@ button {
 
   .mh-actions .button-ghost {
     grid-column: span 2;
-    min-height: 30px;
-    padding: 2px 10px;
+    min-height: 36px;
+    padding: 0 12px;
     font-size: 12.5px;
-    color: var(--muted);
+    color: var(--ink-2);
+    background-color: var(--surface);
+    border-color: var(--line-strong);
   }
 
   .bento-tile {
@@ -2164,8 +2208,10 @@ button {
   }
 
   .tile-heading-row {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   .pareto-svg {

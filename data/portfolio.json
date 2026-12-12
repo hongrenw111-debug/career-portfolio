@@ -56,8 +56,8 @@
         "note": "Python AST 污点 · mypy 0 错"
       },
       {
-        "value": "62 / 101",
-        "label": "GeoShield OSS / Pro 单测",
+        "value": "62 + 101",
+        "label": "GeoShield OSS + Pro 单测",
         "note": "19/19 共享核一致 · Pro v2.1.0 已上线"
       }
     ]
@@ -116,10 +116,10 @@
         "上线看板顶部数据口径披露栏透明披露三项事实边界：mvp30-v1 v1 历史批次（v2-fair 0 次运行）、claude-sonnet-5.5 平均输入 3,729–4,389 Token（本地 IDE 代理系统提示词约占图表成本 70%）、qwen3.8-max 护栏涨本约 91% 由隐藏 CoT 输出（1,540→2,410）驱动"
       ],
       "proof": [
-        "2026-12-07 云端双系统 CI #47760543017 与 GitHub Pages #47760542912 全绿（github.com/hongrenw111-debug/adbench-zh，main dd7d93f，PolyForm-Noncommercial-1.0.0，独立看板 HTTP 200 可访）：118/118 Vitest 全过、tsc --noEmit 0 错、30 条 Brief 校验通过、52 文件隐私与 0 BOM 0 泄漏",
+        "2026-12-07 云端双系统 CI #47760543017 与 GitHub Pages #47760542912 全绿（github.com/hongrenw111-debug/adbench-zh，main dd7d93f；2026-12-08 main 02c199e 已迁至 MIT 开源许可并经 CI #48033205101 + Pages #48033205042 全绿，独立看板 HTTP 200 可访）：118/118 Vitest 全过、tsc --noEmit 0 错、30 条 Brief 校验通过、52 文件隐私与 0 BOM 0 泄漏",
         "静态快照字节级一致性：buildSiteSnapshot() 与 site/data/benchmark-snapshot.json 除时间戳外 100% 字节一致（整体 L1 302/359 = 84.1%、13 例真实 Bad Case）；pnpm build:site 缺失原始日志时拒绝覆盖现有静态快照",
         "两轮红队反例与回扫实证：359 条历史样本单因 factGrounding 误杀由 14 降至 1（-92.9%）；右锚定否定窗、Emoji/空格插字规避与单位绑定算术拦截「整盒5.9元」「单瓶250ml」「60天见效」，通用编辑数字放行「连用3周」「空瓶2罐」",
-        "诚实边界：看板数据来自 mvp30-v1（v1 Prompt 批次，v2-fair 代码已合入主干但尚为 0 次运行）；Claude 成本含约 70% 本地代理输入开销，Qwen 涨本约 91% 来自隐藏 CoT 输出；L3 盲测停在第 19/50 题（AI 0/8 Anti-Tie，Self-κ 如实标 N/A）；纯正则 L1 为粗筛门禁而非语义事实核查器"
+        "诚实边界：看板数据来自 mvp30-v1（v1 Baseline 未传 brief.forbiddenClaims 且 v1 Guarded 含部分 L1 字面示例，公平对照 v2-fair 代码已合入主干但尚为 0 次运行）；Claude 成本含约 70% 本地代理输入开销，Qwen 涨本约 91% 来自隐藏 CoT 输出；L3 盲测停在第 19/50 题（AI 0/8 Anti-Tie，Self-κ 如实标 N/A）；纯正则 L1 为粗筛门禁而非语义事实核查器"
       ],
       "stack": [
         "TypeScript",
@@ -183,7 +183,7 @@
         "跑通 16/16 真实无头 Chromium 组合套件、验证 Chrome 158+ 下载兼容并沉淀 35 条 Windows 实测踩坑文档"
       ],
       "proof": [
-        "2026-12-07 云端双系统 CI #47760542611 全绿（github.com/hongrenw111-debug/ego-win，main c9eebc2，PolyForm-Noncommercial-1.0.0）：127/127 单元测试通过，45 文件卫生门禁 0 泄漏 0 BOM 且 vendor/sdk/index.js 830,292B SHA-256 校验一致",
+        "2026-12-07 云端双系统 CI #47760542611 全绿（github.com/hongrenw111-debug/ego-win，main c9eebc2；2026-12-08 main 829521a 已迁至 MIT 开源许可并经 CI #48033225098 全绿）：127/127 单元测试通过，45 文件卫生门禁 0 泄漏 0 BOM 且 vendor/sdk/index.js 830,292B SHA-256 校验一致",
         "2026-12-07 真实无头 Chromium 复验：npm run combo 16/16 全绿、Chrome 158+ 下载行为实测通过、3/3 并发双冷启动试验全过，跨进程 handOff 与同窗口兄弟标签页保留及 --help 零启动守卫均经实测验证",
         "上游真实浏览器测试套件 68/69 通过，唯一未过项为 headless 模式系统剪贴板粘贴（纯文本可改用 insertText()）",
         "诚实边界：仅覆盖 Windows + Chromium 系浏览器；listProfiles() 受 CDP 协议限制仅返回 Default；recentTabTitles 为 []；活跃 tab 指针按空间维护但属进程内状态，独立并行 Agent 建议使用隔离端口与独立 profile；多层嵌套 OOPIF 尚未扁平化进顶层快照"
@@ -249,7 +249,7 @@
         "收紧静态 subprocess 风险分级（uv / timeout / git -c core.sshCommand / find -exec 保持 HIGH，纯 [\"git\",\"rev-parse\",\"HEAD\"] 降为 MEDIUM）并以结构化 MCP ASCG101 消除 --max-tokens 误报"
       ],
       "proof": [
-        "2026-12-07 云端双系统 CI #47760542975 与 agent-asset-security #47760542938 全绿（github.com/hongrenw111-debug/agent-supply-chain-guard，main 85aa837，PolyForm-Noncommercial-1.0.0）：124/124 pytest 通过、ruff 与 mypy --strict（6 源文件）0 错、51 文件 0 泄漏、sdist/wheel 构建完成，离线自扫 --fail-on CRITICAL 退出码 0",
+        "2026-12-07 云端双系统 CI #47760542975 与 agent-asset-security #47760542938 全绿（github.com/hongrenw111-debug/agent-supply-chain-guard，main 85aa837；2026-12-08 main 67818e1 已迁至 MIT 开源许可并经 CI #48033212918 + agent-asset-security #48033212805 全绿）：124/124 pytest 通过、ruff 与 mypy --strict（6 源文件）0 错、51 文件 0 泄漏、sdist/wheel 构建完成，离线自扫 --fail-on CRITICAL 退出码 0",
         "二轮红队反例实测：>256 层嵌套 JSON 在 analysis.py 与 inventory.py 均 fail-closed 报 ASCG205 (HIGH)；单键 os.getenv、凭证文件路径、for k in os.environ、容器下标与类属性外传均触发污点外泄链；.vsix 下 package.json 入口指向的 node_modules 代码与 Zip-Slip flagged_files 统计均准确命中",
         "误报与绕过双侧校准：uv / timeout / git -c core.sshCommand / find -exec 维持 HIGH 拦截，[\"git\",\"rev-parse\",\"HEAD\"] 降为 MEDIUM；结构化 MCP ASCG101 不再将 CLI 标志 --max-tokens 误报为凭据泄漏",
         "诚实边界：--fail-on HIGH 定位为人工复核前的能力盘点门禁而非零误报 CI 阻断器，--fail-on CRITICAL 聚焦高置信外泄/下载执行/归档篡改；Python 污点限于单文件过程间；JS/TS 与 Skill 深度弱于 Python；静态命中不等于恶意定性"
@@ -271,7 +271,7 @@
       "shortName": "GeoShield",
       "category": "AI SECURITY · ANTI-GEO & MCP",
       "domain": "AI 信息风控",
-      "status": "公开开源 · OSS 62 / Pro 101 单测全绿",
+      "status": "公开开源 · OSS 62 + Pro 101 单测全绿",
       "statusType": "verified",
       "featured": false,
       "demoUrl": "https://github.com/hongrenw111-debug/geo-shield",
@@ -290,8 +290,8 @@
       ],
       "facts": [
         {
-          "value": "62 / 101",
-          "label": "OSS / Pro 全量回归",
+          "value": "62 + 101",
+          "label": "OSS + Pro 全量回归",
           "note": "2026-12-07 OSS a011d2c · Pro 6162ce0 · 19/19 共享核 SHA-256 一致"
         },
         {

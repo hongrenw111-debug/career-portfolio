@@ -19,10 +19,10 @@
 
 ### 可公开事实
 
-- **A**：`https://github.com/hongrenw111-debug/adbench-zh`（`main` `dd7d93f`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760543017` 与 GitHub Pages `#47760542912` 全绿（独立 Pages HTTP 200 可访）：`tsc --noEmit` 0 错、**118/118** Vitest 全过、30 条 Brief Schema 校验通过、**52 文件**隐私与 0 BOM 检查 0 泄漏。
+- **A**：`https://github.com/hongrenw111-debug/adbench-zh`（MIT；2026-12-08 `main` `02c199e` 云端 CI `#48033205101` + GitHub Pages `#48033205042` 全绿；二轮加固基线 `dd7d93f` CI `#47760543017` + Pages `#47760542912`，独立 Pages HTTP 200 可访）：`tsc --noEmit` 0 错、**118/118** Vitest 全过、30 条 Brief Schema 校验通过、**52 文件**隐私与 0 BOM 检查 0 泄漏。
 - **A**：静态快照真实性经全字段递归核验：`buildSiteSnapshot()` 与 `site/data/benchmark-snapshot.json` 除时间戳外 100% 字节一致（整体 L1 通过 **`302/359 = 84.1%`**、**13 例**真实 Bad Case），`career-portfolio/adbench-zh/` 的 `benchmark-snapshot.json` 与 `app.js` 与上游 `site/` SHA-256 逐字节一致（内置页面补充 `favicon` 与折叠披露栏）；`pnpm build:site` 已加装缺失原始日志时的防空覆盖守卫。
 - **A**：HEAD 快照下各模型 L1 通过率与千篇有效成本变化（`mvp30-v1`）：DeepSeek `46.7%→86.7%`（`-46.8%`）、GLM `56.7%→93.3%`（`-8.6%`）、Kimi `93.3%→100.0%`（`+5.5%`）、Qwen `100.0%→100.0%`（`+58.2%`）。
-- **A**：上线看板顶部数据口径披露栏透明披露三项实测口径：① `mvp30-v1` 属 `v1` Prompt 批次（`v2-fair` 代码已合入但目前 0 次运行）；② `claude-sonnet-5.5` 平均输入 Token 为 `3,729–4,389`，含本地 IDE 兼容代理系统提示词开销，约占图表折算成本 `70%`；③ `qwen3.8-max` 护栏涨本约 `91%` 由隐藏思考链（CoT）输出 Token 增长（`1,540→2,410`）驱动。
+- **A**：上线看板顶部数据口径披露栏透明披露三项实测口径：① `mvp30-v1` 属 `v1` 历史批次（当时 `v1` Baseline 未传 `brief.forbiddenClaims` 且 `v1` Guarded 含部分 L1 字面示例，公平对照 `v2-fair` 代码已合入但目前 0 次运行）；② `claude-sonnet-5.5` 平均输入 Token 为 `3,729–4,389`，含本地 IDE 兼容代理系统提示词开销，约占图表折算成本 `70%`；③ `qwen3.8-max` 护栏涨本约 `91%` 由隐藏思考链（CoT）输出 Token 增长（`1,540→2,410`）驱动。
 - **A**：L2 异构双裁判（Gemini 4 Neon + Grok 4.7，40 对左右互换）实测 Grok 翻转 `32.5%`、Gemini 翻转 `7.7%`，26 对共识一致率 `100.0%`（`κ=1.0`）；L3 单人双盲完成 `19/50` 题，揭露 AI `0/8` Anti-Tie 偏见，`Intra-Rater Self-Kappa` 如实标为 `N/A`。
 - **A**：二轮 L1 加固（`dd7d93f`）：右锚定显式否定窗、Emoji/空格插字规避归一化、单位绑定派生算术（拦截 `整盒5.9元` / `单瓶250ml` / `60天见效`）、通用编辑数字豁免（放行 `连用3周` / `空瓶2罐`）；359 条历史样本回扫事实单因误杀由 **14 降至 1（`-92.9%`）**。
 
@@ -45,7 +45,7 @@
 ### 可公开事实
 
 - **A**：上游 SDK 以 `citrolabs/ego-lite@4cf7935` 逐字节 vendored（`vendor/sdk/index.js`，830,292 字节，SHA-256 机检锁死零改动），本项目仅用 CDP 实现 16 个 `globalThis.ego` 原生绑定方法。
-- **A**：`https://github.com/hongrenw111-debug/ego-win`（`main` `c9eebc2`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760542611` 全绿：**127/127** 单元测试全过、45 文件卫生门禁 0 泄漏 0 BOM、`vendor/sdk/index.js` SHA-256 校验一致。
+- **A**：`https://github.com/hongrenw111-debug/ego-win`（MIT；2026-12-08 `main` `829521a` 云端 CI `#48033225098` 全绿；二轮加固基线 `c9eebc2` CI `#47760542611`）：**127/127** 单元测试全过、45 文件卫生门禁 0 泄漏 0 BOM、`vendor/sdk/index.js` SHA-256 校验一致。
 - **A**：2026-12-07 真实无头 Chromium 复验：**16/16** 组合套件全绿、Chrome 158+ 下载实测通过、上游真实浏览器套件 **68/69** 通过（headless 剪贴板粘贴为开放限制）。
 - **A**：二轮红队加固（`c9eebc2`）：headless 模式默认关闭光标浮层并标 `aria-hidden="true"` + 主动清理 CDP session detach；`TaskSpaceRegistry` 每次读盘刷新 + 端口粒度 `browser-launch` 文件锁（**3/3** 并发双冷启动实测通过，跨进程 `handOff` 与同窗兄弟标签页保留验证通过）；`--help` 零启动守卫。
 
@@ -65,7 +65,7 @@
 
 ### 可公开事实
 
-- **A**：`https://github.com/hongrenw111-debug/agent-supply-chain-guard`（`main` `85aa837`，PolyForm-Noncommercial-1.0.0）2026-12-07 云端双系统 CI `#47760542975` 与 `agent-asset-security` `#47760542938` 全绿：**124/124** pytest 通过、`ruff` 与 `mypy --strict`（6 源文件）0 错、**51 文件**隐私与 0 BOM 0 泄漏、sdist/wheel 打包通过、自扫 `--fail-on CRITICAL` 退出码 0。
+- **A**：`https://github.com/hongrenw111-debug/agent-supply-chain-guard`（MIT；2026-12-08 `main` `67818e1` 云端 CI `#48033212918` + `agent-asset-security` `#48033212805` 全绿；二轮加固基线 `85aa837` CI `#47760542975`）：**124/124** pytest 通过、`ruff` 与 `mypy --strict`（6 源文件）0 错、**51 文件**隐私与 0 BOM 0 泄漏、sdist/wheel 打包通过、自扫 `--fail-on CRITICAL` 退出码 0。
 - **A**：二轮静态分析加固（`85aa837`）：
   - 在 `analysis.py` 与 `inventory.py` 对超过 256 层嵌套 JSON 统一 fail-closed 报 `ASCG205 (HIGH)`；
   - Python AST 凭证污点扩展至单键 `os.getenv`/`os.environ`、凭证文件路径、`for k in os.environ` 循环、容器下标/变更与类/实例属性；
