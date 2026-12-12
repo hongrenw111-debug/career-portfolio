@@ -17,7 +17,10 @@ const requiredFiles = [
   "PRODUCT.md",
   "docs/EVIDENCE_REGISTER.md",
   "docs/RESUME_BULLETS.md",
-  "docs/resume-source.html"
+  "docs/resume-source.html",
+  "docs/resume-ops.html",
+  "docs/resume-jp-it.html",
+  "assets/wang-hongren-resume.pdf"
 ];
 
 const publicFiles = [
@@ -128,7 +131,10 @@ const stalePublicChecks = [
   "data/portfolio.json",
   "README.md",
   "PRODUCT.md",
-  "docs/resume-source.html"
+  "docs/RESUME_BULLETS.md",
+  "docs/resume-source.html",
+  "docs/resume-ops.html",
+  "docs/resume-jp-it.html"
 ];
 for (const relativePath of stalePublicChecks) {
   const content = await readFile(resolve(root, relativePath), "utf8");

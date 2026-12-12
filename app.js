@@ -47,47 +47,47 @@
       openLabel: "查看 adbench-zh 完整案例"
     },
     ego: {
-      signal: "双进程并发冷启动 + 跨进程 handOff",
-      signalNote: "无头光标遮罩污染快照、内存注册表陈旧与冷启动竞态",
-      classify: "进程内缓存失步 + 缺少端口粒度启动锁",
-      classifyNote: "多进程共用调试端口时注册表和浏览器拉起互相踩踏",
-      owner: "端口启动锁 + 磁盘实时注册表 + 无头关浮层",
-      ownerNote: "补齐 aria-hidden、CDP session detach 与 --help 零启动守卫",
-      decision: "127/127 单测 + 3/3 双冷启动通过",
-      limit: "16/16 真无头 Chromium · Chrome 158+ 下载全过",
-      outcome: "830,292B 上游 SDK 逐字节零改动，明确多 Agent 隔离边界",
-      reason: "跨进程 handOff 与同窗兄弟标签页保留已实测通过；同时如实标注：仅覆盖 Windows + Chromium、listProfiles() 返回 Default、recentTabTitles 为 []、headless 剪贴板粘贴为开放限制、多层嵌套 OOPIF 尚未扁平化，独立并行 Agent 建议使用隔离端口与 profile。",
-      caption: "案例出自 ego-win 开源仓库（main c9eebc2 · CI #47760542611 · 127/127 单测）",
+      signal: "双进程并发冷启动 + 跨进程交接",
+      signalNote: "无头光标遮罩干扰截图、任务状态过期与多进程启动冲突",
+      classify: "本地状态未及时刷新 + 缺少按端口隔离的启动协调",
+      classifyNote: "多个浏览器任务同时拉起时容易互相踩踏和覆盖页签",
+      owner: "按端口排队启动 + 实时读盘状态 + 无头关浮层",
+      ownerNote: "补齐状态清理、帮助命令零启动守卫并锁定上游包零改动",
+      decision: "127 条回归 + 3/3 双进程并发通过",
+      limit: "16/16 真浏览器场景 · Chrome 158+ 下载验收全过",
+      outcome: "上游 830,292B 程序包零改动，明确多任务隔离使用边界",
+      reason: "跨进程交接与同窗页签保留已实测通过；同时如实标注：仅覆盖 Windows 与 Chromium 浏览器，多任务并行建议使用独立端口与配置目录，完整技术限制见仓库文档。",
+      caption: "案例出自 ego-win 开源仓库（main c9eebc2 · CI #47760542611 · 127 条回归用例）",
       projectSlug: "ego-win",
       openLabel: "查看 ego-win 完整案例"
     },
     ascg: {
-      signal: "256 层深嵌套 JSON / 单键 getenv / --max-tokens",
-      signalNote: "深层嵌套解析差异、多形态凭证外传与静态 CLI 参数误报",
-      classify: "inventory 缺 fail-closed + 污点入口覆盖不全",
-      classifyNote: "subprocess 白名单过宽且 MCP 规则未结构化区分参数名",
-      owner: "统一 ASCG205 + AST 凭证污点扩展 + 结构化 MCP",
-      ownerNote: "收紧 uv/timeout/git -c/find -exec 为 HIGH，覆盖 .vsix package.json 入口指向的 node_modules 代码",
-      decision: "124/124 pytest + mypy --strict 0 错",
-      limit: "51 文件 0 泄漏 · 自扫 --fail-on CRITICAL 退出 0",
-      outcome: "区分人工预筛能力盘点（HIGH）与高置信阻断（CRITICAL）",
-      reason: "静态命中不等于恶意定性：--fail-on HIGH 面向人工复核前能力盘点而非零误报 CI 闸门，--fail-on CRITICAL 聚焦高置信外泄、下载执行与归档篡改；Python 污点限于单文件过程间，JS/TS 与 Skill 规则深度仍弱于 Python。",
-      caption: "案例出自 ASCG 开源仓库（main 85aa837 · CI #47760542975 · 124/124 pytest）",
+      signal: "超深嵌套配置 / 隐蔽凭据外传 / --max-tokens 误报",
+      signalNote: "异常结构导致漏检、变体读取绕过规则与常规命令参数被误判高危",
+      classify: "风险分级口径不统一 + 常规命令未从高危清单中区分",
+      classifyNote: "把正常参数当成风险会造成大量告警疲劳，削弱安检可用性",
+      owner: "统一拒判规则 + 补齐凭据外传反例 + 校准低中高危分级",
+      ownerNote: "覆盖扩展包入口脚本检查，消除常规参数 --max-tokens 误报",
+      decision: "124 条回归全绿 · 云端 CI 通过",
+      limit: "51 文件隐私 0 泄漏 · 高危自扫退出 0",
+      outcome: "明确区分人工预筛盘点（HIGH）与高置信阻断（CRITICAL）",
+      reason: "静态命中不等于恶意定性：HIGH 级用于人工复核前的权限清单盘点，CRITICAL 聚焦高置信凭据外泄、下载执行与归档篡改；脚本检查深度仍在持续补强。",
+      caption: "案例出自 ASCG 开源仓库（main 85aa837 · CI #47760542975 · 124 条回归用例）",
       projectSlug: "agent-supply-chain-guard",
       openLabel: "查看 ASCG 完整案例"
     },
     geoshield: {
-      signal: "正常技术对比 / main 注释 / 7 类 CSS 隐藏 + JSON-LD",
-      signalNote: "正常 prefer 对比与含 main/email 注释误杀，且单句伪缺点可把软广分刷归零",
-      classify: "无锚定短语 + 无词边界注释 + 无上限缺陷折减",
-      classifyNote: "CSS 隐藏面未覆盖外部样式/深色主题与 JSON-LD，SEO 长 404 触发假成功",
-      owner: "锚定指令 + \\bai\\b/\\bllm\\b + 有界缺陷折减 + 7 类 CSS 封堵",
-      ownerNote: "保护正常对比与深色主题，Pro 对 >120 字 SEO 登录/404 空壳 fail-closed",
-      decision: "OSS 62/62 + Pro 101/101 全绿",
-      limit: "36/56 AST 边界 · 19/19 共享核 SHA-256 一致",
-      outcome: "纯本地模式定位为第一道粗筛过滤器，深度暗广配合可选 LLM 语义审计",
-      reason: "正常技术对比、良性 remember/记住/保存 与深色主题网页保持 INFO 0 零误杀；强反爬或登录墙站点如实返回抓取失败；Agensi 线上已审核上线 v2.1.0（$4.99，当前尚无外部调用量）。",
-      caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · CI #47760543350 · 62/62 & Pro 101/101）",
+      signal: "正常技术对比 / 常规网页注释 / 隐藏诱导文本",
+      signalNote: "正常产品对比与深色主题页被误伤，单句假缺点能把软广分刷低",
+      classify: "拦截短语过宽 + 缺陷扣分缺少上限 + 隐藏文本覆盖不全",
+      classifyNote: "没有区分正常对比语境与隐藏引导，且登录空壳页触发假成功",
+      owner: "收紧触发语境 + 限制假缺点扣分 + 补齐 7 类隐藏样式检查",
+      ownerNote: "保护正常对比与深色主题，Pro 版对登录/404 空壳页严格拒判",
+      decision: "开源 62 条 + Pro 101 条回归全绿",
+      limit: "双版核心规则一致 · Agensi Pro v2.1.0 已上线",
+      outcome: "本地规则定位第一道粗筛防线，深度暗广结合人工或模型复核",
+      reason: "正常技术对比、良性保存提问与深色主题网页保持零误杀；强反爬或登录墙站点如实提示抓取失败；Pro v2.1.0 已在 Agensi 审核上架，正收集外部使用反馈。",
+      caption: "案例出自 GeoShield 开源仓库（OSS a011d2c · CI #47760543350 · 开源 62 + Pro 101）",
       projectSlug: "geo-shield",
       openLabel: "查看 GeoShield 完整案例"
     }
@@ -236,7 +236,7 @@
       <table class="capability-table">
         <thead>
           <tr>
-            <th scope="col">工程与运营能力</th>
+            <th scope="col">业务与验收能力</th>
             ${projects.map((project) => `<th scope="col">${escapeHtml(project.shortName)}</th>`).join("")}
           </tr>
         </thead>
@@ -262,21 +262,21 @@
     elements.evidenceLedger.innerHTML = `
       <article class="ledger-column">
         <h3>已经验证</h3>
-        <p>可在面试中核查源码、复跑全量测试与对照云端 CI 的 ${verified.length} 座核心开源仓库。</p>
+        <p>可在面试中查阅仓库、复跑用例与对照云端 CI 的 ${verified.length} 个公开开源项目。</p>
         <ul>${verified.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.status)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
         <h3>正在持续完善</h3>
-        <p>4 座核心开源仓库 2026-12-07 均通过云端双系统 CI，以下数据深度与语料按计划推进。</p>
+        <p>4 个公开开源项目均已通过云端双系统 CI，以下数据样本与外部反馈按计划推进。</p>
         <ul>${data.projects.map((project) => `<li>${escapeHtml(project.shortName)}：${escapeHtml(project.next)}</li>`).join("")}</ul>
       </article>
       <article class="ledger-column">
         <h3>公开边界</h3>
-        <p>页面、在线看板与简历 PDF 保持统一口径，不暴露账号、密钥或个人原始数据。</p>
+        <p>页面、在线看板与 1 页简历 PDF 保持统一口径，如实说明非科班定位与限制条件。</p>
         <ul>
-          <li>4 座核心开源仓库均附 2026-12-07 云端双系统 CI 记录（#47760543017 / #47760542912、#47760542611、#47760542975 / #47760542938、#47760543350）</li>
-          <li>${active.length} 个本地未开源试点项目（XHS 内容引擎）如实标注 6 篇小样本与模拟 DOM 边界，不做增长宣称</li>
-          <li>完整逐项验证口径与历史审计记录归档于仓库内证据登记表（docs/EVIDENCE_REGISTER.md）</li>
+          <li>分工边界：本人负责业务规则拆解、对抗用例设计与黑盒验收，代码实现借助 AI 辅助研发并经自动化回归验证</li>
+          <li>4 个公开开源项目均附云端双系统 CI 记录（#47760543017 / #47760542912、#47760542611、#47760542975 / #47760542938、#47760543350）</li>
+          <li>${active.length} 套本地工作流（XHS 内容引擎）属早期小样本试点，不做账号增长宣称；完整技术验证台账见 docs/EVIDENCE_REGISTER.md</li>
         </ul>
       </article>
     `;
@@ -317,7 +317,7 @@
         <ul>${htmlList(project.proof)}</ul>
       </section>
       <section class="dialog-section">
-        <h3>技术栈</h3>
+        <h3>交付与验收方式</h3>
         <ul class="stack-list">${htmlList(project.stack)}</ul>
       </section>
       <section class="dialog-section">
@@ -452,7 +452,7 @@
     });
 
     elements.projectDialog.addEventListener("close", () => {
-      if (state.activeProject) closeProject();
+      if (!elements.projectDialog.open && state.activeProject) closeProject();
     });
 
     [elements.projectDialog, elements.resumeDialog].forEach((dialog) => {

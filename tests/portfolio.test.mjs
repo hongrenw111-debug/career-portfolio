@@ -12,6 +12,8 @@ const app = await readFile(resolve(root, "app.js"), "utf8");
 const resumeHtml = await readFile(resolve(root, "docs/resume-source.html"), "utf8");
 const resumeOpsHtml = await readFile(resolve(root, "docs/resume-ops.html"), "utf8");
 const resumeJpItHtml = await readFile(resolve(root, "docs/resume-jp-it.html"), "utf8");
+const resumeBulletsMd = await readFile(resolve(root, "docs/RESUME_BULLETS.md"), "utf8");
+const renderVisualsJs = await readFile(resolve(root, "scripts/render-visuals.mjs"), "utf8");
 const evidenceMd = await readFile(resolve(root, "docs/EVIDENCE_REGISTER.md"), "utf8");
 const adbenchSnapshot = JSON.parse(await readFile(resolve(root, "adbench-zh/data/benchmark-snapshot.json"), "utf8"));
 
@@ -52,7 +54,7 @@ test("page has semantic navigation, accessible dialogs, and 4-repo Adversarial B
     assert.match(html, new RegExp(`data-fault="${tab}"`));
   }
   assert.match(html, /data-atlas-open/);
-  assert.match(html, /代码、测试与已知边界均可直接复核/);
+  assert.match(html, /规则、测试与已知边界均可直接复核/);
 });
 
 test("zero stale strings, self-sabotaging pruning pitch, or retired Provider Guard references in public UI and resume HTML", () => {
@@ -99,9 +101,11 @@ test("hero SVG keeps Kimi and Qwen right-edge lanes separated and discloses mvp3
   assert.match(html, /class="plot-footnote"[\s\S]*mvp30-v1[\s\S]*v2-fair/);
 });
 
-test("all 3 resume HTML variants stay concise, honest, non-programmer safe, and keep private contact hook", () => {
-  const bannedProgrammerOrTrapTerms = [
+test("all 3 resume HTML variants and public storefront stay concise, honest, non-programmer safe, and keep private contact hook", () => {
+  const bannedPublicPersonaTerms = [
+    "会造工具",
     "亲手用 TypeScript",
+    "用 TypeScript、Python",
     "Python AST",
     "常量折叠",
     "反射别名",
@@ -117,6 +121,12 @@ test("all 3 resume HTML variants stay concise, honest, non-programmer safe, and 
     "代购",
     "HACG",
     "汉化组",
+    "低中高低",
+    "4 座"
+  ];
+  const bannedResumeOnlyTerms = [
+    "主导",
+    "结构化业务测试集",
     "Self-κ",
     "标 N/A",
     "待重跑",
@@ -126,15 +136,28 @@ test("all 3 resume HTML variants stay concise, honest, non-programmer safe, and 
     "合规检 CLI",
     "2022-2023"
   ];
-  assert.ok(!JSON.stringify(data).includes("亲手用 TypeScript"), "portfolio.json must not claim hand-coding TypeScript");
+  const publicSurfaces = [
+    ["index.html", html],
+    ["app.js", app],
+    ["data/portfolio.json", JSON.stringify(data)],
+    ["docs/RESUME_BULLETS.md", resumeBulletsMd],
+    ["scripts/render-visuals.mjs", renderVisualsJs]
+  ];
+  for (const [label, content] of publicSurfaces) {
+    for (const term of bannedPublicPersonaTerms) {
+      assert.ok(!content.includes(term), `${label} must not contain programmer-impersonation or typo term: ${term}`);
+    }
+  }
   for (const [label, content] of [
     ["docs/resume-source.html", resumeHtml],
     ["docs/resume-ops.html", resumeOpsHtml],
     ["docs/resume-jp-it.html", resumeJpItHtml]
   ]) {
     assert.ok(content.includes("<!-- CONTACT_PRIMARY -->"), `${label} must retain CONTACT_PRIMARY hook`);
-    for (const term of bannedProgrammerOrTrapTerms) {
-      assert.ok(!content.includes(term), `${label} must not contain interview-trap or removed term: ${term}`);
+    assert.ok(content.includes(".foot-note span { white-space: nowrap; }"), `${label} must keep single-line footer guard`);
+    assert.ok(content.includes("https://hongrenw111-debug.github.io/adbench-zh"), `${label} must include clickable adbench-zh dashboard link`);
+    for (const term of [...bannedPublicPersonaTerms, ...bannedResumeOnlyTerms]) {
+      assert.ok(!content.includes(term), `${label} must not contain interview-trap, typo, or removed term: ${term}`);
     }
     for (const match of content.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
       const plain = match[1].replace(/<[^>]+>/g, "").trim();

@@ -126,13 +126,13 @@ function buildOgHtml() {
   <div class="frame">
     <div class="top">
       <div>
-        <div class="kicker"><span class="dot"></span>AI 运营 · AI 应用 · 证据型作品集</div>
+        <div class="kicker"><span class="dot"></span>AI 运营 · AIGC 评测 · 证据型作品集</div>
         <h1>王宏仁</h1>
         <div class="sub">AI 运营与 AIGC 评测 · 5 项经黑盒反例复验的实证作品</div>
       </div>
       <div class="meta">
         <div class="url">hongrenw111-debug.github.io/career-portfolio</div>
-        <div class="date">4 座公开开源仓库 · 云端双系统 CI 全绿 · 2026-12</div>
+        <div class="date">4 个公开开源项目 · 云端双系统 CI 全绿 · 2026-12</div>
       </div>
     </div>
 
@@ -174,13 +174,13 @@ function buildOgHtml() {
       <div class="card card-dark">
         <div>
           <div class="card-kicker">4 OPEN-SOURCE REPOS · VERIFIED CI</div>
-          <h2>评测、风控与 Agent 工程能力</h2>
+          <h2>评测、风控与黑盒验收实证</h2>
         </div>
         <div class="stats">
-          <div class="stat"><b>118/118</b><span>adbench-zh Vitest</span></div>
+          <div class="stat"><b>118/118</b><span>adbench-zh 营销评测</span></div>
           <div class="stat"><b>127/127</b><span>ego-win · 16 真浏览器</span></div>
-          <div class="stat"><b>124/124</b><span>ASCG AST 安全审计</span></div>
-          <div class="stat"><b>62 + 101</b><span>GeoShield OSS + Pro</span></div>
+          <div class="stat"><b>124/124</b><span>ASCG 插件风险安检</span></div>
+          <div class="stat"><b>62 + 101</b><span>GeoShield 开源 + Pro</span></div>
         </div>
         <div class="card-foot">
           <span>GeoShield Pro v2.1.0 已上线</span>

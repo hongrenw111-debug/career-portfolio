@@ -65,7 +65,8 @@
   .kv:last-child { margin-bottom: 0; }
   .kv b { font-weight: 600; color: #3d434d; white-space: nowrap; }
 
-  .foot-note { margin-top: 9px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.85pt; color: #6a727d; display: flex; justify-content: space-between; gap: 12px; }
+  .foot-note { margin-top: 9px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.85pt; color: #6a727d; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .foot-note span { white-space: nowrap; }
   .link, a.link { color: #1d4ed8; font-weight: 600; }
 </style>
 </head>
@@ -111,20 +112,20 @@
       </div>
       <div class="item-note">围绕业务合规、产品事实一致性与渠道格式要求，搭建大模型输出评测集与可视化质检报告。</div>
       <ul>
-        <li>编写 <strong>30 条结构化业务测试集</strong>（含日系跨境、美妆、3C 等场景与 40% 陷阱样例），完成 6 款模型 <strong>359 次输出采集</strong>与质检分析，归档 <strong>13 例</strong>典型失效样本及原因分类。</li>
+        <li>编写 <strong>30 条结构化业务测试用例</strong>（含日系跨境、美妆、3C 等场景与 40% 陷阱样例），完成 6 款模型 <strong>359 次输出采集</strong>与质检分析，归档 <strong>13 例</strong>典型失效样本及原因分类。</li>
         <li>执行 40 对双模型交叉盲评，核验自动打分一致性并暴露位置偏差（翻转率 <strong>32.5% vs 7.7%</strong>，共识样本一致率 <strong>100%</strong>）；通过多轮反例回测将历史事实误判由 <strong>14 例压降至 1 例（-92.9%）</strong>，输出清晰的数据口径与成本归因文档。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div class="item-title"><a class="link" href="https://github.com/hongrenw111-debug/geo-shield">GeoShield</a> &amp; <a class="link" href="https://github.com/hongrenw111-debug/agent-supply-chain-guard">ASCG</a> · 风险规则设计与黑盒误报校准<small>公开开源 · 287 条回归用例</small></div>
+        <div class="item-title"><a class="link" href="https://github.com/hongrenw111-debug/geo-shield">GeoShield</a> &amp; <a class="link" href="https://github.com/hongrenw111-debug/agent-supply-chain-guard">ASCG</a> · 风险规则设计与黑盒误报校准<small>公开开源 · 含 Pro 共 287 条回归用例</small></div>
         <div class="item-when">2026.11–12</div>
       </div>
       <div class="item-note">两套面向 AI 内容与插件生态的风控安检工具，本人负责需求拆解、风险分级口径制定、黑盒对抗测试与交付文档。</div>
       <ul>
         <li>针对 <code>GeoShield</code>（反软文与隐藏指令清洗）设计正常对比页、深色网页、假缺点刷分与登录空壳页等对抗样本，排查并消除多类误报，跟踪 AI 辅助修复并推动 Pro <code class="nowrap">v2.1.0</code> 审核上架。</li>
-        <li>针对 <code>ASCG</code>（AI 插件与扩展包风险检查）梳理低中高低危分级标准，复现并推动消除常规参数与正常命令误报，形成清晰的复现步骤、已知边界台账与云端自动化验收记录。</li>
+        <li>针对 <code>ASCG</code>（AI 插件与扩展包风险检查）梳理低中高危分级标准，复现并推动消除常规参数与正常命令误报，形成清晰的复现步骤、已知边界台账与云端自动化验收记录。</li>
       </ul>
     </div>
 
@@ -156,8 +157,8 @@
   </section>
 
   <div class="foot-note">
-    <span>在线作品集与验收档案：<a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></span>
-    <span>全部公开项目验收记录与边界清单见仓库 <code>docs/EVIDENCE_REGISTER.md</code></span>
+    <span>在线作品集：<a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></span>
+    <span>验收记录与边界清单见仓库 <code>docs/EVIDENCE_REGISTER.md</code></span>
   </div>
 
 </body>

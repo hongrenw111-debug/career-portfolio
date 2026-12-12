@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="王宏仁作品集：中文营销 AIGC 评测基准、Windows 浏览器自动化宿主、Agent 供应链静态安全、反 GEO 防御与小红书合规试点，5 项经两轮红队复验的实证作品全部附可复核测试与诚实边界。"
+      content="王宏仁作品集：中文营销 AIGC 评测基准、反 GEO 软广风控、内容合规工作流与 AI 辅助交付验收档案，5 项经黑盒反例复验的实证作品全部附可复核测试与边界说明。"
     />
     <meta name="theme-color" content="#f4f6fa" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="王宏仁，AI 运营与 AI 应用实证作品集" />
+    <meta property="og:title" content="王宏仁 · AI 运营与 AIGC 评测实证作品集" />
     <meta
       property="og:description"
-      content="AI 运营与 AI 应用方向：5 项经两轮黑盒反例与自动化测试复核的真实工程作品（含 4 座公开开源仓库），附完整边界披露。"
+      content="AI 运营、AIGC 评测与对日非开发 IT 协作方向：5 项通过需求拆解、AI 辅助研发与黑盒反例验收交付的实证作品（含 4 个公开开源项目），全部附边界说明。"
     />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:url" content="https://hongrenw111-debug.github.io/career-portfolio/" />
@@ -20,11 +20,11 @@
     <meta property="og:image" content="https://hongrenw111-debug.github.io/career-portfolio/assets/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="王宏仁作品集首屏：5 项经黑盒反例复验的 AI 运营与工程实证" />
+    <meta property="og:image:alt" content="王宏仁作品集首屏：5 项经黑盒反例复验的 AI 运营与验收实证" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://hongrenw111-debug.github.io/career-portfolio/assets/og-cover.png" />
     <link rel="canonical" href="https://hongrenw111-debug.github.io/career-portfolio/" />
-    <title>王宏仁，AI 运营与 AI 应用实证作品集</title>
+    <title>王宏仁 · AI 运营与 AIGC 评测实证作品集</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" defer></script>
@@ -38,7 +38,7 @@
           <span class="brand-dot" aria-hidden="true"></span>
           <span class="brand-copy">
             <strong>王宏仁</strong>
-            <small>AI 运营 / AI 应用 · 证据型作品集</small>
+            <small>AI 运营 / AIGC 评测与合规 · 证据型作品集</small>
           </span>
         </a>
 
@@ -208,65 +208,65 @@
             <article class="bento-tile tile-dark tile-geo">
               <div>
                 <div class="tile-meta">
-                  <span>反 GEO 与抗注入风控</span>
-                  <span class="meta-code">Pro v2.1.0 · Agensi $4.99</span>
+                  <span>反 GEO 与信息风控</span>
+                  <span class="meta-code">Pro v2.1.0 · Agensi 上架</span>
                 </div>
                 <div class="tile-heading-row">
                   <h3>GeoShield · 联网选品防洗脑套件</h3>
                   <button class="tile-inspect tile-inspect-dark" type="button" data-project-open="geo-shield">详情</button>
                 </div>
-                <p class="tile-desc">无环 Deep Module 架构加 AST 模块边界门禁；封堵 7 类 CSS 隐藏绕过与 JSON&#8209;LD 注入，拦截品牌排序投毒，保留正常技术对比与深色主题。</p>
+                <p class="tile-desc">负责三道风控规则拆解与黑盒对抗验收，通过 AI 辅助研发交付；拦住隐藏指令、伪客观软广与排序投毒，保留正常技术对比与深色主题。</p>
               </div>
               <div class="dark-chips">
-                <div class="d-chip"><b>62 + 101</b><span>OSS 与 Pro 单测全绿</span></div>
-                <div class="d-chip"><b>19 / 19</b><span>共享核 SHA-256 一致</span></div>
-                <div class="d-chip"><b>4 + 7 工具</b><span>CLI + FastAPI + MCP</span></div>
+                <div class="d-chip"><b>62 + 101</b><span>开源版与 Pro 版回归全绿</span></div>
+                <div class="d-chip"><b>3 道规则</b><span>隐藏清洗 / 暗广 / 链接安检</span></div>
+                <div class="d-chip"><b>双端交付</b><span>开源仓 + Agensi Pro 上架</span></div>
               </div>
             </article>
 
             <article class="bento-tile tile-white tile-ego">
               <div>
                 <div class="tile-meta">
-                  <span>Windows 浏览器宿主</span>
+                  <span>Windows 浏览器适配验收</span>
                   <span class="meta-code">CI #47760542611</span>
                 </div>
                 <div class="tile-heading-row">
-                  <h3>ego-win · 83 万字节上游 SDK 零改动</h3>
+                  <h3>ego-win · 上游零改动适配与场景验收</h3>
                   <button class="tile-inspect" type="button" data-project-open="ego-win">详情</button>
                 </div>
-                <p class="tile-desc">不重写 API，仅用 CDP 补齐 16 项原生绑定；通过 16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动并发锁验证。</p>
+                <p class="tile-desc">借助 AI 辅助研发并负责边界清单梳理，完成 16 项真浏览器端到端场景与多进程并发验收，上游 83 万字节程序包一行未改。</p>
               </div>
               <div class="seam-diagram">
-                <div class="seam-node"><strong>上游 SDK</strong><span>830,292B 锁定</span></div>
+                <div class="seam-node"><strong>上游程序包</strong><span>830,292B 锁定</span></div>
                 <span class="seam-sep" aria-hidden="true">+</span>
-                <div class="seam-node is-core"><strong>16 项 CDP 绑定</strong><span>端口并发锁</span></div>
+                <div class="seam-node is-core"><strong>Windows 适配</strong><span>16 项场景验收</span></div>
                 <span class="seam-sep" aria-hidden="true">=</span>
-                <div class="seam-node"><strong>127 单测</strong><span>上游 68/69 通过</span></div>
+                <div class="seam-node"><strong>127 用例</strong><span>上游套件 68/69</span></div>
               </div>
             </article>
 
             <article class="bento-tile tile-white tile-ascg">
               <div class="tile-meta">
-                <span>Agent 供应链安全</span>
-                <span class="meta-code">124 pytest · mypy 0 错</span>
+                <span>AI 插件风险安检</span>
+                <span class="meta-code">124 回归用例 · CI 全绿</span>
               </div>
               <div class="tile-heading-row">
-                <h3 class="mini-title">ASCG · Skill / MCP / .vsix 静态审计</h3>
+                <h3 class="mini-title">ASCG · Skill / MCP / 扩展包权限安检</h3>
                 <button class="tile-inspect" type="button" data-project-open="agent-supply-chain-guard">详情</button>
               </div>
-              <p class="mini-sub">Python AST 跨函数污点、ZIP 头差分与深嵌套 JSON 拒判。</p>
+              <p class="mini-sub">梳理低中高危权限分级标准与误报校准，拦截凭据外传与扩展包伪装风险。</p>
             </article>
 
             <article class="bento-tile tile-white tile-xhs">
               <div class="tile-meta">
-                <span>内容运营试点（本地未开源）</span>
-                <span class="meta-code">235/235 Vitest</span>
+                <span>内容运营工作流（本地运行）</span>
+                <span class="meta-code">235/235 回归用例</span>
               </div>
               <div class="tile-heading-row">
-                <h3 class="mini-title">XHS 内容引擎 · 合规 CLI 与 3:4 卡片渲染</h3>
+                <h3 class="mini-title">XHS 内容引擎 · 合规校验与 3:4 卡片出图</h3>
                 <button class="tile-inspect" type="button" data-project-open="xhs-content-engine">详情</button>
               </div>
-              <p class="mini-sub">基于 6 篇试点与 2 次平台驳回沉淀合规工具链，2160×2880 出图，0 违规零改动。</p>
+              <p class="mini-sub">围绕真实发布驳回案例沉淀发布前合规检查清单与 2160×2880 高清出图流程，坚持人工确认发布。</p>
             </article>
 
             <article class="bento-tile tile-contact tile-id">
@@ -287,36 +287,36 @@
         <div class="section-shell">
           <div class="proof-strip" aria-label="运行验证快照">
             <div class="proof-strip-title">
-              <span class="live-pill">2026-12-07 CI 全绿</span>
-              <p data-snapshot-date>截至 2026-12-07，4 座核心开源仓库云端双系统 CI 与在线看板实证快照</p>
+              <span class="live-pill">云端 CI 全绿</span>
+              <p data-snapshot-date>截至 2026-12-08，4 个公开开源项目云端双系统 CI 与在线看板实证快照</p>
             </div>
             <dl data-snapshot-metrics>
               <div>
                 <dd>118</dd>
-                <dt>adbench-zh 单测</dt>
-                <span class="proof-note">L1 事实误杀 -92.9% · 在线评测看板</span>
+                <dt>adbench-zh 回归用例</dt>
+                <span class="proof-note">事实误杀 -92.9% · 在线评测看板</span>
               </div>
               <div>
                 <dd>127</dd>
-                <dt>ego-win 单测</dt>
-                <span class="proof-note">16/16 真无头 Chromium · 上游 SDK 零改动</span>
+                <dt>ego-win 回归用例</dt>
+                <span class="proof-note">16/16 真浏览器场景 · 上游包零改动</span>
               </div>
               <div>
                 <dd>124</dd>
-                <dt>ASCG 单测</dt>
-                <span class="proof-note">Python AST 污点 · mypy 0 错</span>
+                <dt>ASCG 回归用例</dt>
+                <span class="proof-note">高危权限分级与误报校准 · CI 全绿</span>
               </div>
               <div>
                 <dd>62 + 101</dd>
-                <dt>GeoShield OSS + Pro 单测</dt>
-                <span class="proof-note">19/19 共享核一致 · Pro v2.1.0 已上线</span>
+                <dt>GeoShield 开源 + Pro 用例</dt>
+                <span class="proof-note">三道风控规则验收 · Pro v2.1.0 已上线</span>
               </div>
             </dl>
           </div>
 
           <header class="section-heading">
             <h2 id="work-title"><span class="clause-keep">真实问题，清晰取舍，</span><span class="clause-keep">可以复核的结果</span></h2>
-            <p>展开主推项目的业务约束、架构链路与实测口径，并可逐项打开其余 4 项作品的完整技术档案。</p>
+            <p>所有项目均采用「本人负责业务规则拆解与黑盒验收 + AI 辅助研发交付」方式推进，点击任意案例可查阅完整验证记录与已知边界。</p>
           </header>
 
           <div id="featured-project" class="featured-project" data-featured-project>
@@ -340,7 +340,7 @@
                 </div>
                 <div class="project-actions">
                   <button class="button button-primary" type="button" data-project-open="adbench-zh">查看完整案例</button>
-                  <span>TypeScript / Node.js / Vitest</span>
+                  <span>商业 Brief 评测 / 成本核算 / 在线看板</span>
                 </div>
               </article>
               <aside class="featured-system" aria-label="系统路径与已验证事实">
@@ -367,60 +367,60 @@
 
       <section class="work-section section-shell" aria-labelledby="register-heading">
         <div class="register-head">
-          <h3 id="register-heading">全部工程与运营项目档案</h3>
-          <p>精选 5 个核心实证项目，除上方主推代表案例外，其余 4 项按 2×2 档案格列于下方，点击任意卡片查看源码、测试与边界说明。</p>
+          <h3 id="register-heading">全部 AI 运营与黑盒验收项目档案</h3>
+          <p>精选 5 个核心实证项目，除上方主推案例外，其余 4 项列于下方，点击任意卡片查看负责内容、回归结果与已知边界。</p>
         </div>
         <div class="project-register" data-project-register aria-live="polite">
           <article class="project-row" data-project-row="ego-win">
             <div class="project-row-top">
-              <span class="project-row-domain">浏览器自动化</span>
-              <p class="project-row-status">公开开源 · 127/127 单测 + 16/16 真浏览器</p>
+              <span class="project-row-domain">浏览器适配验收</span>
+              <p class="project-row-status">公开开源 · 127 条回归 + 16 项真浏览器验收</p>
             </div>
             <div class="project-row-title">
               <h3>ego-win</h3>
             </div>
-            <p class="project-row-summary">上游是 macOS 应用，缺的只是一层原生绑定。83 万字节 SDK 一行不改，只用 CDP 补齐 Windows 绑定层。</p>
+            <p class="project-row-summary">在保留上游 83 万字节程序包零改动的前提下，借助 AI 辅助完成 Windows 适配并完成 16 项真浏览器与并发场景验收。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Node.js 22+ (ESM) / Chrome DevTools Protocol / Windows DPAPI</span></div>
+              <div class="project-row-tags"><span>AI 辅助研发 / 端到端场景验收 / 并发复测</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="agent-supply-chain-guard">
             <div class="project-row-top">
-              <span class="project-row-domain">Agent 安全治理</span>
-              <p class="project-row-status">公开开源 · 124/124 单测 + mypy --strict 0 错</p>
+              <span class="project-row-domain">AI 插件风控验收</span>
+              <p class="project-row-status">公开开源 · 124 条回归用例 · 云端 CI 全绿</p>
             </div>
             <div class="project-row-title">
               <h3>ASCG</h3>
             </div>
-            <p class="project-row-summary">在执行陌生 Skill、MCP Server 或 .vsix 之前，用 Python AST 过程间污点与 ZIP 二进制头差分先做静态安检。</p>
+            <p class="project-row-summary">在运行陌生 AI 插件、MCP 配置或扩展包前先做权限安检，梳理低中高危分级标准并校准常规参数误报。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Python 3.11+ / Python AST / mypy --strict / ruff</span></div>
+              <div class="project-row-tags"><span>权限分级标准 / 黑盒误报校准 / 云端 CI 回归</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="geo-shield">
             <div class="project-row-top">
               <span class="project-row-domain">AI 信息风控</span>
-              <p class="project-row-status">公开开源 · OSS 62 + Pro 101 单测全绿</p>
+              <p class="project-row-status">公开开源 · 开源 62 + Pro 101 回归全绿</p>
             </div>
             <div class="project-row-title">
               <h3>GeoShield</h3>
             </div>
-            <p class="project-row-summary">先剥离隐身 DOM/JSON-LD 注入与 AI 排序投毒链接，再以泛化软广信号过滤伪客观评测。</p>
+            <p class="project-row-summary">梳理网页隐藏指令清洗、伪客观软广识别与诱导链接安检三道规则，持续排查误报并推动 Pro v2.1.0 审核上线。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Python 3.12+ / uv / FastAPI</span></div>
+              <div class="project-row-tags"><span>反软广规则 / 黑盒对抗测试 / Agensi 上架</span></div>
             </div>
           </article>
           <article class="project-row" data-project-row="xhs-content-engine">
             <div class="project-row-top">
               <span class="project-row-domain">内容运营</span>
-              <p class="project-row-status">本地未开源 · 235/235 单测（6 篇运营试点）</p>
+              <p class="project-row-status">本地运行 · 235 条合规回归用例</p>
             </div>
             <div class="project-row-title">
               <h3>XHS 内容引擎</h3>
             </div>
-            <p class="project-row-summary">以 6 篇真实发布试点与 2 次平台拒稿为样本，沉淀 3:4 卡片渲染、发布前合规 CLI 与无损句级修复器。</p>
+            <p class="project-row-summary">围绕真实账号平台驳回案例，沉淀发布前合规检查清单、3:4 高清卡片渲染模板与人工确认发布红线。</p>
             <div class="project-row-footer">
-              <div class="project-row-tags"><span>Node.js / TypeScript / Playwright / HTML→PNG</span></div>
+              <div class="project-row-tags"><span>内容合规审核 / 3:4 卡片出图 / 边界回归</span></div>
             </div>
           </article>
         </div>
@@ -456,13 +456,13 @@
             <header class="atlas-header">
               <div>
                 <h3 id="atlas-title">交互演示：一次红队反例如何定位根因并收紧边界</h3>
-                <p>切换 4 座公开开源仓库的真实黑盒反例，查看根因定位、收紧机制、回归证据与公开边界。</p>
+                <p>切换 4 个公开开源项目的真实黑盒反例，查看根因定位、收紧机制、回归证据与公开边界。</p>
               </div>
               <div class="fault-tabs" role="tablist" aria-label="选择开源项目反例">
                 <button type="button" role="tab" aria-selected="true" data-fault="adbench">adbench-zh 评测尺子</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="ego">ego-win 浏览器宿主</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="ascg">ASCG 静态审计</button>
-                <button type="button" role="tab" aria-selected="false" data-fault="geoshield">GeoShield 防洗脑清洗</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="ego">ego-win 浏览器验收</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="ascg">ASCG 权限安检</button>
+                <button type="button" role="tab" aria-selected="false" data-fault="geoshield">GeoShield 反软广风控</button>
               </div>
             </header>
 
@@ -507,11 +507,11 @@
       <section class="capability-section section-shell" aria-labelledby="capability-title">
         <header class="section-heading">
           <h2 id="capability-title"><span class="clause-keep">能力不写在标签里，</span><span class="clause-keep">而是落在项目里</span></h2>
-          <p>能力矩阵只标记当前 5 个项目中经源码与自动化回归支撑的能力项。</p>
+          <p>能力矩阵只标记当前 5 个项目中经真实用例与自动化回归支撑的业务及验收能力项。</p>
         </header>
         <div class="capability-matrix" data-capability-matrix></div>
         <div class="matrix-legend" aria-label="矩阵图例">
-          <span><i class="matrix-dot is-present" aria-hidden="true"></i> 经源码与回归验证支撑</span>
+          <span><i class="matrix-dot is-present" aria-hidden="true"></i> 经用例与回归验证支撑</span>
           <span><i class="matrix-dot" aria-hidden="true"></i> 非该项目主要职责</span>
         </div>
         <p class="matrix-hint">左右滑动表格查看完整 5 个核心项目对照映射。</p>
@@ -521,34 +521,34 @@
         <div class="section-shell">
           <header class="section-heading">
             <h2 id="evidence-title">哪些已经做到，哪些仍在继续</h2>
-            <p>帮助面试官在五分钟内区分当前可复核的本地/开源实证、尚待推进的下一阶段工作与公开边界。</p>
+            <p>帮助面试官在五分钟内区分当前可复核的开源实证、尚待推进的后续计划与已知边界。</p>
           </header>
           <div class="evidence-ledger" data-evidence-ledger>
             <article class="ledger-column">
               <h3>已经验证</h3>
-              <p>可以在面试中核查源码、复跑测试与对照云端 CI 的 4 座核心开源仓库。</p>
+              <p>可在面试中直接查阅仓库、复跑用例与对照云端 CI 的 4 个公开开源项目。</p>
               <ul>
-                <li>adbench-zh（main dd7d93f · CI #47760543017 / Pages #47760542912）：118/118 Vitest、tsc 0 错、快照字节一致（302/359 = 84.1%，13 例 Bad Case）。</li>
-                <li>ego-win（main c9eebc2 · CI #47760542611）：127/127 单测、16/16 真无头 Chromium、Chrome 158+ 下载与 3/3 双冷启动通过、SDK 零改动。</li>
-                <li>ASCG（main 85aa837 · CI #47760542975 &amp; agent-asset-security #47760542938）：124/124 pytest、ruff + mypy --strict 0 错、自扫 CRITICAL 退出 0。</li>
-                <li>GeoShield（OSS a011d2c · CI #47760543350 / Pro 6162ce0）：62/62 与 101/101 全绿、36/56 AST 边界、19/19 共享核一致、Pro v2.1.0 已在 Agensi 上线。</li>
+                <li>adbench-zh（main dd7d93f · CI #47760543017 / Pages #47760542912）：118 条回归用例全绿、快照一致（302/359 = 84.1%，13 例翻车案例）。</li>
+                <li>ego-win（main c9eebc2 · CI #47760542611）：127 条回归用例、16/16 真浏览器场景与 3/3 双进程并发验收通过，上游包零改动。</li>
+                <li>ASCG（main 85aa837 · CI #47760542975 &amp; agent-asset-security #47760542938）：124 条回归用例全绿、自扫高危阻断退出 0。</li>
+                <li>GeoShield（OSS a011d2c · CI #47760543350 / Pro 6162ce0）：开源 62 条与 Pro 101 条回归全绿，Pro v2.1.0 已在 Agensi 审核上线。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>正在持续完善</h3>
-              <p>4 座核心开源仓库 2026-12-07 均通过云端双系统 CI，以下数据深度与评测语料按计划推进。</p>
+              <p>4 个公开开源项目均已通过云端双系统 CI，以下数据样本与外部反馈按计划推进。</p>
               <ul>
-                <li>adbench-zh：在干净直连 API 上重跑 v2-fair 公平提示词，并补完剩余 31 题双盲标注测出 Self-κ。</li>
-                <li>GeoShield：Pro v2.1.0 已在 Agensi 审核上线，继续扩充外部独立双盲软广测试语料。</li>
-                <li>ego-win / ASCG：持续补强多层嵌套 OOPIF 扁平化、JS/TS AST 与跨文件 import 摘要。</li>
+                <li>adbench-zh：在干净直连接口上重跑公平对照提示词（v2-fair），并补完剩余 31 题双盲标注。</li>
+                <li>GeoShield：围绕已上架的 Pro v2.1.0 收集真实外部用户反馈，并扩充外部软广对比语料。</li>
+                <li>ego-win / ASCG：结合日常真实使用场景持续补充边界用例与误报校准记录。</li>
               </ul>
             </article>
             <article class="ledger-column">
               <h3>公开边界</h3>
-              <p>页面、在线看板与简历 PDF 保持统一口径，每项结论均注明可复核入口与限制条件。</p>
+              <p>页面、在线看板与 1 页简历 PDF 保持统一口径，如实写明非科班定位与限制条件。</p>
               <ul>
-                <li>1 个本地未开源试点项目（XHS 内容引擎，235/235 单测）如实标注 6 篇小样本与模拟 DOM 边界，不做增长宣称。</li>
-                <li>所有公开文件经自动化隐私门禁扫描，不暴露个人账号、密钥或本地环境信息。</li>
+                <li>明确分工边界：本人并非计算机科班，核心负责业务规则拆解、测试用例设计与黑盒验收，代码实现借助 AI 辅助研发并经回归测试锁定。</li>
+                <li>1 个本地工作流（XHS 内容引擎，235 条用例）属早期小样本试点，不做账号增长宣称；所有公开文件经自动隐私门禁扫描 0 泄漏。</li>
               </ul>
             </article>
           </div>
@@ -558,13 +558,13 @@
       <section class="closing-section section-shell" aria-labelledby="closing-title">
         <div class="closing-grid">
           <div>
-            <h2 id="closing-title">代码、测试与已知边界均可直接复核</h2>
-            <p class="closing-lede">精选 5 个核心项目（4 座核心开源仓库与 1 个本地合规试点工具链）均完成黑盒反例回归验证。面试时可直接查阅源码、测试日志、adbench-zh 在线看板与各项边界说明。</p>
+            <h2 id="closing-title">规则、测试与已知边界均可直接复核</h2>
+            <p class="closing-lede">精选 5 个核心项目（4 个公开开源项目与 1 套本地合规工作流）均完成黑盒反例回归验证。面试时可直接查阅在线看板、回归记录与各项边界说明。</p>
           </div>
           <div class="closing-panel">
             <div class="closing-actions">
               <button class="button button-primary" type="button" data-resume-trigger>查看面试摘要</button>
-              <a class="button button-dark" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载简历 PDF</a>
+              <a class="button button-dark" href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载 1 页简历 PDF</a>
               <a class="button button-outline" href="./adbench-zh/">打开 adbench-zh 看板</a>
             </div>
             <div class="closing-contact" data-contact-links aria-label="联系方式"></div>
@@ -576,11 +576,11 @@
     <footer class="site-footer section-shell">
       <div class="footer-brand">
         <strong>王宏仁</strong>
-        <span>AI 运营 / AI 应用 · 证据型作品集</span>
+        <span>AI 运营 / AIGC 评测与合规 · 证据型作品集</span>
       </div>
       <div class="footer-links">
         <a href="./adbench-zh/">评测看板</a>
-        <a href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">简历 PDF</a>
+        <a href="./assets/wang-hongren-resume.pdf" download="王宏仁-AI运营-简历-2026.12.pdf">下载 1 页简历 PDF</a>
         <a href="#top">回到顶部</a>
       </div>
     </footer>

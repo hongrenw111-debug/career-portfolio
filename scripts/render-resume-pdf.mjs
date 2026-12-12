@@ -12,17 +12,26 @@ const VARIANTS = {
   public: {
     source: "docs/resume-source.html",
     publicOut: "assets/wang-hongren-resume.pdf",
-    privateOut: "dist/wang-hongren-resume-private.pdf"
+    privateOut: "dist/wang-hongren-resume-private.pdf",
+    defaultCity: "现居沈阳",
+    minNamePt: 18.8,
+    minBodyPt: 8.4
   },
   ops: {
     source: "docs/resume-ops.html",
     publicOut: "dist/wang-hongren-resume-ops.pdf",
-    privateOut: "dist/wang-hongren-resume-ops-private.pdf"
+    privateOut: "dist/wang-hongren-resume-ops-private.pdf",
+    defaultCity: "现居沈阳",
+    minNamePt: 19.2,
+    minBodyPt: 8.5
   },
   "jp-it": {
     source: "docs/resume-jp-it.html",
     publicOut: "dist/wang-hongren-resume-jp-it.pdf",
-    privateOut: "dist/wang-hongren-resume-jp-it-private.pdf"
+    privateOut: "dist/wang-hongren-resume-jp-it-private.pdf",
+    defaultCity: "现居沈阳（大连籍贯）",
+    minNamePt: 18.8,
+    minBodyPt: 8.4
   }
 };
 
@@ -35,7 +44,7 @@ function parseArgs(argv) {
     phone: process.env.RESUME_PHONE ?? "",
     wechat: process.env.RESUME_WECHAT ?? "",
     email: process.env.RESUME_EMAIL ?? "hongrenw111@gmail.com",
-    city: process.env.RESUME_CITY ?? "现居沈阳",
+    city: process.env.RESUME_CITY ?? "",
     out: ""
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -77,7 +86,7 @@ function findBrowser() {
 
 function inspectPdfWithPython(pdfPath) {
   const pyCode = [
-    "import hashlib, json, pathlib, re, sys, pdfplumber",
+    "import hashlib, json, pathlib, re, statistics, sys, pdfplumber",
     "p = pathlib.Path(sys.argv[1])",
     "raw = p.read_bytes()",
     "uris = sorted(set(m.decode('utf-8', 'ignore') for m in re.findall(rb'/URI\\s*\\(([^)]+)\\)', raw)))",
@@ -85,10 +94,14 @@ function inspectPdfWithPython(pdfPath) {
     "pages = []",
     "orphans = []",
     "bad_glyphs = []",
+    "footer_issues = []",
     "for idx, pg in enumerate(pdf.pages, 1):",
     "    txt = pg.extract_text() or ''",
     "    max_y = max((c['bottom'] for c in pg.chars), default=0)",
     "    fill = round(max_y / pg.height * 100, 1) if pg.height else 0",
+    "    sizes = [round(c['size'], 2) for c in pg.chars if c.get('text', '').strip()]",
+    "    name_size = round(max(sizes, default=0), 2)",
+    "    body_size = round(statistics.median(sizes), 2) if sizes else 0",
     "    for ch in txt:",
     "        o = ord(ch)",
     "        if (0xFB00 <= o <= 0xFB06) or o == 0xFFFD or (0xE000 <= o <= 0xF8FF):",
@@ -98,8 +111,12 @@ function inspectPdfWithPython(pdfPath) {
     "        compact = re.sub(r'\\s+', '', ln)",
     "        if len(compact) <= 5 and ln.endswith(('。', '）', '.', '；')):",
     "            orphans.append({'page': idx, 'line': ln, 'len': len(compact)})",
-    "    pages.append({'page': idx, 'chars': len(pg.chars), 'fillPct': fill, 'lineCount': len(lines)})",
-    "print(json.dumps({'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()[:16], 'pageCount': len(pdf.pages), 'uriCount': len(uris), 'badGlyphs': bad_glyphs, 'orphans': orphans, 'pages': pages}, ensure_ascii=False))"
+    "    if lines and ('career-' in lines[-2] if len(lines) >= 2 else False):",
+    "        footer_issues.append(f'P{idx} 页脚网址折行：{lines[-2]} / {lines[-1]}')",
+    "    if lines and '在线作品集' in lines[-2] if len(lines) >= 2 else False:",
+    "        footer_issues.append(f'P{idx} 页脚折成多行：{lines[-2]} / {lines[-1]}')",
+    "    pages.append({'page': idx, 'chars': len(pg.chars), 'fillPct': fill, 'lineCount': len(lines), 'namePt': name_size, 'bodyPt': body_size})",
+    "print(json.dumps({'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()[:16], 'pageCount': len(pdf.pages), 'uriCount': len(uris), 'badGlyphs': bad_glyphs, 'orphans': orphans, 'footerIssues': footer_issues, 'pages': pages}, ensure_ascii=False))"
   ].join("\n");
   const out = execFileSync("py", ["-c", pyCode, pdfPath], { encoding: "utf8" });
   return JSON.parse(out.trim());
@@ -123,15 +140,12 @@ async function renderOne(browser, variantKey, opts) {
     const contactParts = [];
     if (opts.phone) contactParts.push(`手机 <b>${escapeHtml(opts.phone)}</b>`);
     if (opts.wechat) contactParts.push(`微信 <b>${escapeHtml(opts.wechat)}</b>`);
-    contactParts.push(`<a href="mailto:${escapeHtml(opts.email)}"><b>${escapeHtml(opts.email)}</b></a>`);
-    const thirdLine = variantKey === "ops"
-      ? `      <div>评测看板 <a class="link" href="https://hongrenw111-debug.github.io/adbench-zh">hongrenw111-debug.github.io/adbench-zh</a></div>`
-      : `      <div>GitHub <a class="link" href="https://github.com/hongrenw111-debug">github.com/hongrenw111-debug</a></div>`;
+    const resolvedCity = opts.city || spec.defaultCity;
     const privateBlock = [
       "<!-- CONTACT_PRIMARY -->",
       `      <div>${contactParts.join(" · ")}</div>`,
-      `      <div>${escapeHtml(opts.city)} · 作品集 <a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></div>`,
-      thirdLine,
+      `      <div><a href="mailto:${escapeHtml(opts.email)}"><b>${escapeHtml(opts.email)}</b></a> · ${escapeHtml(resolvedCity)}</div>`,
+      `      <div>作品集 <a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></div>`,
       "      <!-- /CONTACT_PRIMARY -->"
     ].join("\n");
     const replaced = html.replace(/<!-- CONTACT_PRIMARY -->[\s\S]*?<!-- \/CONTACT_PRIMARY -->/, privateBlock);
@@ -176,6 +190,13 @@ async function renderOne(browser, variantKey, opts) {
     }
     if (report.orphans.length > 0) {
       errors.push(`${variantKey} 发现短尾孤字行：${report.orphans.map((o) => `P${o.page} "${o.line}"`).join("；")}`);
+    }
+    if (report.footerIssues && report.footerIssues.length > 0) {
+      errors.push(`${variantKey} 页脚折行异常：${report.footerIssues.join("；")}`);
+    }
+    const p1 = report.pages[0];
+    if (p1 && (p1.namePt < spec.minNamePt || p1.bodyPt < spec.minBodyPt)) {
+      errors.push(`${variantKey} 疑似触发整页缩放：姓名 ${p1.namePt}pt（阈值 >=${spec.minNamePt}pt），正文 ${p1.bodyPt}pt（阈值 >=${spec.minBodyPt}pt）`);
     }
     return { variant: variantKey, mode: opts.privateMode ? "private" : "public", outPath, ...report, errors };
   } finally {

@@ -1,8 +1,8 @@
 # 王宏仁 · 证据型作品集
 
-面向 **AI 运营、AI 应用**岗位的证据型中文作品集，精选 **5 项可复核核心作品**（含 4 座核心开源仓库与 1 个本地合规试点工具链）。
+面向 **AI 运营、AIGC 评测与对日非开发 IT 协作**岗位的证据型中文作品集，精选 **5 项可复核核心作品**（含 4 个公开开源项目与 1 套本地合规工作流）。
 
-它不是项目截图组成的模板页，而是一组工程档案：每个案例都明确记录约束、关键决策、运行机制、黑盒验证证据与已知边界。
+它不是项目截图组成的模板页，而是一组可复核的验收档案：明确区分本人负责的业务规则拆解、对抗用例设计与黑盒验收，以及借助 AI 辅助研发交付的自动化工具与边界说明。
 
 ![桌面端首页预览](artifacts/preview-desktop.png)
 
@@ -10,9 +10,9 @@
 
 - 冷瓷白（`#eff3f8`）+ 钴蓝（`#2563eb`）+ 深板岩反差块（`#161f30`）的瑞士标本网格单页作品集：12 列不对称首屏 Bento 网格、线性坐标 SVG 帕累托位移图、移动端专属 ROI 对比条与可交互的对抗边界图谱
 - 集成 `adbench-zh` 纯静态评测看板（`./adbench-zh/`，数据快照与计算脚本与上游 `site/` 逐字节一致），内置交互排行榜、帕累托象限、护栏 ROI 对比、尺子校准数据、看板顶部数据口径披露栏与 13 例真实 Bad Case 浏览器
-- 面向 4 座公开开源仓库（`adbench-zh` / `ego-win` / `ASCG` / `GeoShield`）的 Adversarial Boundary Atlas，点击标签可联动打开对应项目完整档案
-- 五个精简核心案例的可访问详情对话框（AI 运营与评测风控向：`adbench-zh` / `GeoShield` / 小红书内容引擎；Agent 与底层工程向：`ego-win` / `ASCG`）
-- 截至 `2026-12-07` 的 4 座公开开源仓库最新验证快照（`118` / `127` / `124` / `62 + 101`）
+- 面向 4 个公开开源项目（`adbench-zh` / `ego-win` / `ASCG` / `GeoShield`）的对抗边界图谱，点击标签可联动打开对应项目完整档案
+- 五个精简核心案例的可访问详情对话框（AI 运营与评测风控向：`adbench-zh` / `GeoShield` / 小红书内容引擎；黑盒验收与风控向：`ego-win` / `ASCG`）
+- 截至 `2026-12-08` 的 4 个公开开源项目最新验证快照（`118` / `127` / `124` / `62 + 101`）
 - Capability × Evidence 能力矩阵与三栏证据账本（`已经验证` / `正在持续完善` / `公开边界`）
 - 首屏、结尾与页脚均可下载 1 页 A4 PDF 简历（另备 A 版 AI 运营专投稿 `docs/resume-ops.html` 与 B 版对日非开发 IT 专投稿 `docs/resume-jp-it.html`）
 - 零第三方运行依赖的静态服务器（兼容 `/adbench-zh/` 目录访问与路径穿越防御）
@@ -45,7 +45,7 @@ npm run build
 
 ## 简历 PDF
 
-`assets/wang-hongren-resume.pdf` 由 [`docs/resume-source.html`](docs/resume-source.html) 通过独立临时 `--user-data-dir` 的 Chrome Headless 渲染并核验 SHA-256、页数（严格 1 页）、0 异常字形与 0 短尾孤字；可通过 `npm run pdf:resume -- --all` 同步生成线上公开版、A 版 AI 运营专投稿（`dist/wang-hongren-resume-ops.pdf`）与 B 版对日非开发 IT 专投稿（`dist/wang-hongren-resume-jp-it.pdf`）。
+`assets/wang-hongren-resume.pdf` 由 [`docs/resume-source.html`](docs/resume-source.html) 通过独立临时 `--user-data-dir` 的 Chrome Headless 渲染并核验 SHA-256、页数（严格 1 页）、字号防缩放、页脚单行、0 异常字形与 0 短尾孤字；可通过 `npm run pdf:resume -- --all` 同步生成线上公开版、A 版 AI 运营专投稿（`dist/wang-hongren-resume-ops.pdf`）与 B 版对日非开发 IT 专投稿（`dist/wang-hongren-resume-jp-it.pdf`）。
 
 ## 内容事实源（2026-12-07 实测）
 

@@ -65,7 +65,8 @@
   .kv:last-child { margin-bottom: 0; }
   .kv b { font-weight: 600; color: #3d434d; white-space: nowrap; }
 
-  .foot-note { margin-top: 9px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.85pt; color: #6a727d; display: flex; justify-content: space-between; gap: 12px; }
+  .foot-note { margin-top: 9px; padding-top: 6px; border-top: 1px solid #e3e6eb; font-size: 7.85pt; color: #6a727d; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .foot-note span { white-space: nowrap; }
   .link, a.link { color: #1d4ed8; font-weight: 600; }
 </style>
 </head>
@@ -95,9 +96,9 @@
   <section>
     <h2>核心优势</h2>
     <ul>
-      <li><strong>商业 AIGC 评测与成本核算</strong>：主导设计 <a class="link" href="https://github.com/hongrenw111-debug/adbench-zh"><code>adbench-zh</code></a> 中文营销评测基准（<strong>359 次真实采样</strong>、事实误杀降幅 <strong>92.9%</strong>），围绕《广告法》与产品事实校准评测尺子，算清不同模型在营销场景下的千篇有效成本。</li>
-      <li><strong>内容风控与规则落地</strong>：主导设计 <a class="link" href="https://github.com/hongrenw111-debug/geo-shield"><code>GeoShield</code></a> 反软文洗脑与风控工具（Pro <code class="nowrap">v2.1.0</code> 已通过 Agensi 审核上线）及小红书发布前合规校验与 3:4 卡片生产工作流，把驳回案例转化为可复测规则。</li>
-      <li><strong>需求拆解与黑盒验收</strong>：非科班出身，擅长将业务约束拆成清晰测试用例，通过 AI 辅助研发交付 4 座可在线复核的开源工具并完成多轮黑盒反例验收；兼具<strong>时报金犊奖</strong>策划底子与日语读写能力。</li>
+      <li><strong>商业 AIGC 评测与成本核算</strong>：独立设计 <a class="link" href="https://github.com/hongrenw111-debug/adbench-zh"><code>adbench-zh</code></a> 中文营销评测基准（<strong>359 次真实采样</strong>、事实误杀降幅 <strong>92.9%</strong>），围绕《广告法》与产品事实校准评测尺子，算清不同模型在营销场景下的千篇有效成本。</li>
+      <li><strong>内容风控与规则落地</strong>：独立设计 <a class="link" href="https://github.com/hongrenw111-debug/geo-shield"><code>GeoShield</code></a> 反软文洗脑与风控工具（Pro <code class="nowrap">v2.1.0</code> 已通过 Agensi 审核上线）及小红书发布前合规校验与 3:4 卡片生产工作流，把驳回案例转化为可复测规则。</li>
+      <li><strong>需求拆解与黑盒验收</strong>：非科班出身，擅长将业务约束拆成清晰测试用例，通过 AI 辅助研发交付 4 个可在线复核的开源工具并完成多轮黑盒反例验收；兼具<strong>时报金犊奖</strong>策划底子与日语读写能力。</li>
     </ul>
   </section>
 
@@ -123,8 +124,8 @@
       </div>
       <div class="item-note">面向 AI 联网调研与选品场景，梳理网页隐藏指令清洗、软广识别评分与诱导链接安检三道审核规则。</div>
       <ul>
-        <li>主导设计正常技术对比、深色主题页、假缺点刷分与登录空壳页等对抗测试集，通过多轮黑盒误报排查大幅压缩误杀，堵住隐蔽推广内容对 AI 选品结论的干扰。</li>
-        <li>以 AI 辅助研发推进开源版与 Pro 版同步交付，整理结构化审核报告与使用说明，完成 <strong>163 条</strong>自动化用例回归验收并推动 Pro <code class="nowrap">v2.1.0</code> 审核上架。</li>
+        <li>独立设计正常技术对比、深色主题页、假缺点刷分与登录空壳页等对抗测试集，通过多轮黑盒误报排查大幅压缩误杀，堵住隐蔽推广内容对 AI 选品结论的干扰。</li>
+        <li>借助 AI 辅助研发推进开源版与 Pro 版同步交付，整理审核报告与使用说明，完成开源版与 Pro 版合计 <strong>163 条</strong>回归验收并推动 Pro <code class="nowrap">v2.1.0</code> 审核上架。</li>
       </ul>
     </div>
 
@@ -145,7 +146,7 @@
         <div class="item-when">2026.10–12</div>
       </div>
       <ul>
-        <li>围绕日常自动化与插件安全痛点，以 AI 辅助研发并主导场景验收交付了浏览器自动化适配工具 <a class="link" href="https://github.com/hongrenw111-debug/ego-win"><code>ego-win</code></a>（通过 16 项真浏览器场景与多进程并发验收）与 AI 插件风险检查工具 <a class="link" href="https://github.com/hongrenw111-debug/agent-supply-chain-guard"><code>ASCG</code></a>（梳理高危权限分级清单并完成误报校准）。</li>
+        <li>围绕日常自动化与插件安全痛点，借助 AI 辅助研发并负责场景验收，交付了浏览器自动化适配工具 <a class="link" href="https://github.com/hongrenw111-debug/ego-win"><code>ego-win</code></a>（通过 16 项真浏览器场景与多进程并发验收）与 AI 插件风险检查工具 <a class="link" href="https://github.com/hongrenw111-debug/agent-supply-chain-guard"><code>ASCG</code></a>（梳理高危权限分级清单并完成误报校准）。</li>
       </ul>
     </div>
   </section>
@@ -166,8 +167,8 @@
   </section>
 
   <div class="foot-note">
-    <span>在线作品集与看板：<a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></span>
-    <span>完整项目证据、测试记录与边界说明见仓库 <code>docs/EVIDENCE_REGISTER.md</code></span>
+    <span>在线作品集：<a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></span>
+    <span>测试记录与边界台账见仓库 <code>docs/EVIDENCE_REGISTER.md</code></span>
   </div>
 
 </body>
