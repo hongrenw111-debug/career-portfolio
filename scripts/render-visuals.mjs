@@ -128,7 +128,7 @@ function buildOgHtml() {
       <div>
         <div class="kicker"><span class="dot"></span>AI 运营 · AI 应用 · 证据型作品集</div>
         <h1>王宏仁</h1>
-        <div class="sub">会造工具的内容运营 · 5 项经黑盒反例复验的工程实证</div>
+        <div class="sub">AI 运营与 AIGC 评测 · 5 项经黑盒反例复验的实证作品</div>
       </div>
       <div class="meta">
         <div class="url">hongrenw111-debug.github.io/career-portfolio</div>
@@ -184,7 +184,7 @@ function buildOgHtml() {
         </div>
         <div class="card-foot">
           <span>GeoShield Pro v2.1.0 已上线</span>
-          <span>在线看板 + 2 页简历</span>
+          <span>在线看板 + 1 页简历</span>
         </div>
       </div>
     </div>

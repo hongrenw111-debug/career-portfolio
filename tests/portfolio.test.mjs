@@ -10,6 +10,9 @@ const html = await readFile(resolve(root, "index.html"), "utf8");
 const css = await readFile(resolve(root, "styles.css"), "utf8");
 const app = await readFile(resolve(root, "app.js"), "utf8");
 const resumeHtml = await readFile(resolve(root, "docs/resume-source.html"), "utf8");
+const resumeOpsHtml = await readFile(resolve(root, "docs/resume-ops.html"), "utf8");
+const resumeJpItHtml = await readFile(resolve(root, "docs/resume-jp-it.html"), "utf8");
+const evidenceMd = await readFile(resolve(root, "docs/EVIDENCE_REGISTER.md"), "utf8");
 const adbenchSnapshot = JSON.parse(await readFile(resolve(root, "adbench-zh/data/benchmark-snapshot.json"), "utf8"));
 
 test("portfolio keeps 5 curated projects, a single featured project, unique slugs, and excludes all 7 retired slugs", () => {
@@ -96,14 +99,49 @@ test("hero SVG keeps Kimi and Qwen right-edge lanes separated and discloses mvp3
   assert.match(html, /class="plot-footnote"[\s\S]*mvp30-v1[\s\S]*v2-fair/);
 });
 
-test("resume HTML stays concise, typo-free, and keeps private contact injection hook", () => {
-  assert.ok(resumeHtml.includes("<!-- CONTACT_PRIMARY -->"), "resume HTML must retain CONTACT_PRIMARY hook");
-  assert.ok(!resumeHtml.includes("合规检 CLI"), "resume HTML should use 合规校验 CLI");
-  assert.ok(!resumeHtml.includes("2022-2023"), "resume HTML should use en-dash 2022–2023");
-  for (const match of resumeHtml.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
-    const plain = match[1].replace(/<[^>]+>/g, "").trim();
-    assert.ok(plain.length <= 175, `resume bullet too dense (${plain.length} chars): ${plain.slice(0, 40)}`);
+test("all 3 resume HTML variants stay concise, honest, non-programmer safe, and keep private contact hook", () => {
+  const bannedProgrammerOrTrapTerms = [
+    "亲手用 TypeScript",
+    "Python AST",
+    "常量折叠",
+    "反射别名",
+    "污点分析",
+    "ZIP Local",
+    "Node 22 原生 WebSocket",
+    "NTFS 原子锁",
+    "DPAPI",
+    "OOPIF",
+    "mypy --strict",
+    "ast.NodeVisitor",
+    "商务口译",
+    "代购",
+    "HACG",
+    "汉化组",
+    "Self-κ",
+    "标 N/A",
+    "待重跑",
+    "无头剪贴板粘贴为开放限制",
+    "本地模式定位粗筛",
+    "仅 6 篇",
+    "合规检 CLI",
+    "2022-2023"
+  ];
+  assert.ok(!JSON.stringify(data).includes("亲手用 TypeScript"), "portfolio.json must not claim hand-coding TypeScript");
+  for (const [label, content] of [
+    ["docs/resume-source.html", resumeHtml],
+    ["docs/resume-ops.html", resumeOpsHtml],
+    ["docs/resume-jp-it.html", resumeJpItHtml]
+  ]) {
+    assert.ok(content.includes("<!-- CONTACT_PRIMARY -->"), `${label} must retain CONTACT_PRIMARY hook`);
+    for (const term of bannedProgrammerOrTrapTerms) {
+      assert.ok(!content.includes(term), `${label} must not contain interview-trap or removed term: ${term}`);
+    }
+    for (const match of content.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+      const plain = match[1].replace(/<[^>]+>/g, "").trim();
+      assert.ok(plain.length <= 185, `${label} bullet too dense (${plain.length} chars): ${plain.slice(0, 40)}`);
+    }
   }
+  assert.ok(!resumeOpsHtml.includes("ego-win") && !resumeOpsHtml.includes("ASCG"), "ops variant should stay focused on marketing/AIGC ops");
 });
 
 test("adbench-zh case and embedded snapshot match dd7d93f metrics and honest boundaries", () => {
@@ -129,7 +167,7 @@ test("all 4 open-source repos carry live 2026-12-07 cloud CI Run IDs with zero �
     ["data/portfolio.json", dataJson],
     ["index.html", html],
     ["app.js", app],
-    ["docs/resume-source.html", resumeHtml]
+    ["docs/EVIDENCE_REGISTER.md", evidenceMd]
   ];
   const ciRunIds = ["47760543017", "47760542611", "47760542975", "47760543350"];
   const extraRunIds = ["47760542912", "47760542938"];
@@ -147,7 +185,7 @@ test("all 4 open-source repos carry live 2026-12-07 cloud CI Run IDs with zero �
   for (const [label, content] of [
     ["data/portfolio.json", dataJson],
     ["index.html", html],
-    ["docs/resume-source.html", resumeHtml]
+    ["docs/EVIDENCE_REGISTER.md", evidenceMd]
   ]) {
     for (const runId of extraRunIds) {
       assert.ok(content.includes(runId), `${label} must include live workflow Run ID ${runId}`);

@@ -128,4 +128,4 @@
 
 ## 发布前红线
 
-公开部署前必须运行 `npm run check` 与 `npm run build`，确认 0 隐私违规、5 个核心项目、`adbench-zh` 快照一致、2 页简历 PDF 口径一致且所有公开链接与测试指标可复核。
+公开部署前必须运行 `npm run check` 与 `npm run build`，确认 0 隐私违规、5 个核心项目、`adbench-zh` 快照一致、1 页简历 PDF 口径一致且所有公开链接与测试指标可复核。

@@ -14,7 +14,7 @@
 - 五个精简核心案例的可访问详情对话框（AI 运营与评测风控向：`adbench-zh` / `GeoShield` / 小红书内容引擎；Agent 与底层工程向：`ego-win` / `ASCG`）
 - 截至 `2026-12-07` 的 4 座公开开源仓库最新验证快照（`118` / `127` / `124` / `62 + 101`）
 - Capability × Evidence 能力矩阵与三栏证据账本（`已经验证` / `正在持续完善` / `公开边界`）
-- 首屏、结尾与页脚均可下载 2 页 A4 PDF 简历（`2026-12-07` 精简 5 项实证版，与页面口径 100% 一致）
+- 首屏、结尾与页脚均可下载 1 页 A4 PDF 简历（另备 A 版 AI 运营专投稿 `docs/resume-ops.html` 与 B 版对日非开发 IT 专投稿 `docs/resume-jp-it.html`）
 - 零第三方运行依赖的静态服务器（兼容 `/adbench-zh/` 目录访问与路径穿越防御）
 - 内容完整性、敏感信息、过时文案与可访问性自动检查
 
@@ -45,7 +45,7 @@ npm run build
 
 ## 简历 PDF
 
-`assets/wang-hongren-resume.pdf` 由 [`docs/resume-source.html`](docs/resume-source.html) 通过独立临时 `--user-data-dir` 的 Chrome Headless 渲染并核验 SHA-256、页数（严格 2 页）与正文关键词；数字口径与 `data/portfolio.json` 保持 100% 一致。
+`assets/wang-hongren-resume.pdf` 由 [`docs/resume-source.html`](docs/resume-source.html) 通过独立临时 `--user-data-dir` 的 Chrome Headless 渲染并核验 SHA-256、页数（严格 1 页）、0 异常字形与 0 短尾孤字；可通过 `npm run pdf:resume -- --all` 同步生成线上公开版、A 版 AI 运营专投稿（`dist/wang-hongren-resume-ops.pdf`）与 B 版对日非开发 IT 专投稿（`dist/wang-hongren-resume-jp-it.pdf`）。
 
 ## 内容事实源（2026-12-07 实测）
 

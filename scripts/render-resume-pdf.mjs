@@ -8,8 +8,29 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
+const VARIANTS = {
+  public: {
+    source: "docs/resume-source.html",
+    publicOut: "assets/wang-hongren-resume.pdf",
+    privateOut: "dist/wang-hongren-resume-private.pdf"
+  },
+  ops: {
+    source: "docs/resume-ops.html",
+    publicOut: "dist/wang-hongren-resume-ops.pdf",
+    privateOut: "dist/wang-hongren-resume-ops-private.pdf"
+  },
+  "jp-it": {
+    source: "docs/resume-jp-it.html",
+    publicOut: "dist/wang-hongren-resume-jp-it.pdf",
+    privateOut: "dist/wang-hongren-resume-jp-it-private.pdf"
+  }
+};
+
 function parseArgs(argv) {
   const opts = {
+    variant: "public",
+    all: false,
+    expectedPages: 1,
     privateMode: false,
     phone: process.env.RESUME_PHONE ?? "",
     wechat: process.env.RESUME_WECHAT ?? "",
@@ -19,7 +40,10 @@ function parseArgs(argv) {
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === "--private") opts.privateMode = true;
+    if (arg === "--all") opts.all = true;
+    else if (arg === "--variant" && argv[i + 1]) opts.variant = argv[++i];
+    else if (arg === "--pages" && argv[i + 1]) opts.expectedPages = Number.parseInt(argv[++i], 10);
+    else if (arg === "--private") opts.privateMode = true;
     else if (arg === "--phone" && argv[i + 1]) opts.phone = argv[++i];
     else if (arg === "--wechat" && argv[i + 1]) opts.wechat = argv[++i];
     else if (arg === "--email" && argv[i + 1]) opts.email = argv[++i];
@@ -81,77 +105,98 @@ function inspectPdfWithPython(pdfPath) {
   return JSON.parse(out.trim());
 }
 
-const opts = parseArgs(process.argv.slice(2));
-const browser = findBrowser();
-const sourceHtmlPath = resolve(root, "docs/resume-source.html");
-let html = await readFile(sourceHtmlPath, "utf8");
-
-let outPath = opts.out
-  ? resolve(root, opts.out)
-  : opts.privateMode
-    ? resolve(root, "dist/wang-hongren-resume-private.pdf")
-    : resolve(root, "assets/wang-hongren-resume.pdf");
-
-if (opts.privateMode) {
-  if (!opts.phone && !opts.wechat) {
-    throw new Error("私密投递模式至少需要 --phone / RESUME_PHONE 或 --wechat / RESUME_WECHAT");
+async function renderOne(browser, variantKey, opts) {
+  const spec = VARIANTS[variantKey];
+  if (!spec) {
+    throw new Error(`未知简历版本 ${variantKey}，可选：${Object.keys(VARIANTS).join(", ")}`);
   }
-  const contactParts = [];
-  if (opts.phone) contactParts.push(`手机 <b>${escapeHtml(opts.phone)}</b>`);
-  if (opts.wechat) contactParts.push(`微信 <b>${escapeHtml(opts.wechat)}</b>`);
-  contactParts.push(`<a href="mailto:${escapeHtml(opts.email)}"><b>${escapeHtml(opts.email)}</b></a>`);
-  const privateBlock = [
-    "<!-- CONTACT_PRIMARY -->",
-    `      <div>${contactParts.join(" · ")}</div>`,
-    `      <div>${escapeHtml(opts.city)} · 作品集 <a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></div>`,
-    `      <div>GitHub <a class="link" href="https://github.com/hongrenw111-debug">github.com/hongrenw111-debug</a></div>`,
-    "      <!-- /CONTACT_PRIMARY -->"
-  ].join("\n");
-  const replaced = html.replace(/<!-- CONTACT_PRIMARY -->[\s\S]*?<!-- \/CONTACT_PRIMARY -->/, privateBlock);
-  if (replaced === html) {
-    throw new Error("未在 docs/resume-source.html 中找到 CONTACT_PRIMARY 占位块");
+  const sourceHtmlPath = resolve(root, spec.source);
+  let html = await readFile(sourceHtmlPath, "utf8");
+  const outPath = opts.out && !opts.all
+    ? resolve(root, opts.out)
+    : resolve(root, opts.privateMode ? spec.privateOut : spec.publicOut);
+
+  if (opts.privateMode) {
+    if (!opts.phone && !opts.wechat) {
+      throw new Error("私密投递模式至少需要 --phone / RESUME_PHONE 或 --wechat / RESUME_WECHAT");
+    }
+    const contactParts = [];
+    if (opts.phone) contactParts.push(`手机 <b>${escapeHtml(opts.phone)}</b>`);
+    if (opts.wechat) contactParts.push(`微信 <b>${escapeHtml(opts.wechat)}</b>`);
+    contactParts.push(`<a href="mailto:${escapeHtml(opts.email)}"><b>${escapeHtml(opts.email)}</b></a>`);
+    const thirdLine = variantKey === "ops"
+      ? `      <div>评测看板 <a class="link" href="https://hongrenw111-debug.github.io/adbench-zh">hongrenw111-debug.github.io/adbench-zh</a></div>`
+      : `      <div>GitHub <a class="link" href="https://github.com/hongrenw111-debug">github.com/hongrenw111-debug</a></div>`;
+    const privateBlock = [
+      "<!-- CONTACT_PRIMARY -->",
+      `      <div>${contactParts.join(" · ")}</div>`,
+      `      <div>${escapeHtml(opts.city)} · 作品集 <a class="link" href="https://hongrenw111-debug.github.io/career-portfolio">hongrenw111-debug.github.io/career-portfolio</a></div>`,
+      thirdLine,
+      "      <!-- /CONTACT_PRIMARY -->"
+    ].join("\n");
+    const replaced = html.replace(/<!-- CONTACT_PRIMARY -->[\s\S]*?<!-- \/CONTACT_PRIMARY -->/, privateBlock);
+    if (replaced === html) {
+      throw new Error(`未在 ${spec.source} 中找到 CONTACT_PRIMARY 占位块`);
+    }
+    html = replaced;
   }
-  html = replaced;
+
+  await mkdir(dirname(outPath), { recursive: true });
+  const tempDir = await mkdtemp(resolve(tmpdir(), `resume-pdf-${variantKey}-`));
+  const profileDir = resolve(tempDir, "chrome-profile");
+  const htmlInputPath = resolve(tempDir, "resume.html");
+
+  try {
+    await writeFile(htmlInputPath, html, "utf8");
+    execFileSync(
+      browser,
+      [
+        "--headless=new",
+        "--disable-gpu",
+        "--no-first-run",
+        "--no-default-browser-check",
+        `--user-data-dir=${profileDir}`,
+        "--no-pdf-header-footer",
+        `--print-to-pdf=${outPath}`,
+        pathToFileURL(htmlInputPath).href
+      ],
+      { stdio: "pipe", timeout: 45000 }
+    );
+
+    const report = inspectPdfWithPython(outPath);
+    const shaCheck = createHash("sha256").update(await readFile(outPath)).digest("hex").slice(0, 16);
+    if (shaCheck !== report.sha256) throw new Error(`${variantKey} SHA-256 复验不一致`);
+
+    const errors = [];
+    if (report.pageCount !== opts.expectedPages) {
+      errors.push(`${variantKey} PDF 页数应为 ${opts.expectedPages}，实际为 ${report.pageCount}`);
+    }
+    if (report.badGlyphs.length > 0) {
+      errors.push(`${variantKey} 发现异常字形：${report.badGlyphs.join(", ")}`);
+    }
+    if (report.orphans.length > 0) {
+      errors.push(`${variantKey} 发现短尾孤字行：${report.orphans.map((o) => `P${o.page} "${o.line}"`).join("；")}`);
+    }
+    return { variant: variantKey, mode: opts.privateMode ? "private" : "public", outPath, ...report, errors };
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
 }
 
-await mkdir(dirname(outPath), { recursive: true });
-const tempDir = await mkdtemp(resolve(tmpdir(), "resume-pdf-"));
-const profileDir = resolve(tempDir, "chrome-profile");
-const htmlInputPath = resolve(tempDir, "resume.html");
+const opts = parseArgs(process.argv.slice(2));
+const browser = findBrowser();
+const targets = opts.all ? Object.keys(VARIANTS) : [opts.variant];
+const reports = [];
+const allErrors = [];
 
-try {
-  await writeFile(htmlInputPath, html, "utf8");
-  execFileSync(
-    browser,
-    [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-first-run",
-      "--no-default-browser-check",
-      `--user-data-dir=${profileDir}`,
-      "--no-pdf-header-footer",
-      `--print-to-pdf=${outPath}`,
-      pathToFileURL(htmlInputPath).href
-    ],
-    { stdio: "pipe", timeout: 45000 }
-  );
+for (const variantKey of targets) {
+  const result = await renderOne(browser, variantKey, opts);
+  reports.push(result);
+  allErrors.push(...result.errors);
+}
 
-  const report = inspectPdfWithPython(outPath);
-  const shaCheck = createHash("sha256").update(await readFile(outPath)).digest("hex").slice(0, 16);
-  if (shaCheck !== report.sha256) throw new Error("SHA-256 复验不一致");
-
-  process.stdout.write(`${JSON.stringify({ mode: opts.privateMode ? "private" : "public", outPath, ...report }, null, 2)}\n`);
-
-  const errors = [];
-  if (report.pageCount !== 2) errors.push(`PDF 页数应为 2，实际为 ${report.pageCount}`);
-  if (report.badGlyphs.length > 0) errors.push(`发现异常字形：${report.badGlyphs.join(", ")}`);
-  if (report.orphans.length > 0) {
-    errors.push(`发现短尾孤字行：${report.orphans.map((o) => `P${o.page} "${o.line}"`).join("；")}`);
-  }
-  if (errors.length > 0) {
-    process.stderr.write(`PDF 质检未通过：\n- ${errors.join("\n- ")}\n`);
-    process.exitCode = 1;
-  }
-} finally {
-  await rm(tempDir, { recursive: true, force: true });
+process.stdout.write(`${JSON.stringify(reports.length === 1 ? reports[0] : reports, null, 2)}\n`);
+if (allErrors.length > 0) {
+  process.stderr.write(`PDF 质检未通过：\n- ${allErrors.join("\n- ")}\n`);
+  process.exitCode = 1;
 }
